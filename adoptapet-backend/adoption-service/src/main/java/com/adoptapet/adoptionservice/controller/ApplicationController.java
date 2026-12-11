@@ -54,6 +54,14 @@ public class ApplicationController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(service.register(request, dniFile, addressProofFile, user));
 	}
 
+	/** The adopter withdraws a pending application from the app, with a reason. */
+	@PutMapping("/{id}/withdraw")
+	@PreAuthorize("hasRole('ADOPTER')")
+	public ResponseEntity<ApplicationResponse> withdraw(@PathVariable Long id, @Valid @RequestBody ReasonRequest request,
+			@AuthenticationPrincipal AuthUser user) {
+		return ResponseEntity.ok(service.withdraw(id, request.getReason(), user));
+	}
+
 	@GetMapping("/me")
 	public ResponseEntity<List<ApplicationResponse>> mine(@AuthenticationPrincipal AuthUser user) {
 		return ResponseEntity.ok(service.findByAdopter(user.getId()));

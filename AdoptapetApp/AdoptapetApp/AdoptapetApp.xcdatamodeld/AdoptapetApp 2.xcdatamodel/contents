@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="24512" systemVersion="24G222" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="MascotaEntity" representedClassName="MascotaEntity" syncable="YES">
+        <attribute name="descripcion" attributeType="String"/>
+        <attribute name="edad" attributeType="String"/>
+        <attribute name="especie" attributeType="String"/>
+        <attribute name="estado" attributeType="String"/>
+        <attribute name="fechaRegistro" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="fotoData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="imagen" optional="YES" attributeType="String"/>
+        <attribute name="nombre" attributeType="String"/>
+        <attribute name="salud" attributeType="String"/>
+        <attribute name="sexo" attributeType="String"/>
+        <attribute name="tamano" attributeType="String"/>
+        <relationship name="solicitudes" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="SolicitudEntity" inverseName="mascota" inverseEntity="SolicitudEntity"/>
+    </entity>
+    <entity name="SolicitudEntity" representedClassName="SolicitudEntity" syncable="YES">
+        <attribute name="apellidos" optional="YES" attributeType="String"/>
+        <attribute name="correo" optional="YES" attributeType="String"/>
+        <attribute name="direccion" optional="YES" attributeType="String"/>
+        <attribute name="dni" optional="YES" attributeType="String"/>
+        <attribute name="documentoDNI" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="documentoDNINombre" optional="YES" attributeType="String"/>
+        <attribute name="documentoDomicilio" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="documentoDomicilioNombre" optional="YES" attributeType="String"/>
+        <attribute name="estado" attributeType="String"/>
+        <attribute name="fecha" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="fechaNacimiento" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="motivo" optional="YES" attributeType="String"/>
+        <attribute name="nombres" optional="YES" attributeType="String"/>
+        <attribute name="numero" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="otrasMascotas" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="personasHogar" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="telefono" optional="YES" attributeType="String"/>
+        <attribute name="tipoVivienda" optional="YES" attributeType="String"/>
+        <relationship name="mascota" maxCount="1" deletionRule="Nullify" destinationEntity="MascotaEntity" inverseName="solicitudes" inverseEntity="MascotaEntity"/>
+        <relationship name="usuario" maxCount="1" deletionRule="Nullify" destinationEntity="UsuarioEntity" inverseName="solicitudes" inverseEntity="UsuarioEntity"/>
+    </entity>
+    <entity name="UsuarioEntity" representedClassName="UsuarioEntity" syncable="YES">
+        <attribute name="apellidos" attributeType="String"/>
+        <attribute name="contrasena" attributeType="String"/>
+        <attribute name="correo" attributeType="String"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="nombres" attributeType="String"/>
+        <attribute name="usuario" attributeType="String"/>
+        <relationship name="solicitudes" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="SolicitudEntity" inverseName="usuario" inverseEntity="SolicitudEntity"/>
+    </entity>
+</model>

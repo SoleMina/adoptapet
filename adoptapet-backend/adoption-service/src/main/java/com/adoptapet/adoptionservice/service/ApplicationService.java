@@ -142,6 +142,21 @@ public class ApplicationService {
 		return toResponse(application, null);
 	}
 
+	@Transactional
+	public ApplicationResponse withdraw(Long id, String reason, AuthUser adopter) {
+		AdoptionApplication application = getApplication(id);
+		if (!application.getAdopterId().equals(adopter.getId())) {
+			throw ApiException.forbidden("You can only withdraw your own applications");
+		}
+		requireStatus(application, "Only pending applications can be withdrawn", ApplicationStatus.PENDING);
+
+		application.setStatus(ApplicationStatus.CANCELLED);
+		application.setCancellationReason(reason.trim());
+		applicationRepository.save(application);
+		events.publish(EventTypes.CANCELLED, application, null, application.getCancellationReason());
+		return toResponse(application, null);
+	}
+
 	// ---------------------------------------------------------------- staff
 
 	@Transactional

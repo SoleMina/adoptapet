@@ -68,6 +68,10 @@ public class User {
 	@UpdateTimestamp
 	private LocalDateTime updatedAt;
 
+	/** Firebase Auth uid of adopters who sign in from the iOS app (null for web-only accounts). */
+	@Column(unique = true, length = 128)
+	private String firebaseUid;
+
 	/** Why the account was deactivated; cleared when it is activated again. */
 	@Column(length = 500)
 	private String deactivationReason;

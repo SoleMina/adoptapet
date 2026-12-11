@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.adoptapet.userservice.dto.AuthResponse;
+import com.adoptapet.userservice.dto.FirebaseLoginRequest;
 import com.adoptapet.userservice.dto.LoginRequest;
 import com.adoptapet.userservice.dto.RegisterRequest;
 import com.adoptapet.userservice.dto.UserResponse;
@@ -31,5 +32,11 @@ public class AuthController {
 	@PostMapping("/login")
 	public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
 		return ResponseEntity.ok(service.login(request));
+	}
+
+	/** iOS app: exchanges a Firebase Auth ID token for the AdoptaPet JWT (creates the adopter the first time). */
+	@PostMapping("/firebase")
+	public ResponseEntity<AuthResponse> firebase(@Valid @RequestBody FirebaseLoginRequest request) {
+		return ResponseEntity.ok(service.loginWithFirebase(request));
 	}
 }

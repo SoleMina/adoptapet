@@ -10,6 +10,7 @@ Thumbs.db
 *.iml
 .project
 .classpath
+.claude
 .settings/
 
 # Secrets and logs

@@ -49,6 +49,7 @@ Without it the services do not start (`Could not resolve placeholder 'JWT_SECRET
 | `JWT_EXPIRATION` | user-service | Token lifetime in ms (default 1 hour) |
 | `DB_USER`, `DB_PASSWORD` | all with a database | Local MySQL account |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_EMAIL` | user-service | First admin, created only when no ADMIN exists |
+| `FIREBASE_PROJECT_ID` | user-service | Firebase project of the iOS app; enables `POST /api/auth/firebase` (empty = disabled) |
 | `RABBITMQ_USER`, `RABBITMQ_PASSWORD` | pet, adoption, notification | `guest`/`guest` works only from localhost |
 | `CORS_ALLOWED_ORIGINS` | api-gateway | Optional, comma separated. Default `http://localhost:4200` (Angular) |
 

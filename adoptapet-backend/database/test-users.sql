@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS users (
   created_at DATETIME(6)  DEFAULT NULL,
   dni        VARCHAR(8)   DEFAULT NULL,
   email      VARCHAR(150) NOT NULL,
+  firebase_uid VARCHAR(128) DEFAULT NULL,
   first_name VARCHAR(100) DEFAULT NULL,
   last_name  VARCHAR(100) DEFAULT NULL,
   password   VARCHAR(255) NOT NULL,

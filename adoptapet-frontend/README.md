@@ -2,25 +2,27 @@
 
 Angular 22 · Angular Material 3 · Material Symbols · Vitest · ESLint + Prettier.
 
-Web client of the AdoptaPet microservices. It only talks to the API Gateway (`http://localhost:8080/api`);
-CORS for `http://localhost:4200` is configured there. The UI follows the Figma file "AdoptaPet — Vistas por rol".
+Web client of the AdoptaPet microservices. It only talks to the API Gateway. `npm start` uses the gateway
+published on Oracle Cloud (`https://148-116-104-143.sslip.io/api`, see `src/environments/environment.oracle.ts`);
+`npm run start:local` uses a local backend (`http://localhost:8080/api`). Both accept CORS from `http://localhost:4200`. The UI follows the Figma file "AdoptaPet — Vistas por rol".
 
 ## Requirements
 
 * Node **22.22.3+** (or 24.15+). The folder has an `.nvmrc`: run `nvm use`.
-* The backend running (see `../adoptapet-backend/README.md`).
+* Only for `npm run start:local`: the backend running locally (see `../adoptapet-backend/README.md`).
 
 ## Run
 
 ```sh
 nvm use
 npm install
-npm start            # http://localhost:4200
+npm start            # http://localhost:4200, against the Oracle Cloud API
 ```
 
 | Script | What it does |
 |---|---|
-| `npm start` | Dev server with reload |
+| `npm start` | Dev server with reload, against the Oracle Cloud API |
+| `npm run start:local` | Same, against the local backend (`localhost:8080`) |
 | `npm run build` | Production build in `dist/` (fails on budget errors) |
 | `npm test` | Unit tests (Vitest) |
 | `npm run lint` | angular-eslint (TypeScript + template accessibility rules) |

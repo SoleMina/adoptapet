@@ -68,6 +68,17 @@
                   "with": "src/environments/environment.development.ts"
                 }
               ]
+            },
+            "oracle": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.oracle.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -80,9 +91,12 @@
             },
             "development": {
               "buildTarget": "adoptapet-web:build:development"
+            },
+            "oracle": {
+              "buildTarget": "adoptapet-web:build:oracle"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "oracle"
         },
         "test": {
           "builder": "@angular/build:unit-test"
