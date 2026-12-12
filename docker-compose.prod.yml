@@ -25,6 +25,9 @@ services:
   api-gateway:
     <<: *limits
     ports: !reset []
+    environment:
+      # The browser sends Origin https://$DOMAIN: without it the gateway answers 403 to every POST (login included)
+      CORS_ALLOWED_ORIGINS: https://${DOMAIN}
   frontend:
     ports: !reset []
 
