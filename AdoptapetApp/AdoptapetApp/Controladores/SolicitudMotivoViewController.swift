@@ -1,7 +1,7 @@
 import UIKit
 import CoreData
 
-/// Paso 3 de 5: motivo de adopción.
+// Paso 3 de 5: motivo de adopción.
 class SolicitudMotivoViewController: UIViewController {
 
     var borrador: SolicitudBorrador!

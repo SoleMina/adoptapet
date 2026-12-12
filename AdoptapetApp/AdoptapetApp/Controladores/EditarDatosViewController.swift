@@ -1,7 +1,6 @@
 import UIKit
 import CoreData
 
-/// Editar datos: el adoptante actualiza su información personal (el usuario es de solo lectura).
 class EditarDatosViewController: UIViewController, UITextFieldDelegate {
 
     @IBOutlet weak var scrollView: UIScrollView!
@@ -42,7 +41,7 @@ class EditarDatosViewController: UIViewController, UITextFieldDelegate {
 
     // MARK: - Fecha de nacimiento
 
-    /// La fecha se elige con un UIDatePicker en lugar del teclado (igual que en el paso 1 de la solicitud).
+    // La fecha se elige con un UIDatePicker en lugar del teclado (igual que en el paso 1 de la solicitud).
     private func configurarSelectorFecha() {
         selectorFecha.datePickerMode = .date
         selectorFecha.preferredDatePickerStyle = .wheels
@@ -146,7 +145,6 @@ class EditarDatosViewController: UIViewController, UITextFieldDelegate {
 
     // MARK: - Ayudantes
 
-    /// Bloquea la pantalla mientras se guarda para evitar toques dobles.
     private func mostrarGuardando(_ guardando: Bool) {
         btnGuardar.isEnabled = !guardando
         btnGuardar.setTitle(guardando ? "Guardando…" : "Guardar cambios", for: .normal)

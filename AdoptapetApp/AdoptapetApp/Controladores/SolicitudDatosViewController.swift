@@ -1,7 +1,7 @@
 import UIKit
 import CoreData
 
-/// Paso 1 de 5: datos personales del adoptante.
+// Paso 1 de 5: datos personales del adoptante.
 class SolicitudDatosViewController: UIViewController, UITextFieldDelegate {
 
     var borrador: SolicitudBorrador!
@@ -41,7 +41,7 @@ class SolicitudDatosViewController: UIViewController, UITextFieldDelegate {
         }
     }
 
-    /// La fecha se elige con un UIDatePicker en lugar del teclado.
+    // La fecha se elige con un UIDatePicker en lugar del teclado.
     private func configurarSelectorFecha() {
         selectorFecha.datePickerMode = .date
         selectorFecha.preferredDatePickerStyle = .wheels

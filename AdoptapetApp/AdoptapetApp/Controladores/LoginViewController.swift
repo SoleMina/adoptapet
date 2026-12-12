@@ -56,7 +56,6 @@ class LoginViewController: UIViewController {
                 }
             }
         } else {
-            // Modo práctica (sin GoogleService-Info.plist): usuario y contraseña del backend
             UsuariosAPIService.shared.iniciarSesion(usuario: usuario.lowercased(), contrasena: contrasena, completion: terminar)
         }
     }

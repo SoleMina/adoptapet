@@ -1,7 +1,6 @@
 import UIKit
 import CoreData
 
-/// Paso 5 de 5: resumen antes de enviar.
 class SolicitudRevisarViewController: UIViewController {
 
     var borrador: SolicitudBorrador!
@@ -33,7 +32,6 @@ class SolicitudRevisarViewController: UIViewController {
         lblMotivo.text = borrador.motivo
     }
 
-    /// Regresa al paso indicado (los datos ya cargados se conservan en el borrador).
     private func volver<T: UIViewController>(a tipo: T.Type) {
         if let paso = navigationController?.viewControllers.first(where: { $0 is T }) {
             navigationController?.popToViewController(paso, animated: true)
@@ -66,7 +64,7 @@ class SolicitudRevisarViewController: UIViewController {
         volver(a: SolicitudDocumentosViewController.self)
     }
 
-    /// Botón "Enviar solicitud".
+    // Botón "Enviar solicitud".
     @IBAction func btnContinuar(_ sender: UIButton) {
         guard let usuario = Sesion.usuarioActual else { return }
         mostrarEnviando(true)
@@ -108,7 +106,7 @@ class SolicitudRevisarViewController: UIViewController {
         }
     }
 
-    /// Bloquea la pantalla mientras se envía para evitar envíos dobles.
+    // Bloquea la pantalla mientras se envía para evitar envíos dobles.
     private func mostrarEnviando(_ enviando: Bool) {
         btnContinuar.isEnabled = !enviando
         btnContinuar.setTitle(enviando ? "Enviando…" : "Enviar solicitud", for: .normal)

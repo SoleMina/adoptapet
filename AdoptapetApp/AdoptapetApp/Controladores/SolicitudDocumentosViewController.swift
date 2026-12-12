@@ -2,7 +2,7 @@ import UIKit
 import CoreData
 import UniformTypeIdentifiers
 
-/// Paso 4 de 5: DNI y comprobante de domicilio.
+// Paso 4 de 5: DNI y comprobante de domicilio.
 class SolicitudDocumentosViewController: UIViewController, UIDocumentPickerDelegate {
 
     var borrador: SolicitudBorrador!
@@ -14,7 +14,6 @@ class SolicitudDocumentosViewController: UIViewController, UIDocumentPickerDeleg
     @IBOutlet weak var lblArchivoDomicilio: UILabel!
     @IBOutlet weak var btnContinuar: UIButton!
 
-    /// true mientras se elige el DNI; false para el comprobante de domicilio.
     private var eligiendoDNI = true
 
     override func viewDidLoad() {
@@ -77,7 +76,6 @@ class SolicitudDocumentosViewController: UIViewController, UIDocumentPickerDeleg
         (esDNI ? lblArchivoDNI : lblArchivoDomicilio).text = "Cargando archivo…"
         btnContinuar.isEnabled = false
 
-        // Leer un archivo grande (PDF o foto) puede tardar: se hace en segundo plano.
         DispatchQueue.global(qos: .userInitiated).async {
             let datos = try? Data(contentsOf: url)
 

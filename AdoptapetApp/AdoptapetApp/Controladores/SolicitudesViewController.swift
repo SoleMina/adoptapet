@@ -25,7 +25,7 @@ class SolicitudesViewController: UIViewController, UITableViewDelegate, UITableV
         sincronizarSolicitudes()
     }
 
-    /// Actualiza los estados desde el backend (lo que el albergue aprobó o rechazó en la web).
+    // Actualiza los estados desde el backend (lo que el albergue aprobó o rechazó en la web).
     private func sincronizarSolicitudes() {
         guard let usuario = Sesion.usuarioActual else { return }
         SolicitudesAPIService.shared.sincronizar(usuario: usuario) { [weak self] error in

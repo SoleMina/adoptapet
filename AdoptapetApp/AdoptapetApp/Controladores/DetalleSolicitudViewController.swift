@@ -102,7 +102,7 @@ class DetalleSolicitudViewController: UIViewController, QLPreviewControllerDataS
         mostrarDocumento(solicitud?.documentoDomicilio, nombre: solicitud?.documentoDomicilioNombre)
     }
 
-    /// Abre "Cancelar solicitud", donde el adoptante escribe el motivo.
+    // Abre "Cancelar solicitud", donde el adoptante escribe el motivo.
     @IBAction func btnCancelarSolicitud(_ sender: UIButton) {
         performSegue(withIdentifier: "mostrarCancelarSolicitud", sender: solicitud)
     }

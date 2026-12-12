@@ -21,8 +21,7 @@ class PerfilViewController: UIViewController {
         configurarVista()
         actualizarDesdeAPI()
     }
-
-    /// Trae el perfil del backend (GET /api/users/me): lo editado en la web también se ve aquí.
+    
     private func actualizarDesdeAPI() {
         guard let usuario = Sesion.usuarioActual else { return }
         UsuariosAPIService.shared.obtenerPerfil { [weak self] resultado in
@@ -57,7 +56,6 @@ class PerfilViewController: UIViewController {
         lblDireccion.text = textoDato(usuario.direccion)
     }
 
-    /// Los datos opcionales que aún no se registran se muestran con un guion.
     private func textoDato(_ valor: String?) -> String {
         guard let valor, !valor.isEmpty else { return "—" }
         return valor
@@ -77,7 +75,7 @@ class PerfilViewController: UIViewController {
         performSegue(withIdentifier: "mostrarEditarDatos", sender: nil)
     }
 
-    /// Accesos rápidos de la cuenta.
+    // Accesos rápidos de la cuenta.
     @IBAction func btnOpcionesCuenta(_ sender: UIButton) {
         let opciones = UIAlertController(title: "Opciones de cuenta", message: nil, preferredStyle: .actionSheet)
         opciones.addAction(UIAlertAction(title: "Mis solicitudes", style: .default) { [weak self] _ in
@@ -87,7 +85,6 @@ class PerfilViewController: UIViewController {
             self?.tabBarController?.selectedIndex = 0
         })
         opciones.addAction(UIAlertAction(title: "Cancelar", style: .cancel))
-        // En iPad el action sheet necesita un punto de origen
         opciones.popoverPresentationController?.sourceView = sender
         opciones.popoverPresentationController?.sourceRect = sender.bounds
         present(opciones, animated: true)

@@ -1,7 +1,7 @@
 import UIKit
 import CoreData
 
-/// Cancelar solicitud: el adoptante escribe el motivo (obligatorio, máximo 500 caracteres).
+// Cancelar solicitud: el adoptante escribe el motivo (obligatorio, máximo 500 caracteres).
 class CancelarSolicitudViewController: UIViewController, UITextViewDelegate {
 
     var solicitud: SolicitudEntity!
