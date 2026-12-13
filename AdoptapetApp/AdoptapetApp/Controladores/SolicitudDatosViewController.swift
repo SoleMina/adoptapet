@@ -96,6 +96,7 @@ class SolicitudDatosViewController: UIViewController, UITextFieldDelegate {
 
     private func configurarDocumento(_ tipo: DocumentoIdentidad) {
         segDocumento.selectedSegmentIndex = tipo.indice
+        segDocumento.setTitleTextAttributes([.foregroundColor: UIColor.white], for: .selected)
         segDocumento.addTarget(self, action: #selector(documentoCambio), for: .valueChanged)
         tipo.configurar(txtDNI)
     }
