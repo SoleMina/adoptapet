@@ -77,6 +77,11 @@ export class ApplicationApi {
     return this.http.put<ApplicationResponse>(apiUrl(`/applications/${id}/reschedule`), schedule);
   }
 
+  /** ADOPTER: withdraws one of their own applications while it is still PENDING. */
+  withdraw(id: number, body: ReasonRequest): Observable<ApplicationResponse> {
+    return this.http.put<ApplicationResponse>(apiUrl(`/applications/${id}/withdraw`), body);
+  }
+
   cancel(id: number, body: ReasonRequest): Observable<ApplicationResponse> {
     return this.http.put<ApplicationResponse>(apiUrl(`/applications/${id}/cancel`), body);
   }

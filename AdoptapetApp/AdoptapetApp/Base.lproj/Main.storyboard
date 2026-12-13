@@ -3958,13 +3958,26 @@
                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                 <textInputTraits key="textInputTraits" autocorrectionType="no" textContentType="familyName"/>
                                             </textField>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="DNI" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-4012-sol">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Documento de identidad" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-4012-sol">
                                                 <rect key="frame" x="0.0" y="436.33333333333337" width="345" height="19.333333333333314"/>
                                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
                                                 <color key="textColor" red="0.1176" green="0.043099999999999999" blue="0.22750000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="8 dígitos" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="ap-4003-sol">
+                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="ap-4500-doc">
+                                                <rect key="frame" x="0.0" y="463.66666666666663" width="345" height="37"/>
+                                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="36" id="ct-4500-doc"/>
+                                                </constraints>
+                                                <segments>
+                                                    <segment title="DNI"/>
+                                                    <segment title="CE"/>
+                                                    <segment title="Pasaporte"/>
+                                                </segments>
+                                                <color key="selectedSegmentTintColor" red="0.3569" green="0.1216" blue="0.83919999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </segmentedControl>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Número de documento" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="ap-4003-sol">
                                                 <rect key="frame" x="0.0" y="463.66666666666663" width="345" height="50"/>
                                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <constraints>
@@ -4128,7 +4141,10 @@
                                             <constraint firstItem="ap-4002-sol" firstAttribute="top" secondItem="ap-4010-sol" secondAttribute="bottom" constant="8" id="ct-82-ps"/>
                                             <constraint firstItem="ap-4002-sol" firstAttribute="leading" secondItem="ap-4010-sol" secondAttribute="leading" id="ct-86-ps"/>
                                             <constraint firstItem="ap-4010-sol" firstAttribute="trailing" secondItem="ap-4002-sol" secondAttribute="trailing" id="ct-87-ps"/>
-                                            <constraint firstItem="ap-4003-sol" firstAttribute="top" secondItem="ap-4012-sol" secondAttribute="bottom" constant="8" id="ct-89-ps"/>
+                                            <constraint firstItem="ap-4500-doc" firstAttribute="top" secondItem="ap-4012-sol" secondAttribute="bottom" constant="8" id="ct-4501-doc"/>
+                                            <constraint firstItem="ap-4500-doc" firstAttribute="leading" secondItem="ap-4012-sol" secondAttribute="leading" id="ct-4502-doc"/>
+                                            <constraint firstItem="ap-4012-sol" firstAttribute="trailing" secondItem="ap-4500-doc" secondAttribute="trailing" id="ct-4503-doc"/>
+                                            <constraint firstItem="ap-4003-sol" firstAttribute="top" secondItem="ap-4500-doc" secondAttribute="bottom" constant="10" id="ct-89-ps"/>
                                             <constraint firstItem="ap-4033-sol" firstAttribute="top" secondItem="ap-4032-sol" secondAttribute="bottom" constant="20" id="ct-9-ps"/>
                                             <constraint firstItem="ap-4003-sol" firstAttribute="leading" secondItem="ap-4012-sol" secondAttribute="leading" id="ct-93-ps"/>
                                             <constraint firstItem="ap-4012-sol" firstAttribute="trailing" secondItem="ap-4003-sol" secondAttribute="trailing" id="ct-94-ps"/>
@@ -4208,6 +4224,7 @@
                         <outlet property="txtApellidos" destination="ap-4002-sol" id="ol-4413-sol"/>
                         <outlet property="txtCorreo" destination="ap-4005-sol" id="ol-4416-sol"/>
                         <outlet property="txtDNI" destination="ap-4003-sol" id="ol-4414-sol"/>
+                        <outlet property="segDocumento" destination="ap-4500-doc" id="ol-4504-doc"/>
                         <outlet property="txtDireccion" destination="ap-4007-sol" id="ol-4418-sol"/>
                         <outlet property="txtFechaNacimiento" destination="ap-4004-sol" id="ol-4415-sol"/>
                         <outlet property="txtNombres" destination="ap-4001-sol" id="ol-4412-sol"/>
@@ -6868,13 +6885,26 @@
                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                 <textInputTraits key="textInputTraits" autocorrectionType="no" textContentType="familyName"/>
                                             </textField>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="DNI" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-188-f2">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Documento de identidad" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-188-f2">
                                                 <rect key="frame" x="0.0" y="420.33333333333337" width="345" height="19.333333333333314"/>
                                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
                                                 <color key="textColor" red="0.1176" green="0.043099999999999999" blue="0.22750000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="8 dígitos" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="ap-175-f2">
+                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="ap-4510-doc">
+                                                <rect key="frame" x="0.0" y="447.66666666666663" width="345" height="37"/>
+                                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="36" id="ct-4510-doc"/>
+                                                </constraints>
+                                                <segments>
+                                                    <segment title="DNI"/>
+                                                    <segment title="CE"/>
+                                                    <segment title="Pasaporte"/>
+                                                </segments>
+                                                <color key="selectedSegmentTintColor" red="0.3569" green="0.1216" blue="0.83919999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </segmentedControl>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Número de documento" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="ap-175-f2">
                                                 <rect key="frame" x="0.0" y="447.66666666666663" width="345" height="50"/>
                                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <constraints>
@@ -6999,7 +7029,10 @@
                                             <constraint firstItem="ap-188-f2" firstAttribute="top" secondItem="ap-174-f2" secondAttribute="bottom" constant="14" id="ct-256-f2"/>
                                             <constraint firstItem="ap-188-f2" firstAttribute="leading" secondItem="ap-184-f2" secondAttribute="leading" id="ct-257-f2"/>
                                             <constraint firstAttribute="trailing" secondItem="ap-188-f2" secondAttribute="trailing" id="ct-258-f2"/>
-                                            <constraint firstItem="ap-175-f2" firstAttribute="top" secondItem="ap-188-f2" secondAttribute="bottom" constant="8" id="ct-259-f2"/>
+                                            <constraint firstItem="ap-4510-doc" firstAttribute="top" secondItem="ap-188-f2" secondAttribute="bottom" constant="8" id="ct-4511-doc"/>
+                                            <constraint firstItem="ap-4510-doc" firstAttribute="leading" secondItem="ap-188-f2" secondAttribute="leading" id="ct-4512-doc"/>
+                                            <constraint firstItem="ap-188-f2" firstAttribute="trailing" secondItem="ap-4510-doc" secondAttribute="trailing" id="ct-4513-doc"/>
+                                            <constraint firstItem="ap-175-f2" firstAttribute="top" secondItem="ap-4510-doc" secondAttribute="bottom" constant="10" id="ct-259-f2"/>
                                             <constraint firstItem="ap-175-f2" firstAttribute="leading" secondItem="ap-184-f2" secondAttribute="leading" id="ct-260-f2"/>
                                             <constraint firstAttribute="trailing" secondItem="ap-175-f2" secondAttribute="trailing" id="ct-261-f2"/>
                                             <constraint firstItem="ap-189-f2" firstAttribute="top" secondItem="ap-175-f2" secondAttribute="bottom" constant="14" id="ct-262-f2"/>
@@ -7115,6 +7148,7 @@
                         <outlet property="txtApellidos" destination="ap-174-f2" id="ol-317-f2"/>
                         <outlet property="txtCorreo" destination="ap-177-f2" id="ol-320-f2"/>
                         <outlet property="txtDNI" destination="ap-175-f2" id="ol-318-f2"/>
+                        <outlet property="segDocumento" destination="ap-4510-doc" id="ol-4514-doc"/>
                         <outlet property="txtDireccion" destination="ap-179-f2" id="ol-322-f2"/>
                         <outlet property="txtFechaNacimiento" destination="ap-176-f2" id="ol-319-f2"/>
                         <outlet property="txtNombres" destination="ap-173-f2" id="ol-316-f2"/>

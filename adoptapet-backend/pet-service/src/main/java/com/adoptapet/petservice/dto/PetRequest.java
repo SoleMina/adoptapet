@@ -4,6 +4,7 @@ import com.adoptapet.petservice.model.HealthStatus;
 import com.adoptapet.petservice.model.Sex;
 import com.adoptapet.petservice.model.SterilizationStatus;
 
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -54,4 +55,9 @@ public class PetRequest {
 
 	/** Required on update: the version the client last read. */
 	private Long version;
+
+	@AssertTrue(message = "the pet must be at least 1 month old")
+	public boolean isAgeValid() {
+		return ageYears == null || ageMonths == null || ageYears * 12 + ageMonths >= 1;
+	}
 }

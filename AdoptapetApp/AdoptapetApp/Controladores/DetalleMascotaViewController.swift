@@ -68,7 +68,9 @@ class DetalleMascotaViewController: UIViewController {
     private func solicitudExistente() -> SolicitudEntity? {
         guard let mascota, let usuario = Sesion.usuarioActual else { return nil }
         let request: NSFetchRequest<SolicitudEntity> = SolicitudEntity.fetchRequest()
-        request.predicate = NSPredicate(format: "mascota == %@ AND usuario == %@ AND estado != %@", mascota, usuario, "Cancelada")
+        // Solo bloquean las solicitudes activas: después de un rechazo o una cancelación se puede postular otra vez.
+        request.predicate = NSPredicate(format: "mascota == %@ AND usuario == %@ AND estado IN %@", mascota, usuario,
+                                        ["En revisión", "Aprobada", "Completada", "No asistió"])
         request.fetchLimit = 1
         return try? Sesion.contexto.fetch(request).first
     }

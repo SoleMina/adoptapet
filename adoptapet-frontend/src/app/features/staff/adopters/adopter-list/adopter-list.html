@@ -9,7 +9,7 @@
       id="search"
       class="ap-input"
       type="search"
-      placeholder="Buscar por nombre o DNI"
+      placeholder="Buscar por nombre o documento"
       autocomplete="off"
       [value]="search()"
       (input)="search.set(searchInput.value)"
@@ -33,7 +33,7 @@
       <thead>
         <tr>
           <th scope="col">Nombre</th>
-          <th scope="col">DNI</th>
+          <th scope="col">Documento</th>
           <th scope="col">Contacto</th>
           <th scope="col">Estado</th>
           <th scope="col">Solicitudes</th>
@@ -47,7 +47,7 @@
               <app-avatar [person]="adopter" />
               <strong>{{ adopter.firstName }} {{ adopter.lastName }}</strong>
             </td>
-            <td data-label="DNI">{{ adopter.dni }}</td>
+            <td data-label="Documento">{{ adopter.dni }}</td>
             <td data-label="Contacto">{{ adopter.phone }}</td>
             <td data-label="Estado">
               <span class="ap-badge" [attr.data-tone]="adopter.active ? 'success' : 'neutral'">

@@ -8,6 +8,7 @@ class SolicitudBorrador {
     // Paso 1
     var nombres = ""
     var apellidos = ""
+    var documentoTipo = DocumentoIdentidad.dni
     var dni = ""
     var fechaNacimiento: Date?
     var correo = ""
@@ -34,6 +35,7 @@ class SolicitudBorrador {
         apellidos = usuario?.apellidos ?? ""
         correo = usuario?.correo ?? ""
         // Lo que ya guardó en su perfil llega prellenado al paso 1
+        documentoTipo = DocumentoIdentidad.desde(usuario?.documentoTipo)
         dni = usuario?.dni ?? ""
         fechaNacimiento = usuario?.fechaNacimiento
         telefono = usuario?.telefono ?? ""
@@ -69,7 +71,10 @@ class SolicitudBorrador {
         solicitud.documentoDomicilio = documentoDomicilio
         solicitud.documentoDomicilioNombre = documentoDomicilioNombre
         // Completa en el perfil los datos que el usuario aún no había registrado
-        if (usuario.dni ?? "").isEmpty { usuario.dni = dni }
+        if (usuario.dni ?? "").isEmpty {
+            usuario.dni = dni
+            usuario.documentoTipo = documentoTipo.rawValue
+        }
         if usuario.fechaNacimiento == nil { usuario.fechaNacimiento = fechaNacimiento }
         if (usuario.telefono ?? "").isEmpty { usuario.telefono = telefono }
         if (usuario.direccion ?? "").isEmpty { usuario.direccion = direccion }
@@ -92,6 +97,7 @@ class SolicitudBorrador {
         guard let fecha else { return "—" }
         let formato = DateFormatter()
         formato.dateFormat = "dd/MM/yyyy"
+        formato.timeZone = ValidacionDatos.calendarioLima.timeZone
         return formato.string(from: fecha)
     }
 

@@ -213,7 +213,38 @@ enum APIError: LocalizedError {
         "Only PDF, JPG or PNG files are allowed": "Los documentos deben ser PDF, JPG o PNG.",
         "Only pending applications can be withdrawn": "Solo puedes cancelar solicitudes pendientes.",
         "Staff accounts sign in on the web with their username": "Las cuentas del albergue ingresan desde la web.",
-        "First and last name are required to create the account": "Faltan tus nombres y apellidos para crear la cuenta."
+        "First and last name are required to create the account": "Faltan tus nombres y apellidos para crear la cuenta.",
+        "Invalid Firebase token": "No pudimos validar tu sesión. Vuelve a iniciar sesión.",
+        "Invalid or expired Firebase token": "Tu sesión venció. Vuelve a iniciar sesión.",
+        "The Firebase account has no email": "Tu cuenta no tiene un correo registrado.",
+        "The DNI and the proof of address are required": "Adjunta tu documento de identidad y tu comprobante de domicilio.",
+        "Complete your profile before applying: birth date, identity document and phone are required":
+            "Completa tu perfil antes de postular: fecha de nacimiento, documento de identidad y teléfono.",
+        "You must be at least 18 years old to adopt": "Debes ser mayor de 18 años para adoptar.",
+        "The document number does not match the document type": "El número de documento no coincide con el tipo elegido.",
+        "The file content does not match its type": "El archivo está dañado o no es un PDF, JPG o PNG válido."
+    ]
+
+    // Campos que el backend marca como inválidos, explicados en español.
+    private static let camposInvalidos = [
+        "adult": "Debes ser mayor de 18 años.",
+        "dniValid": "El número de documento no coincide con el tipo elegido.",
+        "dni": "Revisa el número de documento.",
+        "documentType": "Elige el tipo de documento.",
+        "firstName": "Revisa tus nombres (máximo 100 caracteres).",
+        "lastName": "Revisa tus apellidos (máximo 100 caracteres).",
+        "email": "Revisa tu correo electrónico.",
+        "phone": "El teléfono debe tener 9 dígitos.",
+        "birthDate": "Revisa tu fecha de nacimiento.",
+        "address": "La dirección puede tener hasta 250 caracteres.",
+        "householdSize": "Indica entre 1 y 30 personas en tu hogar.",
+        "adoptionReason": "Revisa el motivo de adopción (máximo 1000 caracteres).",
+        "housingType": "Elige el tipo de vivienda.",
+        "petExperience": "Revisa tu experiencia con mascotas.",
+        "otherPets": "Indica si tienes otras mascotas.",
+        "comments": "Los comentarios son demasiado largos.",
+        "reason": "Revisa el motivo (máximo 500 caracteres).",
+        "username": "Usa de 3 a 50 letras minúsculas, números, punto, guion o guion bajo."
     ]
 
     static func traducir(_ error: ErrorAPI?, codigo: Int) -> String {
@@ -227,14 +258,18 @@ enum APIError: LocalizedError {
             return "El servidor aún no tiene configurado el ingreso con Firebase."
         }
         if let campos = error?.errors, !campos.isEmpty {
-            return "Revisa los datos: " + campos.keys.sorted().joined(separator: ", ") + "."
+            let mensajes = campos.keys.sorted().map { camposInvalidos[$0] ?? "Hay un dato que no es válido." }
+            return Array(NSOrderedSet(array: mensajes)).compactMap { $0 as? String }.joined(separator: "\n")
         }
         switch codigo {
+        case 400: return "Revisa los datos ingresados e intenta nuevamente."
+        case 401: return "No pudimos validar tu sesión. Vuelve a iniciar sesión."
         case 403: return "No tienes permiso para realizar esta acción."
         case 404: return "No encontramos lo que buscabas."
+        case 409: return "No se pudo completar la acción porque los datos cambiaron. Actualiza e intenta de nuevo."
         case 413: return "Los archivos son demasiado grandes."
         case 500...599: return "El servidor de AdoptaPet no está disponible. Intenta más tarde."
-        default: return error?.detail ?? "Ocurrió un error (código \(codigo))."
+        default: return "Ocurrió un error (código \(codigo)). Intenta nuevamente."
         }
     }
 

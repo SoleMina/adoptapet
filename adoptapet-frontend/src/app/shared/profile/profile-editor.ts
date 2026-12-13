@@ -6,7 +6,7 @@ import { AuthStore } from '@core/auth/auth-store';
 import { ApiError } from '@core/errors/api-error';
 import { applyServerErrors } from '@core/errors/server-errors';
 import { ROLE_LABEL } from '@core/i18n/labels';
-import { UpdateUserRequest, UserResponse } from '@core/models/user';
+import { DocumentType, UpdateUserRequest, UserResponse } from '@core/models/user';
 import { Notify } from '@core/ui/notify';
 import { initialsOf } from '@shared/utils/initials';
 import { valueOf } from '@shared/utils/resource';
@@ -36,15 +36,19 @@ export class ProfileEditor {
   readonly user = computed(() => valueOf(this.profile));
   readonly initials = computed(() => initialsOf(this.user() ?? {}));
 
-  readonly form = inject(FormBuilder).nonNullable.group({
-    firstName: ['', [Validators.required, Validators.maxLength(100)]],
-    lastName: ['', [Validators.required, Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(150)]],
-    dni: ['', [Validators.required, AppValidators.dni]],
-    birthDate: ['', [Validators.required, AppValidators.pastDate]],
-    phone: ['', [Validators.required, AppValidators.phone]],
-    address: ['', Validators.maxLength(250)],
-  });
+  readonly form = inject(FormBuilder).nonNullable.group(
+    {
+      firstName: ['', [AppValidators.notBlank, Validators.maxLength(100)]],
+      lastName: ['', [AppValidators.notBlank, Validators.maxLength(100)]],
+      email: ['', [Validators.required, Validators.email, Validators.maxLength(150)]],
+      documentType: ['DNI' as DocumentType, Validators.required],
+      dni: ['', Validators.required],
+      birthDate: ['', [Validators.required, AppValidators.adult]],
+      phone: ['', [Validators.required, AppValidators.phone]],
+      address: ['', Validators.maxLength(250)],
+    },
+    { validators: AppValidators.documentNumber('documentType', 'dni') },
+  );
 
   readonly saving = signal(false);
   readonly error = signal<string | null>(null);
@@ -95,6 +99,7 @@ export class ProfileEditor {
       firstName: user.firstName ?? '',
       lastName: user.lastName ?? '',
       email: user.email ?? '',
+      documentType: user.documentType ?? 'DNI',
       dni: user.dni ?? '',
       birthDate: user.birthDate ?? '',
       phone: user.phone ?? '',
@@ -108,7 +113,8 @@ export class ProfileEditor {
       firstName: value.firstName.trim(),
       lastName: value.lastName.trim(),
       email: value.email.trim(),
-      dni: value.dni.trim(),
+      documentType: value.documentType,
+      dni: value.dni.trim().toUpperCase(),
       birthDate: value.birthDate,
       phone: value.phone.trim(),
       address: value.address.trim() || undefined,

@@ -31,6 +31,7 @@ extension UsuarioEntity {
         correo = api.email
         nombres = api.firstName ?? ""
         apellidos = api.lastName ?? ""
+        documentoTipo = DocumentoIdentidad.desde(api.documentType).rawValue
         dni = api.dni
         fechaNacimiento = APIService.fecha(api.birthDate)
         telefono = api.phone

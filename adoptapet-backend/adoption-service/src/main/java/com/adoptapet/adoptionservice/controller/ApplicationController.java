@@ -138,7 +138,7 @@ public class ApplicationController {
 	public ResponseEntity<byte[]> generateAct(@PathVariable Long id, @AuthenticationPrincipal AuthUser user) {
 		return ResponseEntity.ok()
 				.contentType(MediaType.APPLICATION_PDF)
-				.header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.inline().filename("act_" + id + ".pdf").build().toString())
+				.header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.inline().filename("acta_adopcion_" + id + ".pdf").build().toString())
 				.body(service.generateAct(id, user));
 	}
 

@@ -21,6 +21,7 @@ import { PetPhoto } from '@shared/components/pet-photo/pet-photo';
 import { petBadges, petFacts } from '@shared/utils/pet-info';
 import { ApplicationSent } from './application-sent/application-sent';
 import { valueOf } from '@shared/utils/resource';
+import { AppValidators } from '@shared/validators/validators';
 
 type Step = 1 | 2 | 3 | 4;
 
@@ -84,11 +85,14 @@ export class Apply {
   protected readonly documentsTouched = signal(false);
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
-    adoptionReason: ['', [Validators.required, Validators.maxLength(1000)]],
-    housingType: ['', [Validators.required, Validators.maxLength(100)]],
-    petExperience: ['', [Validators.required, Validators.maxLength(1000)]],
+    adoptionReason: ['', [AppValidators.notBlank, Validators.maxLength(1000)]],
+    housingType: ['', [AppValidators.notBlank, Validators.maxLength(100)]],
+    petExperience: ['', [AppValidators.notBlank, Validators.maxLength(1000)]],
     otherPets: ['', Validators.maxLength(500)],
-    householdSize: [1, [Validators.required, Validators.min(1), Validators.max(30)]],
+    householdSize: [
+      1,
+      [Validators.required, Validators.min(1), Validators.max(30), AppValidators.integer],
+    ],
     comments: ['', Validators.maxLength(1000)],
   });
   protected readonly controls = this.form.controls;

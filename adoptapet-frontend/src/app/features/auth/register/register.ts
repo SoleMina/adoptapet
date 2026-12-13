@@ -6,11 +6,17 @@ import { Router, RouterLink } from '@angular/router';
 import { Auth } from '@core/auth/auth';
 import { ApiError } from '@core/errors/api-error';
 import { applyServerErrors } from '@core/errors/server-errors';
-import { RegisterRequest } from '@core/models/user';
+import { DOCUMENT_TYPE_LABEL } from '@core/i18n/labels';
+import { DocumentType, RegisterRequest } from '@core/models/user';
 import { Notify } from '@core/ui/notify';
 import { FieldError } from '@shared/components/field-error/field-error';
 import { PageHeader } from '@shared/components/page-header/page-header';
-import { AppValidators } from '@shared/validators/validators';
+import {
+  AppValidators,
+  DOCUMENT_RULES,
+  maxAdultBirthDate,
+  minBirthDate,
+} from '@shared/validators/validators';
 
 type Step = 1 | 2;
 
@@ -51,8 +57,16 @@ export class Register {
   protected readonly submitting = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly showPassword = signal(false);
-  /** The newest allowed birth date (yesterday), for the date picker. */
-  protected readonly maxBirthDate = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+  /** The newest allowed birth date (18 years ago), for the date picker. */
+  protected readonly maxBirthDate = maxAdultBirthDate();
+  protected readonly minBirthDate = minBirthDate();
+
+  protected readonly documentTypes = Object.keys(DOCUMENT_RULES) as DocumentType[];
+  protected readonly documentLabel = DOCUMENT_TYPE_LABEL;
+
+  protected documentRule(type: DocumentType) {
+    return DOCUMENT_RULES[type] ?? DOCUMENT_RULES.DNI;
+  }
 
   protected readonly form = this.fb.group({
     account: this.fb.group(
@@ -64,14 +78,18 @@ export class Register {
       },
       { validators: AppValidators.matchFields('password', 'confirmPassword') },
     ),
-    personal: this.fb.group({
-      firstName: ['', [Validators.required, Validators.maxLength(100)]],
-      lastName: ['', [Validators.required, Validators.maxLength(100)]],
-      dni: ['', [Validators.required, AppValidators.dni]],
-      birthDate: ['', [Validators.required, AppValidators.pastDate]],
-      phone: ['', [Validators.required, AppValidators.phone]],
-      address: ['', Validators.maxLength(250)],
-    }),
+    personal: this.fb.group(
+      {
+        firstName: ['', [AppValidators.notBlank, Validators.maxLength(100)]],
+        lastName: ['', [AppValidators.notBlank, Validators.maxLength(100)]],
+        documentType: ['DNI' as DocumentType, Validators.required],
+        dni: ['', Validators.required],
+        birthDate: ['', [Validators.required, AppValidators.adult]],
+        phone: ['', [Validators.required, AppValidators.phone]],
+        address: ['', Validators.maxLength(250)],
+      },
+      { validators: AppValidators.documentNumber('documentType', 'dni') },
+    ),
   });
 
   protected readonly account = this.form.controls.account.controls;
@@ -135,7 +153,8 @@ export class Register {
       password: account.password,
       firstName: personal.firstName.trim(),
       lastName: personal.lastName.trim(),
-      dni: personal.dni.trim(),
+      documentType: personal.documentType,
+      dni: personal.dni.trim().toUpperCase(),
       birthDate: personal.birthDate,
       phone: personal.phone.trim(),
       address: personal.address.trim() || undefined,

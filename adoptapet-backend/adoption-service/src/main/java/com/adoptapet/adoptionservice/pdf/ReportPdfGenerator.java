@@ -22,7 +22,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ReportPdfGenerator {
 
-	private static final String[] COLUMNS = { "Adopter", "Pet", "Status", "Housing", "People", "Date" };
+	private static final String[] COLUMNS = { "Adoptante", "Mascota", "Estado", "Vivienda", "Personas", "Fecha" };
 	private static final float[] COLUMN_X = { 0, 140, 235, 320, 410, 455 };
 	private static final int[] MAX_CHARS = { 28, 18, 14, 16, 6, 12 };
 
@@ -33,35 +33,35 @@ public class ReportPdfGenerator {
 
 		long completed = count(applications, ApplicationStatus.COMPLETED);
 
-		try (PdfWriter pdf = new PdfWriter("Administrative report")) {
-			pdf.header("ADOPTIONS REPORT", "Generated on " + LocalDate.now(clock));
+		try (PdfWriter pdf = new PdfWriter("Reporte administrativo")) {
+			pdf.header("REPORTE DE ADOPCIONES", "Generado el " + PdfTexts.date(LocalDate.now(clock)));
 
-			pdf.metrics(new String[] { "Pets", "Available", "Applications", "Completed" },
+			pdf.metrics(new String[] { "Mascotas", "Disponibles", "Solicitudes", "Completadas" },
 					new long[] { pets.size(), pets.stream().filter(PetInfo::isAvailable).count(), applications.size(), completed });
 
-			pdf.section("Key indicators");
+			pdf.section("Indicadores clave");
 			for (ApplicationStatus status : ApplicationStatus.values()) {
-				pdf.field(status.name(), count(applications, status));
+				pdf.field(PdfTexts.applicationStatus(status), count(applications, status));
 			}
-			pdf.field("Completion rate", percent(completed, applications.size()) + "%");
+			pdf.field("Tasa de adopciones completadas", percent(completed, applications.size()) + "%");
 			pdf.space(8);
 
-			pdf.section("Pets by status");
-			groupAndPrint(pdf, pets, PetInfo::getAdoptionStatus);
+			pdf.section("Mascotas por estado");
+			groupAndPrint(pdf, pets, pet -> PdfTexts.adoptionStatus(pet.getAdoptionStatus()));
 
-			pdf.section("Pets by species");
+			pdf.section("Mascotas por especie");
 			groupAndPrint(pdf, pets, PetInfo::getSpecies);
 
-			pdf.section("Applications detail");
+			pdf.section("Detalle de solicitudes");
 			pdf.tableHeader(COLUMNS, COLUMN_X);
 			for (AdoptionApplication application : applications) {
 				pdf.tableRow(new String[] {
 						adopterNames.getOrDefault(application.getAdopterId(), "#" + application.getAdopterId()),
 						application.getPetName(),
-						application.getStatus().name(),
+						PdfTexts.applicationStatus(application.getStatus()),
 						application.getHousingType(),
 						String.valueOf(application.getHouseholdSize()),
-						application.getCreatedAt() == null ? "" : application.getCreatedAt().toLocalDate().toString()
+						application.getCreatedAt() == null ? "" : PdfTexts.date(application.getCreatedAt().toLocalDate())
 				}, COLUMN_X, MAX_CHARS);
 			}
 			return pdf.toBytes();

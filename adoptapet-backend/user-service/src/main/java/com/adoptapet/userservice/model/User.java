@@ -50,7 +50,13 @@ public class User {
 	@Column(length = 100)
 	private String lastName;
 
-	@Column(unique = true, length = 8)
+	/** DNI, CE or PASSPORT. Null in rows created before it existed: they are DNI. */
+	@Enumerated(EnumType.STRING)
+	@Column(length = 20)
+	private IdentityDocumentType documentType;
+
+	/** Number of the identity document (DNI, CE or passport). */
+	@Column(unique = true, length = 12)
 	private String dni;
 
 	private LocalDate birthDate;

@@ -17,6 +17,7 @@ import { StateView } from '@shared/components/state-view/state-view';
 import { FieldError } from '@shared/components/field-error/field-error';
 import { PanelHeader } from '@shared/components/panel-header/panel-header';
 import { valueOf } from '@shared/utils/resource';
+import { AppValidators } from '@shared/validators/validators';
 
 /** Same rule as pet-service: JPG, PNG or WEBP, up to 5 MB. */
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -71,17 +72,26 @@ export class PetForm {
   });
   private readonly loaded = computed(() => valueOf(this.pet));
 
-  protected readonly form = inject(FormBuilder).nonNullable.group({
-    name: ['', [Validators.required, Validators.maxLength(50)]],
-    species: ['Perro', [Validators.required, Validators.maxLength(30)]],
-    breed: ['', [Validators.required, Validators.maxLength(50)]],
-    sex: ['FEMALE' as Sex, Validators.required],
-    ageYears: [0, [Validators.required, Validators.min(0), Validators.max(30)]],
-    ageMonths: [0, [Validators.required, Validators.min(0), Validators.max(11)]],
-    healthStatus: ['HEALTHY' as HealthStatus, Validators.required],
-    sterilizationStatus: ['UNKNOWN' as SterilizationStatus, Validators.required],
-    observations: ['', Validators.maxLength(500)],
-  });
+  protected readonly form = inject(FormBuilder).nonNullable.group(
+    {
+      name: ['', [AppValidators.notBlank, Validators.maxLength(50)]],
+      species: ['Perro', [AppValidators.notBlank, Validators.maxLength(30)]],
+      breed: ['', [AppValidators.notBlank, Validators.maxLength(50)]],
+      sex: ['FEMALE' as Sex, Validators.required],
+      ageYears: [
+        0,
+        [Validators.required, Validators.min(0), Validators.max(30), AppValidators.integer],
+      ],
+      ageMonths: [
+        0,
+        [Validators.required, Validators.min(0), Validators.max(11), AppValidators.integer],
+      ],
+      healthStatus: ['HEALTHY' as HealthStatus, Validators.required],
+      sterilizationStatus: ['UNKNOWN' as SterilizationStatus, Validators.required],
+      observations: ['', Validators.maxLength(500)],
+    },
+    { validators: AppValidators.minPetAge('ageYears', 'ageMonths') },
+  );
   protected readonly controls = this.form.controls;
 
   /** The pet may have a species that is not in the list (free text in the backend): keep it selectable. */

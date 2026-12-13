@@ -14,6 +14,7 @@ public class AdopterSummaryResponse {
 	private String username;
 	private String firstName;
 	private String lastName;
+	private String documentType;
 	private String dni;
 	private LocalDate birthDate;
 	private String email;

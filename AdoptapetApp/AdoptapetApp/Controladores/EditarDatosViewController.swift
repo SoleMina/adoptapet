@@ -7,6 +7,7 @@ class EditarDatosViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var txtUsuario: UITextField!
     @IBOutlet weak var txtNombres: UITextField!
     @IBOutlet weak var txtApellidos: UITextField!
+    @IBOutlet weak var segDocumento: UISegmentedControl!
     @IBOutlet weak var txtDNI: UITextField!
     @IBOutlet weak var txtFechaNacimiento: UITextField!
     @IBOutlet weak var txtCorreo: UITextField!
@@ -28,6 +29,7 @@ class EditarDatosViewController: UIViewController, UITextFieldDelegate {
         txtUsuario.text = usuario.usuario
         txtNombres.text = usuario.nombres
         txtApellidos.text = usuario.apellidos
+        configurarDocumento(DocumentoIdentidad.desde(usuario.documentoTipo))
         txtDNI.text = usuario.dni
         txtCorreo.text = usuario.correo
         txtTelefono.text = usuario.telefono
@@ -43,11 +45,8 @@ class EditarDatosViewController: UIViewController, UITextFieldDelegate {
 
     // La fecha se elige con un UIDatePicker en lugar del teclado (igual que en el paso 1 de la solicitud).
     private func configurarSelectorFecha() {
-        selectorFecha.datePickerMode = .date
-        selectorFecha.preferredDatePickerStyle = .wheels
-        selectorFecha.locale = Locale(identifier: "es_PE")
-        selectorFecha.maximumDate = Date()
-        selectorFecha.date = Calendar.current.date(byAdding: .year, value: -25, to: Date()) ?? Date()
+        // Solo mayores de 18 (y menores de 120) años, contados en hora de Lima como en el backend.
+        ValidacionDatos.configurar(selectorFecha)
         selectorFecha.addTarget(self, action: #selector(fechaCambio), for: .valueChanged)
         txtFechaNacimiento.inputView = selectorFecha
 
@@ -74,6 +73,22 @@ class EditarDatosViewController: UIViewController, UITextFieldDelegate {
         }
     }
 
+    // MARK: - Documento de identidad
+
+    private var documentoSeleccionado: DocumentoIdentidad {
+        DocumentoIdentidad.allCases[max(0, segDocumento.selectedSegmentIndex)]
+    }
+
+    private func configurarDocumento(_ tipo: DocumentoIdentidad) {
+        segDocumento.selectedSegmentIndex = tipo.indice
+        segDocumento.addTarget(self, action: #selector(documentoCambio), for: .valueChanged)
+        tipo.configurar(txtDNI)
+    }
+
+    @objc private func documentoCambio() {
+        documentoSeleccionado.configurar(txtDNI)
+    }
+
     // MARK: - Acciones
 
     @IBAction func btnAtras(_ sender: UIButton) {
@@ -90,18 +105,23 @@ class EditarDatosViewController: UIViewController, UITextFieldDelegate {
 
         let nombres = limpiar(txtNombres)
         let apellidos = limpiar(txtApellidos)
-        let dni = limpiar(txtDNI)
+        let documento = documentoSeleccionado
+        let dni = DocumentoIdentidad.normalizar(txtDNI.text ?? "")
         let correo = limpiar(txtCorreo).lowercased()
         let telefono = limpiar(txtTelefono)
         let direccion = limpiar(txtDireccion)
 
         // El backend exige todos los datos menos la dirección
         if nombres.isEmpty || apellidos.isEmpty || correo.isEmpty || dni.isEmpty || telefono.isEmpty || fechaNacimiento == nil {
-            mostrarAlerta(titulo: "Datos faltantes", mensaje: "Completa nombres, apellidos, DNI, fecha de nacimiento, correo y teléfono.")
+            mostrarAlerta(titulo: "Datos faltantes", mensaje: "Completa nombres, apellidos, documento, fecha de nacimiento, correo y teléfono.")
             return
         }
-        if dni.count != 8 || !dni.allSatisfy(\.isNumber) {
-            mostrarAlerta(titulo: "DNI inválido", mensaje: "El DNI debe tener 8 dígitos.")
+        if let error = ValidacionDatos.errorLongitudes(nombres: nombres, apellidos: apellidos, direccion: direccion) {
+            mostrarAlerta(titulo: "Dato muy largo", mensaje: error)
+            return
+        }
+        if !documento.esValido(dni) {
+            mostrarAlerta(titulo: "Documento inválido", mensaje: documento.mensaje)
             return
         }
         if !correo.contains("@") || !correo.contains(".") {
@@ -112,18 +132,18 @@ class EditarDatosViewController: UIViewController, UITextFieldDelegate {
             mostrarAlerta(titulo: "Correo en uso", mensaje: "Ese correo ya pertenece a otra cuenta.")
             return
         }
-        if telefono.count != 9 || !telefono.allSatisfy(\.isNumber) {
+        if !ValidacionDatos.telefonoValido(telefono) {
             mostrarAlerta(titulo: "Teléfono inválido", mensaje: "El teléfono debe tener 9 dígitos.")
             return
         }
-        if let fecha = fechaNacimiento,
-           let edad = Calendar.current.dateComponents([.year], from: fecha, to: Date()).year, edad < 18 {
-            mostrarAlerta(titulo: "Edad mínima", mensaje: "Debes ser mayor de edad para adoptar.")
+        if let fecha = fechaNacimiento, !ValidacionDatos.esMayorDeEdad(fecha) {
+            mostrarAlerta(titulo: "Edad mínima", mensaje: "Debes ser mayor de 18 años.")
             return
         }
 
         mostrarGuardando(true)
-        let perfil = PerfilPeticion(email: correo, firstName: nombres, lastName: apellidos, dni: dni,
+        let perfil = PerfilPeticion(email: correo, firstName: nombres, lastName: apellidos,
+                                    documentType: documento.rawValue, dni: dni,
                                     birthDate: APIService.textoFechaAPI(fechaNacimiento ?? Date()), phone: telefono,
                                     address: direccion.isEmpty ? nil : direccion)
 

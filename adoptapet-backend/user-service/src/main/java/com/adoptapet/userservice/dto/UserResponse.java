@@ -19,6 +19,7 @@ public class UserResponse {
 	private String deactivationReason;
 	private String firstName;
 	private String lastName;
+	private String documentType;
 	private String dni;
 	private LocalDate birthDate;
 	private String phone;
@@ -35,6 +36,7 @@ public class UserResponse {
 		response.setDeactivationReason(user.getDeactivationReason());
 		response.setFirstName(user.getFirstName());
 		response.setLastName(user.getLastName());
+		response.setDocumentType(PersonRules.typeOrDefault(user.getDocumentType()).name());
 		response.setDni(user.getDni());
 		response.setBirthDate(user.getBirthDate());
 		response.setPhone(user.getPhone());

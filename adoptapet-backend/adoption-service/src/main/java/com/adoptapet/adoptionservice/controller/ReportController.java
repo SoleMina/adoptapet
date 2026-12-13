@@ -31,7 +31,7 @@ public class ReportController {
 	@PreAuthorize("hasRole('ADMIN')")
 	public ResponseEntity<byte[]> general(@RequestParam(required = false) ApplicationStatus applicationStatus,
 			@RequestParam(required = false) String petStatus, @RequestParam(required = false) String species) {
-		String fileName = "adoptions_report_" + LocalDate.now(clock) + ".pdf";
+		String fileName = "reporte_adopciones_" + LocalDate.now(clock) + ".pdf";
 		return ResponseEntity.ok()
 				.contentType(MediaType.APPLICATION_PDF)
 				.header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment().filename(fileName).build().toString())

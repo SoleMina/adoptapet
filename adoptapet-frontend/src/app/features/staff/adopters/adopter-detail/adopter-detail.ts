@@ -7,7 +7,11 @@ import { AdopterApi } from '@core/api/adopter-api';
 import { ApplicationApi } from '@core/api/application-api';
 import { PetApi } from '@core/api/pet-api';
 import { AuthStore } from '@core/auth/auth-store';
-import { APPLICATION_STATUS_LABEL, APPLICATION_STATUS_TONE } from '@core/i18n/labels';
+import {
+  APPLICATION_STATUS_LABEL,
+  APPLICATION_STATUS_TONE,
+  DOCUMENT_TYPE_LABEL,
+} from '@core/i18n/labels';
 import { AdopterSummaryResponse } from '@core/models/adopter';
 import { Avatar } from '@shared/components/avatar/avatar';
 import { EmptyState } from '@shared/components/empty-state/empty-state';
@@ -40,6 +44,7 @@ export class AdopterDetail {
   private readonly petApi = inject(PetApi);
   private readonly activation = inject(UserActivation);
   protected readonly isAdmin = inject(AuthStore).isAdmin;
+  protected readonly documentLabel = DOCUMENT_TYPE_LABEL;
 
   /** Route param :id (component input binding). */
   readonly id = input.required<string>();

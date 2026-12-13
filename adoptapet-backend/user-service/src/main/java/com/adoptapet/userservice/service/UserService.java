@@ -8,9 +8,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.adoptapet.shared.exception.ApiException;
+import com.adoptapet.userservice.dto.PersonRules;
 import com.adoptapet.userservice.dto.RegisterRequest;
 import com.adoptapet.userservice.dto.UpdateUserRequest;
 import com.adoptapet.userservice.dto.UserResponse;
+import com.adoptapet.userservice.model.IdentityDocumentType;
 import com.adoptapet.userservice.model.Role;
 import com.adoptapet.userservice.model.User;
 import com.adoptapet.userservice.repository.UserRepository;
@@ -35,7 +37,8 @@ public class UserService {
 		if (repository.existsByEmail(email)) {
 			throw ApiException.conflict("Email is already registered");
 		}
-		if (repository.existsByDni(request.getDni())) {
+		String dni = PersonRules.normalizeNumber(request.getDni());
+		if (repository.existsByDni(dni)) {
 			throw ApiException.conflict("DNI is already registered");
 		}
 
@@ -47,7 +50,8 @@ public class UserService {
 		user.setActive(true);
 		user.setFirstName(request.getFirstName());
 		user.setLastName(request.getLastName());
-		user.setDni(request.getDni());
+		user.setDocumentType(PersonRules.typeOrDefault(request.getDocumentType()));
+		user.setDni(dni);
 		user.setBirthDate(request.getBirthDate());
 		user.setPhone(request.getPhone());
 		user.setAddress(request.getAddress());
@@ -74,14 +78,22 @@ public class UserService {
 		if (repository.existsByEmailAndIdNot(email, id)) {
 			throw ApiException.conflict("Email is already registered");
 		}
-		if (repository.existsByDniAndIdNot(request.getDni(), id)) {
+		String dni = PersonRules.normalizeNumber(request.getDni());
+		if (repository.existsByDniAndIdNot(dni, id)) {
 			throw ApiException.conflict("DNI is already registered");
 		}
 
 		user.setEmail(email);
 		user.setFirstName(request.getFirstName());
 		user.setLastName(request.getLastName());
-		user.setDni(request.getDni());
+		// Clients that do not send the type (the iOS app before it had one) keep the stored type.
+		IdentityDocumentType documentType = request.getDocumentType() != null ? request.getDocumentType()
+				: PersonRules.typeOrDefault(user.getDocumentType());
+		if (!PersonRules.validDocument(documentType, dni)) {
+			throw ApiException.badRequest("The document number does not match the document type");
+		}
+		user.setDocumentType(documentType);
+		user.setDni(dni);
 		user.setBirthDate(request.getBirthDate());
 		user.setPhone(request.getPhone());
 		user.setAddress(request.getAddress());

@@ -1,6 +1,7 @@
 package com.adoptapet.notificationservice.service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
@@ -21,6 +22,9 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 @RequiredArgsConstructor
 public class NotificationService {
+
+	/** Same zone as adoption-service, so "read at" matches Peru time on a UTC server. */
+	private static final ZoneId LIMA = ZoneId.of("America/Lima");
 
 	private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -82,14 +86,14 @@ public class NotificationService {
 				.filter(n -> n.getRecipientId().equals(userId))
 				.orElseThrow(() -> ApiException.notFound("Notification not found"));
 		if (notification.getReadAt() == null) {
-			notification.setReadAt(LocalDateTime.now());
+			notification.setReadAt(LocalDateTime.now(LIMA));
 		}
 		return NotificationResponse.from(repository.save(notification));
 	}
 
 	@Transactional
 	public void markAllAsRead(Long userId) {
-		LocalDateTime now = LocalDateTime.now();
+		LocalDateTime now = LocalDateTime.now(LIMA);
 		List<Notification> unread = repository.findByRecipientIdAndReadAtIsNull(userId);
 		unread.forEach(n -> n.setReadAt(now));
 		repository.saveAll(unread);

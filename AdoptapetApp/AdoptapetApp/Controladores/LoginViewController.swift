@@ -70,7 +70,11 @@ class LoginViewController: UIViewController {
             mostrarAlerta(titulo: "Recuperar contraseña", mensaje: "Escribe tu correo arriba y vuelve a tocar \"¿Olvidaste tu contraseña?\".")
             return
         }
+        // El botón queda deshabilitado mientras se envía, para no mandar varios correos.
+        let titulo = sender.title(for: .normal) ?? "¿Olvidaste tu contraseña?"
+        mostrarCargando(sender, true, texto: "Enviando…", original: titulo)
         AuthService.shared.enviarRecuperacion(email: correo) { [weak self] resultado in
+            self?.mostrarCargando(sender, false, texto: "Enviando…", original: titulo)
             switch resultado {
             case .success:
                 self?.mostrarAlerta(titulo: "Revisa tu correo", mensaje: "Te enviamos un enlace para restablecer tu contraseña a \(correo).")

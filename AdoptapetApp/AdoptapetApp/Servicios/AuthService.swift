@@ -142,7 +142,8 @@ final class AuthService {
 
     #if canImport(FirebaseAuth)
     nonisolated private static func traducir(_ error: Error) -> Error {
-        guard let codigo = AuthErrorCode(rawValue: (error as NSError).code) else { return error }
+        let nsError = error as NSError
+        guard nsError.domain == AuthErrorDomain, let codigo = AuthErrorCode(rawValue: nsError.code) else { return error }
         switch codigo {
         case .emailAlreadyInUse: return AuthError.mensaje("Ese correo ya tiene una cuenta. Inicia sesión.")
         case .invalidEmail: return AuthError.mensaje("Ingresa un correo electrónico válido.")
@@ -152,7 +153,12 @@ final class AuthService {
         case .userDisabled: return AuthError.mensaje("Tu cuenta está desactivada.")
         case .tooManyRequests: return AuthError.mensaje("Demasiados intentos. Espera un momento y vuelve a intentarlo.")
         case .networkError: return AuthError.mensaje("No hay conexión a internet.")
-        default: return error
+        case .requiresRecentLogin, .userTokenExpired, .invalidUserToken:
+            return AuthError.mensaje("Tu sesión venció. Vuelve a iniciar sesión.")
+        case .missingEmail: return AuthError.mensaje("Ingresa tu correo electrónico.")
+        default:
+            // Cualquier otro error de Firebase llega en inglés: se muestra un mensaje general en español.
+            return AuthError.mensaje("No se pudo completar la operación. Intenta nuevamente.")
         }
     }
     #endif

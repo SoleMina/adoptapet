@@ -31,7 +31,8 @@ CREATE TABLE IF NOT EXISTS users (
   address    VARCHAR(250) DEFAULT NULL,
   birth_date DATE         DEFAULT NULL,
   created_at DATETIME(6)  DEFAULT NULL,
-  dni        VARCHAR(8)   DEFAULT NULL,
+  dni        VARCHAR(12)  DEFAULT NULL,   -- number of the identity document (DNI, CE or passport)
+  document_type VARCHAR(20) DEFAULT NULL, -- DNI | CE | PASSPORT; NULL is read as DNI
   email      VARCHAR(150) NOT NULL,
   firebase_uid VARCHAR(128) DEFAULT NULL,
   first_name VARCHAR(100) DEFAULT NULL,

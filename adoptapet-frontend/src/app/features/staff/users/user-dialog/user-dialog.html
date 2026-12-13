@@ -23,7 +23,7 @@
       <dd>{{ user().email }}</dd>
     </div>
     <div>
-      <dt>DNI</dt>
+      <dt>{{ documentLabel[user().documentType || 'DNI'] }}</dt>
       <dd>{{ user().dni || '—' }}</dd>
     </div>
     <div>

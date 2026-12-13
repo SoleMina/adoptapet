@@ -2,6 +2,9 @@ package com.adoptapet.userservice.dto;
 
 import java.time.LocalDate;
 
+import com.adoptapet.userservice.model.IdentityDocumentType;
+
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -36,8 +39,12 @@ public class RegisterRequest {
 	@Size(max = 100)
 	private String lastName;
 
+	/** DNI, CE or PASSPORT; DNI when missing. */
+	private IdentityDocumentType documentType;
+
+	/** Number of the identity document (the field keeps its old name for the existing clients). */
 	@NotBlank
-	@Pattern(regexp = "[0-9]{8}", message = "must have 8 digits")
+	@Size(max = 12)
 	private String dni;
 
 	@NotNull
@@ -50,4 +57,19 @@ public class RegisterRequest {
 
 	@Size(max = 250)
 	private String address;
+
+	@AssertTrue(message = "does not match the document type: DNI 8 digits, CE 9 to 12 digits, passport 6 to 12 letters or digits")
+	public boolean isDniValid() {
+		return PersonRules.validDocument(documentType, dni);
+	}
+
+	@AssertTrue(message = "must be at least 18 years old")
+	public boolean isAdult() {
+		return PersonRules.adult(birthDate);
+	}
+
+	@AssertTrue(message = "is not a valid birth date (more than 120 years ago)")
+	public boolean isBirthDatePlausible() {
+		return PersonRules.plausibleAge(birthDate);
+	}
 }

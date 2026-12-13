@@ -12,6 +12,7 @@ class SolicitudDatosViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var lblMascota: UILabel!
     @IBOutlet weak var txtNombres: UITextField!
     @IBOutlet weak var txtApellidos: UITextField!
+    @IBOutlet weak var segDocumento: UISegmentedControl!
     @IBOutlet weak var txtDNI: UITextField!
     @IBOutlet weak var txtFechaNacimiento: UITextField!
     @IBOutlet weak var txtCorreo: UITextField!
@@ -31,6 +32,7 @@ class SolicitudDatosViewController: UIViewController, UITextFieldDelegate {
         lblMascota.text = "Adoptar a \(borrador.mascota.nombre)"
         txtNombres.text = borrador.nombres
         txtApellidos.text = borrador.apellidos
+        configurarDocumento(borrador.documentoTipo)
         txtDNI.text = borrador.dni
         txtCorreo.text = borrador.correo
         txtTelefono.text = borrador.telefono
@@ -43,18 +45,15 @@ class SolicitudDatosViewController: UIViewController, UITextFieldDelegate {
 
     // La fecha se elige con un UIDatePicker en lugar del teclado.
     private func configurarSelectorFecha() {
-        selectorFecha.datePickerMode = .date
-        selectorFecha.preferredDatePickerStyle = .wheels
-        selectorFecha.locale = Locale(identifier: "es_PE")
-        selectorFecha.maximumDate = Date()
-        selectorFecha.date = Calendar.current.date(byAdding: .year, value: -25, to: Date()) ?? Date()
+        // Solo mayores de 18 (y menores de 120) años, contados en hora de Lima como en el backend.
+        ValidacionDatos.configurar(selectorFecha)
         selectorFecha.addTarget(self, action: #selector(fechaCambio), for: .valueChanged)
         txtFechaNacimiento.inputView = selectorFecha
 
         let barra = UIToolbar()
         barra.sizeToFit()
         barra.items = [UIBarButtonItem(systemItem: .flexibleSpace),
-                       UIBarButtonItem(title: "Listo", style: .done, target: self, action: #selector(cerrarFecha))]
+                       UIBarButtonItem(title: "Listo", style: .prominent, target: self, action: #selector(cerrarFecha))]
         txtFechaNacimiento.inputAccessoryView = barra
     }
 
@@ -82,10 +81,27 @@ class SolicitudDatosViewController: UIViewController, UITextFieldDelegate {
     private func guardarCampos() {
         borrador.nombres = limpiar(txtNombres)
         borrador.apellidos = limpiar(txtApellidos)
-        borrador.dni = limpiar(txtDNI)
+        borrador.documentoTipo = documentoSeleccionado
+        borrador.dni = DocumentoIdentidad.normalizar(txtDNI.text ?? "")
         borrador.correo = limpiar(txtCorreo).lowercased()
         borrador.telefono = limpiar(txtTelefono)
         borrador.direccion = limpiar(txtDireccion)
+    }
+
+    // MARK: - Documento de identidad
+
+    private var documentoSeleccionado: DocumentoIdentidad {
+        DocumentoIdentidad.allCases[max(0, segDocumento.selectedSegmentIndex)]
+    }
+
+    private func configurarDocumento(_ tipo: DocumentoIdentidad) {
+        segDocumento.selectedSegmentIndex = tipo.indice
+        segDocumento.addTarget(self, action: #selector(documentoCambio), for: .valueChanged)
+        tipo.configurar(txtDNI)
+    }
+
+    @objc private func documentoCambio() {
+        documentoSeleccionado.configurar(txtDNI)
     }
 
     // MARK: - Acciones
@@ -103,21 +119,25 @@ class SolicitudDatosViewController: UIViewController, UITextFieldDelegate {
             mostrarAlerta(titulo: "Datos faltantes", mensaje: "Completa todos tus datos personales para continuar.")
             return
         }
-        if borrador.dni.count != 8 || !borrador.dni.allSatisfy(\.isNumber) {
-            mostrarAlerta(titulo: "DNI inválido", mensaje: "El DNI debe tener 8 dígitos.")
+        if let error = ValidacionDatos.errorLongitudes(nombres: borrador.nombres, apellidos: borrador.apellidos,
+                                                        direccion: borrador.direccion) {
+            mostrarAlerta(titulo: "Dato muy largo", mensaje: error)
+            return
+        }
+        if !borrador.documentoTipo.esValido(borrador.dni) {
+            mostrarAlerta(titulo: "Documento inválido", mensaje: borrador.documentoTipo.mensaje)
             return
         }
         if !borrador.correo.contains("@") || !borrador.correo.contains(".") {
             mostrarAlerta(titulo: "Correo inválido", mensaje: "Ingresa un correo electrónico válido.")
             return
         }
-        if borrador.telefono.count != 9 || !borrador.telefono.allSatisfy(\.isNumber) {
+        if !ValidacionDatos.telefonoValido(borrador.telefono) {
             mostrarAlerta(titulo: "Teléfono inválido", mensaje: "El teléfono debe tener 9 dígitos.")
             return
         }
-        if let fecha = borrador.fechaNacimiento,
-           let edad = Calendar.current.dateComponents([.year], from: fecha, to: Date()).year, edad < 18 {
-            mostrarAlerta(titulo: "Edad mínima", mensaje: "Debes ser mayor de edad para adoptar.")
+        if let fecha = borrador.fechaNacimiento, !ValidacionDatos.esMayorDeEdad(fecha) {
+            mostrarAlerta(titulo: "Edad mínima", mensaje: "Debes ser mayor de 18 años para adoptar.")
             return
         }
         performSegue(withIdentifier: "mostrarPasoHogar", sender: nil)

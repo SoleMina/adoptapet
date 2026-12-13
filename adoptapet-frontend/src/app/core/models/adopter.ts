@@ -1,4 +1,5 @@
 import { ApplicationStatus } from './application';
+import { DocumentType } from './user';
 
 export interface AdopterHistoryItem {
   id: number;
@@ -13,6 +14,7 @@ export interface AdopterSummaryResponse {
   username: string;
   firstName: string;
   lastName: string;
+  documentType: DocumentType;
   dni: string;
   birthDate: string;
   email: string;

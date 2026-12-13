@@ -8,7 +8,7 @@ import { UserApi } from '@core/api/user-api';
 import { ApiError } from '@core/errors/api-error';
 import { applyServerErrors } from '@core/errors/server-errors';
 import { ROLE_LABEL } from '@core/i18n/labels';
-import { UserResponse } from '@core/models/user';
+import { DocumentType, UserResponse } from '@core/models/user';
 import { Notify } from '@core/ui/notify';
 import { ErrorState } from '@shared/components/error-state/error-state';
 import { FieldError } from '@shared/components/field-error/field-error';
@@ -95,15 +95,19 @@ export class UserForm {
       password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(72)]],
     }),
     // Same shape as "Mi perfil", so the personal fields component is shared.
-    person: this.fb.group({
-      firstName: ['', [Validators.required, Validators.maxLength(100)]],
-      lastName: ['', [Validators.required, Validators.maxLength(100)]],
-      email: ['', [Validators.required, Validators.email, Validators.maxLength(150)]],
-      dni: ['', [Validators.required, AppValidators.dni]],
-      birthDate: ['', [Validators.required, AppValidators.pastDate]],
-      phone: ['', [Validators.required, AppValidators.phone]],
-      address: ['', Validators.maxLength(250)],
-    }),
+    person: this.fb.group(
+      {
+        firstName: ['', [AppValidators.notBlank, Validators.maxLength(100)]],
+        lastName: ['', [AppValidators.notBlank, Validators.maxLength(100)]],
+        email: ['', [Validators.required, Validators.email, Validators.maxLength(150)]],
+        documentType: ['DNI' as DocumentType, Validators.required],
+        dni: ['', Validators.required],
+        birthDate: ['', [Validators.required, AppValidators.adult]],
+        phone: ['', [Validators.required, AppValidators.phone]],
+        address: ['', Validators.maxLength(250)],
+      },
+      { validators: AppValidators.documentNumber('documentType', 'dni') },
+    ),
   });
   protected readonly account = this.form.controls.account.controls;
   protected readonly person = this.form.controls.person;
@@ -137,7 +141,8 @@ export class UserForm {
       firstName: person.firstName.trim(),
       lastName: person.lastName.trim(),
       email: person.email.trim(),
-      dni: person.dni.trim(),
+      documentType: person.documentType,
+      dni: person.dni.trim().toUpperCase(),
       birthDate: person.birthDate,
       phone: person.phone.trim(),
       address: person.address.trim() || undefined,
@@ -178,6 +183,7 @@ export class UserForm {
         firstName: user.firstName ?? '',
         lastName: user.lastName ?? '',
         email: user.email ?? '',
+        documentType: user.documentType ?? 'DNI',
         dni: user.dni ?? '',
         birthDate: user.birthDate ?? '',
         phone: user.phone ?? '',

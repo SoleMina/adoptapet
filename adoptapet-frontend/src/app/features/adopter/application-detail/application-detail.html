@@ -56,7 +56,7 @@
                 {{ appointment.endTime | limaDate: 'time' }}
               </p>
               <p>
-                Límite de recojo: {{ appointment.pickupDeadline | limaDate: 'time' }}. Trae tu DNI.
+                Límite de recojo: {{ appointment.pickupDeadline | limaDate: 'time' }}. Trae tu documento de identidad.
               </p>
               @if (appointment.observation) {
                 <p class="appointment__observation">{{ appointment.observation }}</p>
@@ -76,6 +76,19 @@
           <mat-icon aria-hidden="true">{{ message.icon }}</mat-icon>
           {{ message.text }}
         </p>
+      }
+      @if (current.status === 'PENDING') {
+        <div class="withdraw">
+          <button
+            matButton="outlined"
+            type="button"
+            [disabled]="withdrawing()"
+            (click)="withdraw(current)"
+          >
+            <mat-icon aria-hidden="true">undo</mat-icon>
+            {{ withdrawing() ? 'Retirando…' : 'Retirar solicitud' }}
+          </button>
+        </div>
       }
     </section>
 

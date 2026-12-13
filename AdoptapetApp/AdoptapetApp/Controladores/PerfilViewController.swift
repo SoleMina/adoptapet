@@ -49,7 +49,9 @@ class PerfilViewController: UIViewController {
         lblNombre.text = usuario.nombreCompleto
 
         lblDatoUsuario.text = usuario.usuario
-        lblDNI.text = textoDato(usuario.dni)
+        let documento = DocumentoIdentidad.desde(usuario.documentoTipo)
+        lblDNI.text = documento == .dni || (usuario.dni ?? "").isEmpty
+            ? textoDato(usuario.dni) : "\(documento.nombre): \(usuario.dni ?? "")"
         lblNacimiento.text = SolicitudBorrador.textoFecha(usuario.fechaNacimiento)
         lblCorreo.text = usuario.correo
         lblTelefono.text = textoDato(usuario.telefono)

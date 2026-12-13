@@ -25,6 +25,8 @@ public class DeliverySlotService {
 
 	public static final int CAPACITY_PER_WINDOW = 2;
 	private static final int PICKUP_TOLERANCE_MINUTES = 30;
+	/** How far ahead a delivery can be booked. */
+	public static final int MAX_DAYS_AHEAD = 30;
 
 	private static final List<LocalTime[]> WINDOWS = List.of(
 			new LocalTime[] { LocalTime.of(10, 0), LocalTime.of(12, 0) },
@@ -68,8 +70,14 @@ public class DeliverySlotService {
 		if (!start.isAfter(LocalDateTime.now(clock))) {
 			throw ApiException.badRequest("The delivery window has already started or passed");
 		}
+		if (request.getDeliveryDate().isAfter(LocalDate.now(clock).plusDays(MAX_DAYS_AHEAD))) {
+			throw ApiException.badRequest("The delivery date cannot be more than 30 days ahead");
+		}
 		if (request.getPickupDeadline().isBefore(start)) {
 			throw ApiException.badRequest("The pickup deadline cannot be before the delivery window");
+		}
+		if (request.getPickupDeadline().toLocalDate().isAfter(request.getDeliveryDate())) {
+			throw ApiException.badRequest("The pickup deadline must be on the delivery day");
 		}
 	}
 

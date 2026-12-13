@@ -1,6 +1,12 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterLink } from '@angular/router';
@@ -17,12 +23,15 @@ import { FieldError } from '@shared/components/field-error/field-error';
 import { PanelHeader } from '@shared/components/panel-header/panel-header';
 import { limaToday } from '@shared/utils/lima-date';
 import { valueOf } from '@shared/utils/resource';
+import { AppValidators } from '@shared/validators/validators';
 import { Observable } from 'rxjs';
 
 /** Same limit as the backend (ApplicationService.MAX_RESCHEDULES). */
 const MAX_RESCHEDULES = 2;
 /** Minutes after the end of the window the backend gives, at least, to pick up the pet. */
 const PICKUP_TOLERANCE_MIN = 30;
+/** Same as DeliverySlotService.MAX_DAYS_AHEAD in the backend. */
+const MAX_DAYS_AHEAD = 30;
 
 /** `approve` (PENDING → APPROVED) or `reschedule` (APPROVED / NO_SHOW); it comes from the route `data`. */
 export type ScheduleMode = 'approve' | 'reschedule';
@@ -59,6 +68,8 @@ export class ApplicationSchedule {
   protected readonly approving = computed(() => this.mode() === 'approve');
   protected readonly backPath = computed(() => `/staff/applications/${this.id()}`);
   protected readonly today = limaToday();
+  /** Same limit as the backend: deliveries are booked at most 30 days ahead. */
+  protected readonly maxDate = addDays(this.today, MAX_DAYS_AHEAD);
 
   protected readonly application = rxResource({
     params: () => Number(this.id()),
@@ -88,10 +99,10 @@ export class ApplicationSchedule {
   });
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
-    deliveryDate: [this.today, Validators.required],
+    deliveryDate: [this.today, [Validators.required, (c: AbstractControl) => this.dateInRange(c)]],
     /** Start time of the chosen window ("14:00:00"). */
     slot: ['', Validators.required],
-    pickupDeadline: ['', Validators.required],
+    pickupDeadline: ['', [Validators.required, (c: AbstractControl) => this.deadlineInRange(c)]],
     observation: ['', Validators.maxLength(500)],
   });
   protected readonly controls = this.form.controls;
@@ -126,7 +137,7 @@ export class ApplicationSchedule {
   constructor() {
     effect(() => {
       if (this.extraReschedule()) {
-        this.controls.observation.addValidators(Validators.required);
+        this.controls.observation.addValidators(AppValidators.notBlank);
         this.controls.observation.updateValueAndValidity();
       }
     });
@@ -146,6 +157,27 @@ export class ApplicationSchedule {
   }
 
   protected range = range;
+
+  /** Earliest pickup deadline: end of the window plus the tolerance. */
+  protected readonly deadlineMin = computed(() => {
+    const slot = this.slot();
+    return slot ? `${this.date()}T${addMinutes(slot.endTime, PICKUP_TOLERANCE_MIN)}` : `${this.date()}T00:00`;
+  });
+
+  private dateInRange(control: AbstractControl): ValidationErrors | null {
+    const value = control.value as string;
+    if (!value || (value >= this.today && value <= this.maxDate)) return null;
+    return { dateRange: `Elige una fecha entre hoy y los próximos ${MAX_DAYS_AHEAD} días` };
+  }
+
+  /** The adopter has until the end of the delivery day at most (and the tolerance at least). */
+  private deadlineInRange(control: AbstractControl): ValidationErrors | null {
+    const value = (control.value as string)?.slice(0, 16);
+    if (!value || !this.slot()) return null;
+    const min = this.deadlineMin();
+    if (value >= min && value <= `${this.date()}T23:59`) return null;
+    return { dateRange: `Debe ser el mismo día de la entrega, desde las ${min.slice(11, 16)}` };
+  }
 
   protected option(slot: SlotAvailabilityResponse): string {
     return `${range(slot)} · ${freeText(slot)}`;
@@ -229,8 +261,13 @@ function freeText(slot: SlotAvailabilityResponse): string {
 
 /** "2026-10-14" → "2026-10-15" */
 function nextDay(date: string): string {
+  return addDays(date, 1);
+}
+
+/** "2026-10-14" + 30 → "2026-11-13" */
+function addDays(date: string, days: number): string {
   const next = new Date(`${date}T12:00:00Z`);
-  next.setUTCDate(next.getUTCDate() + 1);
+  next.setUTCDate(next.getUTCDate() + days);
   return next.toISOString().slice(0, 10);
 }
 

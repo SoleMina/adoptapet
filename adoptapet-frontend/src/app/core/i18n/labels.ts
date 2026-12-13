@@ -1,6 +1,6 @@
 import { ApplicationStatus, AppointmentStatus } from '@core/models/application';
 import { AdoptionStatus, HealthStatus, Sex, SterilizationStatus } from '@core/models/pet';
-import { Role } from '@core/models/user';
+import { DocumentType, Role } from '@core/models/user';
 
 /** Visual tone of a status, mapped to the `--ap-color-*` tokens. */
 export type Tone = 'success' | 'warning' | 'danger' | 'info' | 'sky' | 'neutral';
@@ -9,6 +9,13 @@ export type Tone = 'success' | 'warning' | 'danger' | 'info' | 'sky' | 'neutral'
 function bySex(sex: Sex | undefined, female: string, male: string): string {
   return sex === 'MALE' ? male : female;
 }
+
+/** Full name of the identity document, for selects and detail views. */
+export const DOCUMENT_TYPE_LABEL: Record<DocumentType, string> = {
+  DNI: 'DNI',
+  CE: 'Carné de extranjería',
+  PASSPORT: 'Pasaporte',
+};
 
 export const SEX_LABEL: Record<Sex, string> = { MALE: 'Macho', FEMALE: 'Hembra' };
 

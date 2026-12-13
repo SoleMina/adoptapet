@@ -51,6 +51,7 @@ public class AdopterSummaryService {
 		summary.setUsername(adopter.getUsername());
 		summary.setFirstName(adopter.getFirstName());
 		summary.setLastName(adopter.getLastName());
+		summary.setDocumentType(adopter.getDocumentType() == null ? "DNI" : adopter.getDocumentType());
 		summary.setDni(adopter.getDni());
 		summary.setBirthDate(adopter.getBirthDate());
 		summary.setEmail(adopter.getEmail());

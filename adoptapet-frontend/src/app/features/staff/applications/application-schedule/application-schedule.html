@@ -58,8 +58,12 @@
             type="date"
             formControlName="deliveryDate"
             [min]="today"
+            [max]="maxDate"
+            [attr.aria-invalid]="controls.deliveryDate.invalid && controls.deliveryDate.touched"
+            aria-describedby="deliveryDate-error"
             (change)="onDate(dateInput.value)"
           />
+          <app-field-error [control]="controls.deliveryDate" errorId="deliveryDate-error" />
         </div>
 
         <div class="ap-field">
@@ -109,7 +113,8 @@
             class="ap-input"
             type="datetime-local"
             formControlName="pickupDeadline"
-            [min]="date() + 'T00:00'"
+            [min]="deadlineMin()"
+            [max]="date() + 'T23:59'"
             [attr.aria-invalid]="controls.pickupDeadline.invalid && controls.pickupDeadline.touched"
             aria-describedby="pickupDeadline-error"
           />

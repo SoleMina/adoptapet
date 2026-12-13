@@ -132,13 +132,23 @@
           </div>
 
           <div class="ap-field">
-            <label class="ap-field__label" for="dni">DNI</label>
+            <label class="ap-field__label" for="documentType">Tipo de documento</label>
+            <select id="documentType" class="ap-input" formControlName="documentType">
+              @for (type of documentTypes; track type) {
+                <option [value]="type">{{ documentLabel[type] }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="ap-field">
+            <label class="ap-field__label" for="dni">Número de documento</label>
             <input
               id="dni"
               class="ap-input"
               formControlName="dni"
-              inputmode="numeric"
-              maxlength="8"
+              [attr.inputmode]="documentRule(personal.documentType.value).numeric ? 'numeric' : 'text'"
+              [attr.maxlength]="documentRule(personal.documentType.value).maxLength"
+              autocapitalize="characters"
               autocomplete="off"
               [attr.aria-invalid]="personal.dni.invalid && personal.dni.touched"
               aria-describedby="dni-error"
@@ -154,7 +164,7 @@
               type="date"
               formControlName="birthDate"
               autocomplete="bday"
-              min="1900-01-01"
+              [min]="minBirthDate"
               [max]="maxBirthDate"
               [attr.aria-invalid]="personal.birthDate.invalid && personal.birthDate.touched"
               aria-describedby="birthDate-error"

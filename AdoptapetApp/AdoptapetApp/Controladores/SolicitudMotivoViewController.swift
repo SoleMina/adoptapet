@@ -2,7 +2,10 @@ import UIKit
 import CoreData
 
 // Paso 3 de 5: motivo de adopción.
-class SolicitudMotivoViewController: UIViewController {
+class SolicitudMotivoViewController: UIViewController, UITextViewDelegate {
+
+    /// Límite del backend (ApplicationRequest.adoptionReason).
+    private let maximoCaracteres = 1000
 
     var borrador: SolicitudBorrador!
 
@@ -21,6 +24,7 @@ class SolicitudMotivoViewController: UIViewController {
         lblSubtitulo.text = "Cuéntanos por qué deseas darle un hogar a \(borrador.mascota.nombre)."
         txtMotivo.text = borrador.motivo
         txtMotivo.textContainerInset = UIEdgeInsets(top: 12, left: 8, bottom: 12, right: 8)
+        txtMotivo.delegate = self
     }
 
     override func viewWillDisappear(_ animated: Bool) {
@@ -48,7 +52,20 @@ class SolicitudMotivoViewController: UIViewController {
             present(alerta, animated: true)
             return
         }
+        if borrador.motivo.count > maximoCaracteres {
+            let alerta = UIAlertController(title: "Motivo muy largo",
+                                           message: "El motivo puede tener hasta \(maximoCaracteres) caracteres.", preferredStyle: .alert)
+            alerta.addAction(UIAlertAction(title: "Aceptar", style: .default))
+            present(alerta, animated: true)
+            return
+        }
         performSegue(withIdentifier: "mostrarPasoDocumentos", sender: nil)
+    }
+
+    /// No deja escribir (ni pegar) más de 1000 caracteres.
+    func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+        guard let rango = Range(range, in: textView.text) else { return false }
+        return textView.text.replacingCharacters(in: rango, with: text).count <= maximoCaracteres
     }
 
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {

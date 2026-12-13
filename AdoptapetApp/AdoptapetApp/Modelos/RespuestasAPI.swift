@@ -20,6 +20,8 @@ struct UsuarioAPI: Codable {
     let role: String
     let firstName: String?
     let lastName: String?
+    /// DNI, CE o PASSPORT (las cuentas anteriores llegan como DNI)
+    let documentType: String?
     let dni: String?
     let birthDate: String?
     let phone: String?
@@ -58,11 +60,13 @@ struct SolicitudAPI: Codable {
     let createdAt: String?
 }
 
-// Cuerpo de PUT /api/users/me (el backend exige DNI, fecha de nacimiento y teléfono)
+// Cuerpo de PUT /api/users/me (el backend exige documento, fecha de nacimiento y teléfono)
 struct PerfilPeticion: Codable {
     let email: String
     let firstName: String
     let lastName: String
+    /// DNI, CE o PASSPORT: se envía siempre para no perder el tipo guardado
+    let documentType: String
     let dni: String
     let birthDate: String
     let phone: String

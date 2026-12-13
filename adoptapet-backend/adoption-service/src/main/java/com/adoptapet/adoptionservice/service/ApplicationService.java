@@ -2,6 +2,7 @@ package com.adoptapet.adoptionservice.service;
 
 import java.io.IOException;
 import java.time.Clock;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.adoptapet.adoptionservice.client.PetClient;
 import com.adoptapet.adoptionservice.client.PetInfo;
 import com.adoptapet.adoptionservice.client.UserClient;
+import com.adoptapet.adoptionservice.client.UserInfo;
 import com.adoptapet.adoptionservice.dto.ApplicationRequest;
 import com.adoptapet.adoptionservice.dto.ApplicationResponse;
 import com.adoptapet.adoptionservice.dto.ScheduleRequest;
@@ -49,6 +51,7 @@ import lombok.RequiredArgsConstructor;
 public class ApplicationService {
 
 	private static final int MAX_RESCHEDULES = 2;
+	private static final int MIN_ADOPTER_AGE = 18;
 	/** Statuses in which the pet is already promised to someone. */
 	private static final List<ApplicationStatus> PET_TAKEN = List.of(
 			ApplicationStatus.APPROVED, ApplicationStatus.NO_SHOW, ApplicationStatus.COMPLETED);
@@ -120,6 +123,7 @@ public class ApplicationService {
 		if (isEmpty(dniFile) || isEmpty(addressProofFile)) {
 			throw ApiException.badRequest("The DNI and the proof of address are required");
 		}
+		requireAdopterProfile(adopter.getId());
 
 		AdoptionApplication application = new AdoptionApplication();
 		application.setAdopterId(adopter.getId());
@@ -216,8 +220,9 @@ public class ApplicationService {
 		if (appointment.getStatus() != AppointmentStatus.SCHEDULED) {
 			throw ApiException.conflict("Only scheduled appointments can be marked as no-show");
 		}
-		if (now().isBefore(LocalDateTime.of(appointment.getDeliveryDate(), appointment.getEndTime()))) {
-			throw ApiException.conflict("No-show can only be marked after the delivery window ends");
+		// The adopter may still arrive during the pickup tolerance.
+		if (now().isBefore(appointment.getPickupDeadline())) {
+			throw ApiException.conflict("No-show can only be marked after the pickup deadline");
 		}
 
 		application.setStatus(ApplicationStatus.NO_SHOW);
@@ -258,6 +263,9 @@ public class ApplicationService {
 
 		application.setStatus(ApplicationStatus.APPROVED);
 		application.setRescheduleCount(application.getRescheduleCount() + 1);
+		// The act prints the delivery date and time: a new one must be generated and signed.
+		application.setActFile(null);
+		application.setSignedActFile(null);
 		applicationRepository.save(application);
 		events.publish(EventTypes.RESCHEDULED, application, appointment, schedule.getObservation());
 		return toResponse(application, appointment);
@@ -437,6 +445,28 @@ public class ApplicationService {
 	private DeliveryAppointment getAppointment(Long applicationId) {
 		return appointmentRepository.findByApplicationId(applicationId)
 				.orElseThrow(() -> ApiException.conflict("The application has no delivery appointment"));
+	}
+
+	/**
+	 * Accounts created from the iOS app start without birth date, document or phone: the adopter must complete
+	 * them (and be 18 or older) before applying. The JWT may also outlive a deactivation, so it is checked here.
+	 */
+	private void requireAdopterProfile(Long adopterId) {
+		UserInfo profile = userClient.getUser(adopterId);
+		if (!Boolean.TRUE.equals(profile.getActive())) {
+			throw ApiException.forbidden("Your account is disabled");
+		}
+		if (profile.getBirthDate() == null || isBlank(profile.getDni()) || isBlank(profile.getPhone())) {
+			throw ApiException.conflict(
+					"Complete your profile before applying: birth date, identity document and phone are required");
+		}
+		if (profile.getBirthDate().isAfter(LocalDate.now(clock).minusYears(MIN_ADOPTER_AGE))) {
+			throw ApiException.conflict("You must be at least 18 years old to adopt");
+		}
+	}
+
+	private static boolean isBlank(String value) {
+		return value == null || value.isBlank();
 	}
 
 	private LocalDateTime now() {

@@ -39,6 +39,9 @@ public class ImageStorageService {
 		if (extension == null) {
 			throw ApiException.badRequest("Only JPG, PNG or WEBP images are allowed");
 		}
+		if (!contentMatches(file, file.getContentType())) {
+			throw ApiException.badRequest("The file content does not match its type");
+		}
 
 		String fileName = UUID.randomUUID() + extension;
 		try (InputStream input = file.getInputStream()) {
@@ -67,5 +70,24 @@ public class ImageStorageService {
 		} catch (IOException e) {
 			log.warn("Could not delete old image {}", fileName, e);
 		}
+	}
+
+	/** The Content-Type comes from the client: the first bytes tell what the file really is. */
+	private static boolean contentMatches(MultipartFile file, String contentType) {
+		byte[] head = new byte[12];
+		int read;
+		try (InputStream input = file.getInputStream()) {
+			read = input.readNBytes(head, 0, head.length);
+		} catch (IOException e) {
+			return false;
+		}
+		return switch (contentType) {
+			case "application/pdf" -> read >= 5 && head[0] == '%' && head[1] == 'P' && head[2] == 'D' && head[3] == 'F' && head[4] == '-';
+			case "image/jpeg" -> read >= 3 && (head[0] & 0xFF) == 0xFF && (head[1] & 0xFF) == 0xD8 && (head[2] & 0xFF) == 0xFF;
+			case "image/png" -> read >= 8 && (head[0] & 0xFF) == 0x89 && head[1] == 'P' && head[2] == 'N' && head[3] == 'G';
+			case "image/webp" -> read >= 12 && head[0] == 'R' && head[1] == 'I' && head[2] == 'F' && head[3] == 'F'
+					&& head[8] == 'W' && head[9] == 'E' && head[10] == 'B' && head[11] == 'P';
+			default -> false;
+		};
 	}
 }

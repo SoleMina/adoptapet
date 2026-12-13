@@ -2,7 +2,10 @@ import UIKit
 import CoreData
 
 // Paso 2 de 5: información del hogar.
-class SolicitudHogarViewController: UIViewController {
+class SolicitudHogarViewController: UIViewController, UITextFieldDelegate {
+
+    /// Límites del backend (ApplicationRequest.householdSize).
+    private static let personasPermitidas = 1...30
 
     var borrador: SolicitudBorrador!
 
@@ -25,6 +28,7 @@ class SolicitudHogarViewController: UIViewController {
         scOtrasMascotas.setTitleTextAttributes([.foregroundColor: UIColor.white], for: .selected)
         txtPersonas.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 48, height: 1))
         txtPersonas.leftViewMode = .always
+        txtPersonas.delegate = self
         configurarMenuVivienda()
     }
 
@@ -64,13 +68,22 @@ class SolicitudHogarViewController: UIViewController {
     @IBAction func btnContinuar(_ sender: UIButton) {
         view.endEditing(true)
         guardarCampos()
-        if borrador.personasHogar < 1 {
-            let alerta = UIAlertController(title: "Dato faltante", message: "Indica cuántas personas viven en tu hogar.", preferredStyle: .alert)
+        if !Self.personasPermitidas.contains(borrador.personasHogar) {
+            let alerta = UIAlertController(title: "Personas en el hogar", message: "Indica entre 1 y 30 personas.", preferredStyle: .alert)
             alerta.addAction(UIAlertAction(title: "Aceptar", style: .default))
             present(alerta, animated: true)
             return
         }
         performSegue(withIdentifier: "mostrarPasoMotivo", sender: nil)
+    }
+
+    // Solo dígitos y como máximo 2 (el máximo permitido es 30).
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        guard textField == txtPersonas else { return true }
+        let actual = textField.text ?? ""
+        guard let rango = Range(range, in: actual) else { return false }
+        let nuevo = actual.replacingCharacters(in: rango, with: string)
+        return nuevo.count <= 2 && nuevo.allSatisfy { $0.isASCII && $0.isNumber }
     }
 
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {

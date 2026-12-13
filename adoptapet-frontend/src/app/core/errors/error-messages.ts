@@ -43,6 +43,24 @@ const EXACT: Record<string, string> = {
     'La franja debe ser 10:00–12:00, 14:00–16:00 o 16:00–18:00',
   'No-show can only be marked after the delivery window ends':
     'Solo puedes marcar "no se presentó" cuando termine la franja',
+  'No-show can only be marked after the pickup deadline':
+    'Solo puedes marcar "no se presentó" cuando venza el límite de recojo',
+  'The delivery date cannot be more than 30 days ahead':
+    'La entrega se agenda como máximo con 30 días de anticipación',
+  'The pickup deadline must be on the delivery day':
+    'El límite de recojo debe ser el mismo día de la entrega',
+  'Complete your profile before applying: birth date, identity document and phone are required':
+    'Completa tu perfil antes de postular: fecha de nacimiento, documento de identidad y teléfono',
+  'You must be at least 18 years old to adopt': 'Debes ser mayor de 18 años para adoptar',
+  'The file content does not match its type':
+    'El contenido del archivo no corresponde a su tipo. Sube un PDF, JPG o PNG válido',
+  'The document number does not match the document type':
+    'El número de documento no coincide con el tipo elegido',
+  'The application has no delivery appointment': 'La solicitud no tiene una entrega agendada',
+  'Adopter not found': 'Adoptante no encontrado',
+  'Image not found': 'Imagen no encontrada',
+  'Notification not found': 'Notificación no encontrada',
+  'You can only view your own profile': 'Solo puedes ver tu propio perfil',
   'An extra reschedule requires an observation from the administrator':
     'Para una reprogramación extra la observación es obligatoria',
   'Generate the adoption act first': 'Primero genera el acta de adopción',
@@ -102,6 +120,10 @@ const FIELD: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/^must be a well-formed email address$/, 'Ingresa un correo válido'],
   [/^must have (\d+) digits$/, (m) => `Debe tener ${m[1]} dígitos`],
   [/^must be a past date$/, 'Debe ser una fecha pasada'],
+  [/^must be at least 18 years old$/, 'Debe ser mayor de 18 años'],
+  [/^is not a valid birth date/, 'Ingresa una fecha de nacimiento válida'],
+  [/^does not match the document type/, 'El número no coincide con el tipo de documento'],
+  [/^the pet must be at least 1 month old$/, 'La mascota debe tener al menos 1 mes de edad'],
   [
     /^size must be between (\d+) and (\d+)$/,
     (m) => `Debe tener entre ${m[1]} y ${m[2]} caracteres`,

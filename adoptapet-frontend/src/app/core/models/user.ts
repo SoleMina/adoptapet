@@ -1,5 +1,8 @@
 export type Role = 'ADMIN' | 'WORKER' | 'ADOPTER';
 
+/** Identity document: DNI for Peruvians, carné de extranjería or passport for foreigners. */
+export type DocumentType = 'DNI' | 'CE' | 'PASSPORT';
+
 /** POST /auth/register (adopter) and POST /users/workers (admin). */
 export interface RegisterRequest {
   username: string;
@@ -7,6 +10,8 @@ export interface RegisterRequest {
   password: string;
   firstName: string;
   lastName: string;
+  documentType: DocumentType;
+  /** Number of the identity document (the field keeps its old name). */
   dni: string;
   /** yyyy-MM-dd */
   birthDate: string;
@@ -32,6 +37,7 @@ export interface UserResponse {
   deactivationReason: string | null;
   firstName: string;
   lastName: string;
+  documentType: DocumentType;
   dni: string;
   birthDate: string;
   phone: string;

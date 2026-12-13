@@ -105,10 +105,10 @@
 				};
 			};
 			buildConfigurationList = 8340805230C464AD00A28C19 /* Build configuration list for PBXProject "AdoptapetApp" */;
-			developmentRegion = en;
+			developmentRegion = es;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
+				es,
 				Base,
 			);
 			mainGroup = 8340804E30C464AD00A28C19;
@@ -156,6 +156,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AdoptapetApp/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "AdoptaPet usa la cámara para fotografiar tu documento de identidad y tu comprobante de domicilio.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -187,6 +188,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AdoptapetApp/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "AdoptaPet usa la cámara para fotografiar tu documento de identidad y tu comprobante de domicilio.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -350,6 +352,7 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		8340F1A330C5000100A28C19 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;

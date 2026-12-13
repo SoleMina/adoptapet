@@ -38,6 +38,10 @@ class RegistroUsuarioViewController: UIViewController {
             mostrarAlerta(titulo: "Datos faltantes", mensaje: "Completa todos los campos para crear tu cuenta.")
             return
         }
+        if let error = ValidacionDatos.errorLongitudes(nombres: nombres, apellidos: apellidos, direccion: "") {
+            mostrarAlerta(titulo: "Dato muy largo", mensaje: error)
+            return
+        }
         if usuario.range(of: "^[a-z0-9._-]{3,50}$", options: .regularExpression) == nil {
             mostrarAlerta(titulo: "Usuario inválido", mensaje: "Usa de 3 a 50 letras, números, punto, guion o guion bajo (sin espacios).")
             return

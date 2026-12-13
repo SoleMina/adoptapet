@@ -4,6 +4,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { ApplicationApi } from '@core/api/application-api';
+import { ApiError } from '@core/errors/api-error';
+import { Confirm } from '@core/ui/confirm';
+import { Notify } from '@core/ui/notify';
 import { PetApi } from '@core/api/pet-api';
 import { APPLICATION_STATUS_LABEL } from '@core/i18n/labels';
 import { ApplicationResponse, DocumentType } from '@core/models/application';
@@ -53,6 +56,8 @@ export class ApplicationDetail {
   private readonly applicationApi = inject(ApplicationApi);
   private readonly petApi = inject(PetApi);
   private readonly titles = inject(PageTitleStrategy);
+  private readonly confirm = inject(Confirm);
+  private readonly notify = inject(Notify);
 
   /** Route param :id (component input binding). */
   readonly id = input.required<string>();
@@ -122,6 +127,7 @@ export class ApplicationDetail {
 
   /** Document being downloaded right now (its button shows progress). */
   protected readonly downloading = signal<DocumentType | null>(null);
+  protected readonly withdrawing = signal(false);
 
   constructor() {
     effect(() => this.titles.setPageTitle(this.heading()));
@@ -133,6 +139,37 @@ export class ApplicationDetail {
       .document(application.id, document.type)
       .pipe(finalize(() => this.downloading.set(null)))
       .subscribe((response) => saveBlob(response, document.fallbackName));
+  }
+
+  /** Only while the application is PENDING (backend PUT /applications/{id}/withdraw). */
+  protected withdraw(application: ApplicationResponse): void {
+    this.confirm
+      .askReason({
+        title: 'Retirar solicitud',
+        message: `Tu solicitud para adoptar a ${application.petName} se cancelará y ya no será revisada.`,
+        label: 'Motivo',
+        confirmLabel: 'Retirar solicitud',
+        tone: 'danger',
+      })
+      .subscribe((reason) => {
+        this.withdrawing.set(true);
+        this.applicationApi
+          .withdraw(application.id, { reason })
+          .pipe(finalize(() => this.withdrawing.set(false)))
+          .subscribe({
+            next: (updated) => {
+              this.application.set(updated);
+              this.notify.success('Retiraste tu solicitud');
+            },
+            error: (error: unknown) => {
+              if (error instanceof ApiError && !error.notified) {
+                error.notified = true;
+                this.notify.error(error.message);
+              }
+              this.application.reload();
+            },
+          });
+      });
   }
 }
 

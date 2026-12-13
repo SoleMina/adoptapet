@@ -11,7 +11,7 @@ import { PetApi } from '@core/api/pet-api';
 import { AuthStore } from '@core/auth/auth-store';
 import { ApiError } from '@core/errors/api-error';
 import { translateMessage } from '@core/errors/error-messages';
-import { APPLICATION_STATUS_LABEL, healthStatusLabel } from '@core/i18n/labels';
+import { APPLICATION_STATUS_LABEL, DOCUMENT_TYPE_LABEL, healthStatusLabel } from '@core/i18n/labels';
 import { ApplicationResponse, DocumentType } from '@core/models/application';
 import { PageTitleStrategy } from '@core/routing/page-title-strategy';
 import { Confirm } from '@core/ui/confirm';
@@ -35,7 +35,7 @@ const MAX_RESCHEDULES = 2;
 interface DeliveryClock {
   /** The delivery window already started: the signed act can be uploaded and the adoption completed. */
   started: boolean;
-  /** The window ended: "no se presentó" can be marked. */
+  /** The pickup deadline passed: "no se presentó" can be marked (same rule as the backend). */
   ended: boolean;
   /** The pickup deadline passed: only an ADMIN can close it, by contingency. */
   overdue: boolean;
@@ -97,7 +97,7 @@ export class ApplicationReview {
   protected readonly adopterText = computed(() => {
     const adopter = this.adopter.value();
     if (!adopter) return `Adoptante #${this.current()?.adopterId ?? ''}`;
-    return `${adopter.firstName} ${adopter.lastName} · DNI ${adopter.dni}`;
+    return `${adopter.firstName} ${adopter.lastName} · ${DOCUMENT_TYPE_LABEL[adopter.documentType || 'DNI']} ${adopter.dni}`;
   });
 
   protected readonly adopterContact = computed(() => {
@@ -143,7 +143,7 @@ export class ApplicationReview {
     const now = limaNow();
     return {
       started: now >= `${appointment.deliveryDate}T${appointment.startTime}`,
-      ended: now >= `${appointment.deliveryDate}T${appointment.endTime}`,
+      ended: now >= appointment.pickupDeadline,
       overdue: now > appointment.pickupDeadline,
     };
   });
