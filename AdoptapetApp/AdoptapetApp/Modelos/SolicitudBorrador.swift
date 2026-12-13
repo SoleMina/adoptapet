@@ -46,7 +46,7 @@ class SolicitudBorrador {
         SolicitudBorrador.resumenHogar(tipo: tipoVivienda, personas: personasHogar, otrasMascotas: otrasMascotas)
     }
 
-    /// Guarda la solicitud en Core Data con estado "En revisión".
+    // Guarda la solicitud en Core Data con estado "En revisión".
     func guardar(usuario: UsuarioEntity) -> SolicitudEntity {
         let solicitud = SolicitudEntity(context: Sesion.contexto)
         solicitud.id = UUID()
@@ -84,7 +84,6 @@ class SolicitudBorrador {
 
     // MARK: - Ayudantes
 
-    /// Números correlativos desde #1042.
     private static func siguienteNumero() -> Int32 {
         let request: NSFetchRequest<SolicitudEntity> = SolicitudEntity.fetchRequest()
         request.sortDescriptors = [NSSortDescriptor(key: "numero", ascending: false)]

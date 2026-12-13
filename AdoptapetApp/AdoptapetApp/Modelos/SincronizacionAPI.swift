@@ -8,7 +8,7 @@ import CoreData
 
 extension UsuarioEntity {
 
-    /// Crea o actualiza el usuario local con los datos del backend.
+    // Crea o actualiza el usuario local con los datos del backend.
     @discardableResult
     static func guardar(desde api: UsuarioAPI) -> UsuarioEntity {
         let request: NSFetchRequest<UsuarioEntity> = UsuarioEntity.fetchRequest()
@@ -17,7 +17,7 @@ extension UsuarioEntity {
         let usuario = (try? Sesion.contexto.fetch(request).first) ?? {
             let nuevo = UsuarioEntity(context: Sesion.contexto)
             nuevo.id = UUID()
-            nuevo.contrasena = ""   // la contraseña la guarda Firebase o el backend, nunca el teléfono
+            nuevo.contrasena = ""
             return nuevo
         }()
         usuario.actualizar(desde: api)
@@ -50,21 +50,29 @@ extension MascotaEntity {
         return try? Sesion.contexto.fetch(request).first
     }
 
-    /// Deja en Core Data el catálogo del backend. Se borran las mascotas que ya no están disponibles,
-    /// salvo las que tienen solicitudes (se necesitan para mostrarlas en "Mis solicitudes").
-    static func sincronizar(_ lista: [MascotaAPI]) {
+    // Deja en Core Data el catálogo del backend. Se borran las mascotas que ya no están disponibles,
+    // Esas se marcan como no disponibles y se devuelven, para pedir su estado real con /api/pets/{id}.
+    @discardableResult
+    static func sincronizar(_ lista: [MascotaAPI]) -> [MascotaEntity] {
         var vigentes = Set<Int64>()
         for api in lista {
             let mascota = buscar(idRemoto: api.id) ?? nueva(idRemoto: api.id)
             mascota.actualizar(desde: api)
             vigentes.insert(api.id)
         }
+        var desactualizadas: [MascotaEntity] = []
         let request: NSFetchRequest<MascotaEntity> = MascotaEntity.fetchRequest()
-        for mascota in (try? Sesion.contexto.fetch(request)) ?? []
-        where !vigentes.contains(mascota.idRemoto) && (mascota.solicitudes?.count ?? 0) == 0 {
-            Sesion.contexto.delete(mascota)
+        for mascota in (try? Sesion.contexto.fetch(request)) ?? [] where !vigentes.contains(mascota.idRemoto) {
+            if (mascota.solicitudes?.count ?? 0) == 0 {
+                Sesion.contexto.delete(mascota)
+            } else if mascota.estado == "Disponible" {
+                // Ya no sale en el catálogo (reservada o adoptada): que no se siga mostrando como disponible
+                mascota.estado = "No disponible"
+                desactualizadas.append(mascota)
+            }
         }
         Sesion.guardarContexto()
+        return desactualizadas
     }
 
     static func nueva(idRemoto: Int64) -> MascotaEntity {
@@ -94,7 +102,7 @@ extension MascotaEntity {
         salud = MascotaEntity.textoSalud(api.healthStatus)
         estado = MascotaEntity.textoEstado(api.adoptionStatus)
         fechaRegistro = APIService.fecha(api.createdAt) ?? fechaRegistro
-        // Si cambió la foto, se borra la anterior para volver a descargarla
+        
         if imagenURL != api.imageUrl {
             imagenURL = api.imageUrl
             fotoData = nil
@@ -129,8 +137,8 @@ extension MascotaEntity {
 
 extension SolicitudEntity {
 
-    /// Deja en Core Data las solicitudes del adoptante tal como están en el backend.
-    /// Devuelve las mascotas que no estaban en el teléfono, para completarlas con /api/pets/{id}.
+    // Deja en Core Data las solicitudes del adoptante tal como están en el backend.
+    // Devuelve las mascotas que no estaban en el teléfono, para completarlas con /api/pets/{id}.
     @discardableResult
     static func sincronizar(_ lista: [SolicitudAPI], usuario: UsuarioEntity) -> [MascotaEntity] {
         var vigentes = Set<Int64>()
@@ -146,7 +154,7 @@ extension SolicitudEntity {
                 if let mascota = MascotaEntity.buscar(idRemoto: api.petId) {
                     solicitud.mascota = mascota
                 } else {
-                    // La mascota ya no está en el catálogo (reservada o adoptada): se crea con lo básico
+                    
                     let mascota = MascotaEntity.nueva(idRemoto: api.petId)
                     mascota.nombre = api.petName
                     mascota.especie = api.petSpecies ?? ""
@@ -157,7 +165,6 @@ extension SolicitudEntity {
             solicitud.actualizar(desde: api)
             vigentes.insert(api.id)
         }
-        // Lo que no está en el backend (incluidas las solicitudes guardadas solo en el teléfono) se elimina
         let request: NSFetchRequest<SolicitudEntity> = SolicitudEntity.fetchRequest()
         request.predicate = NSPredicate(format: "usuario == %@", usuario)
         for solicitud in (try? Sesion.contexto.fetch(request)) ?? [] where !vigentes.contains(solicitud.idRemoto) {

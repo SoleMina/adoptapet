@@ -9,8 +9,7 @@ enum Sesion {
         (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
     }
 
-    // Usuario con sesión iniciada, o nil si está explorando como invitado.
-    // Sin el JWT del backend no hay sesión (por ejemplo, cuentas creadas antes de conectar la app al API).
+
     static var usuarioActual: UsuarioEntity? {
         guard APIService.shared.token != nil,
               let usuario = UserDefaults.standard.string(forKey: claveUsuario) else { return nil }
@@ -21,7 +20,7 @@ enum Sesion {
         usuarioActual != nil
     }
 
-    /// Guarda la sesión que devolvió el backend (login o canje del token de Firebase).
+    // Guarda la sesión que devolvió el backend (login o canje del token de Firebase).
     @discardableResult
     static func iniciar(con respuesta: AuthRespuesta) -> UsuarioEntity {
         let usuario = UsuarioEntity.guardar(desde: respuesta.user)

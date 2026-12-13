@@ -6,7 +6,8 @@ class AvisosViewController: UIViewController, UITableViewDelegate, UITableViewDa
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var vistaAvatar: UIView!
     @IBOutlet weak var lblIniciales: UILabel!
-    @IBOutlet weak var vistaVacia: UIView!
+    // Fuerte: vive en la barra de la escena y solo entra a la jerarquía como fondo de la tabla.
+    @IBOutlet var vistaVacia: UIView!
     @IBOutlet weak var lblVacioTitulo: UILabel!
     @IBOutlet weak var lblVacioMensaje: UILabel!
     @IBOutlet weak var btnVacio: UIButton!
@@ -103,8 +104,7 @@ class AvisosViewController: UIViewController, UITableViewDelegate, UITableViewDa
     }
 
     private func actualizarVista() {
-        vistaVacia.isHidden = !avisos.isEmpty
-        tableView.isHidden = avisos.isEmpty
+        tableView.backgroundView = avisos.isEmpty ? vistaVacia : nil
         tableView.reloadData()
     }
 

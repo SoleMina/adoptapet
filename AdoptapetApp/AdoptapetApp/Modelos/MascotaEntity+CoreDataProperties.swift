@@ -20,7 +20,6 @@ extension MascotaEntity {
     @NSManaged public var salud: String
     @NSManaged public var estado: String
     @NSManaged public var imagen: String?
-    // Ruta de la foto en el backend; la imagen descargada se guarda en fotoData
     @NSManaged public var imagenURL: String?
     @NSManaged public var fotoData: Data?
     @NSManaged public var fechaRegistro: Date

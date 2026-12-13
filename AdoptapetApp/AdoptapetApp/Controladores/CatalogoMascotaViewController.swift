@@ -39,7 +39,7 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
 
     // MARK: - Datos
 
-    /// Muestra lo que hay en Core Data (caché): el catálogo se ve al instante, incluso sin internet.
+    // Muestra lo que hay en Core Data (caché): el catálogo se ve al instante, incluso sin internet.
     private func cargarMascotas() {
         let request: NSFetchRequest<MascotaEntity> = MascotaEntity.fetchRequest()
         // Solo mascotas del backend (idRemoto > 0) que siguen disponibles
@@ -54,13 +54,21 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
         }
     }
 
-    /// Pide el catálogo al backend (GET /api/pets), actualiza Core Data y descarga las fotos que faltan.
+    // Pide el catálogo al backend (GET /api/pets), actualiza Core Data y descarga las fotos que faltan.
     private func sincronizarMascotas() {
         MascotasAPIService.shared.listarDisponibles { [weak self] resultado in
             guard let self else { return }
             switch resultado {
             case .success(let lista):
-                MascotaEntity.sincronizar(lista)
+                // Las que salieron del catálogo pero tienen solicitud: se pide su estado real (En proceso, Adoptado...)
+                for mascota in MascotaEntity.sincronizar(lista) {
+                    MascotasAPIService.shared.obtener(id: mascota.idRemoto) { resultado in
+                        if case .success(let api) = resultado {
+                            mascota.actualizar(desde: api)
+                            Sesion.guardarContexto()
+                        }
+                    }
+                }
                 self.cargarMascotas()
                 MascotasAPIService.shared.descargarFotos(de: self.mascotas) { [weak self] mascota in
                     guard let self, let fila = self.mascotasFiltradas.firstIndex(of: mascota) else { return }
@@ -111,7 +119,7 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
         aplicarFiltros()
     }
 
-    /// Botón "Limpiar búsqueda y especie" del estado "Sin resultados".
+    // Botón "Limpiar búsqueda y especie" del estado "Sin resultados".
     @IBAction func btnLimpiarBusqueda(_ sender: UIButton) {
         view.endEditing(true)
         txtBuscar.text = ""

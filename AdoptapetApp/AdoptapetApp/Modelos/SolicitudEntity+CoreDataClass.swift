@@ -24,7 +24,7 @@ public class SolicitudEntity: NSManagedObject {
 
     // MARK: - Insignia de estado (Mis solicitudes, Detalle y Cancelar)
 
-    /// Mientras el albergue la revisa, la insignia dice "Pendiente".
+    // Mientras el albergue la revisa, la insignia dice "Pendiente".
     var textoInsignia: String {
         estado == "En revisión" ? "Pendiente" : estado
     }
