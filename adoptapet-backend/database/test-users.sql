@@ -1,38 +1,38 @@
 -- =====================================================================================================
--- AdoptaPet: test users (user-service, database pets_users) and example pets (pet-service, at the end)
+-- AdoptaPet: usuarios de prueba (user-service, base pets_users) y mascotas de ejemplo (pet-service, al final)
 --
--- Run it once user-service has started at least once, or on a new machine (it also creates the table):
+-- Ejecútalo después de que user-service haya arrancado al menos una vez, o en una máquina nueva (también crea la tabla):
 --   mysql -u root -p < adoptapet-backend/database/test-users.sql
--- Safe to run again: INSERT IGNORE skips users whose username, email or DNI already exist.
--- Careful: it skips them silently. If a new user does not appear, its username, email or DNI is already taken.
+-- Se puede volver a ejecutar: INSERT IGNORE omite los usuarios cuyo usuario, correo o DNI ya existen.
+-- Ojo: los omite sin avisar. Si un usuario nuevo no aparece, su usuario, correo o DNI ya está en uso.
 --
--- Password of every user below: secreto123
---   admin.test   ADMIN    full panel (workers, users, reports)
---   worker.test  WORKER   staff panel (pets, applications, deliveries)
---   ana.torres*  ADOPTER  public site (catalog, applications)
--- The main admin of .env (ADMIN_USERNAME) is not here: user-service creates it on startup.
+-- Contraseña de todos los usuarios de abajo: secreto123
+--   admin.test   ADMIN    panel completo (trabajadores, usuarios, reportes)
+--   worker.test  WORKER   panel del personal (mascotas, solicitudes, entregas)
+--   ana.torres*  ADOPTER  sitio público (catálogo, solicitudes)
+-- El admin principal del .env (ADMIN_USERNAME) no está aquí: user-service lo crea al arrancar.
 --
--- To add a user: copy a row of the INSERT and change username, email and dni (the three must be unique).
+-- Para agregar un usuario: copia una fila del INSERT y cambia username, email y dni (los tres deben ser únicos).
 --   role:     'ADOPTER' | 'WORKER' | 'ADMIN'
---   password: BCrypt hash. To keep "secreto123" reuse this one:
+--   password: hash BCrypt. Para que la contraseña sea "secreto123" reutiliza este:
 --             $2a$10$6iaZlmOqLOUDRvg/7jRNleI1TZ/w4OVUmsDDXpz6Qi/UQVlDnSGem
 -- =====================================================================================================
 
--- The file is UTF-8: without this the MySQL client may read it as latin1 and store "juguetón" as "juguetÃ³n"
+-- El archivo está en UTF-8: sin esto el cliente de MySQL puede leerlo como latin1 y guardar "juguetón" como "juguetÃ³n"
 SET NAMES utf8mb4;
 
 CREATE DATABASE IF NOT EXISTS pets_users CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE pets_users;
 
--- Same table Hibernate generates from User.java (ddl-auto=update), so this file also works on an empty database.
+-- Misma tabla que Hibernate genera a partir de User.java (ddl-auto=update), así el archivo también sirve con la base vacía.
 CREATE TABLE IF NOT EXISTS users (
   id         BIGINT       NOT NULL AUTO_INCREMENT,
   active     BIT(1)       NOT NULL,
   address    VARCHAR(250) DEFAULT NULL,
   birth_date DATE         DEFAULT NULL,
   created_at DATETIME(6)  DEFAULT NULL,
-  dni        VARCHAR(12)  DEFAULT NULL,   -- number of the identity document (DNI, CE or passport)
-  document_type VARCHAR(20) DEFAULT NULL, -- DNI | CE | PASSPORT; NULL is read as DNI
+  dni        VARCHAR(12)  DEFAULT NULL,   -- número del documento de identidad (DNI, CE o pasaporte)
+  document_type VARCHAR(20) DEFAULT NULL, -- DNI | CE | PASSPORT; NULL se interpreta como DNI
   email      VARCHAR(150) NOT NULL,
   firebase_uid VARCHAR(128) DEFAULT NULL,
   first_name VARCHAR(100) DEFAULT NULL,
@@ -51,27 +51,27 @@ CREATE TABLE IF NOT EXISTS users (
 INSERT IGNORE INTO users
   (username, email, password, role, active, first_name, last_name, dni, birth_date, phone, address, created_at, updated_at)
 VALUES
-  -- staff
+  -- personal
   ('admin.test', 'admin.test@adoptapet.com', '$2a$10$6iaZlmOqLOUDRvg/7jRNleI1TZ/w4OVUmsDDXpz6Qi/UQVlDnSGem', 'ADMIN', b'1', 'Carla', 'Rojas', '71000001', '1988-03-14', '912345678', 'Miraflores, Lima', NOW(6), NOW(6)),
   ('worker.test', 'worker.test@adoptapet.com', '$2a$10$6iaZlmOqLOUDRvg/7jRNleI1TZ/w4OVUmsDDXpz6Qi/UQVlDnSGem', 'WORKER', b'1', 'Luis', 'Paredes', '71000002', '1992-08-21', '923456789', 'Surco, Lima', NOW(6), NOW(6)),
-  -- adopters
+  -- adoptantes
   ('ana.torres512770', 'ana512770@example.com', '$2a$10$6iaZlmOqLOUDRvg/7jRNleI1TZ/w4OVUmsDDXpz6Qi/UQVlDnSGem', 'ADOPTER', b'1', 'Ana', 'Torres', '75127709', '1995-12-05', '987654321', 'Lima, Perú', NOW(6), NOW(6)),
   ('ana.torres577064', 'ana577064@example.com', '$2a$10$12h/fhhHjyncms8dZHLdQeRMLR9jXDPIoWKtgvcnnwm5CaFE4drv.', 'ADOPTER', b'1', 'Ana', 'Torres', '75770649', '1995-12-05', '987654321', 'Lima, Perú', NOW(6), NOW(6)),
   ('ana.torres638717', 'ana638717@example.com', '$2a$10$z8madTEkb9C68fFzFYW45eNkH2MPUN07kcZ5OnRlManzV8PHCphNK', 'ADOPTER', b'1', 'Ana', 'Torres', '76387179', '1995-12-05', '987654321', 'Lima, Perú', NOW(6), NOW(6));
 
--- Check:
+-- Verificar:
 -- SELECT id, username, email, role FROM users ORDER BY id;
 
 -- =====================================================================================================
--- Example pets (pet-service, database pets_catalog). Their photos are in database/pet-images/: with Docker the
--- uploads-seed container copies them to uploads/pets; without Docker copy them by hand.
--- INSERT IGNORE skips a pet whose id already exists.
+-- Mascotas de ejemplo (pet-service, base pets_catalog). Sus fotos están en database/pet-images/: con Docker el
+-- contenedor uploads-seed las copia a uploads/pets; sin Docker cópialas a mano.
+-- INSERT IGNORE omite las mascotas cuyo id ya existe.
 -- =====================================================================================================
 
 CREATE DATABASE IF NOT EXISTS pets_catalog CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE pets_catalog;
 
--- Same table Hibernate generates from Pet.java
+-- Misma tabla que Hibernate genera a partir de Pet.java
 CREATE TABLE IF NOT EXISTS pets (
   id                   BIGINT       NOT NULL AUTO_INCREMENT,
   adoption_status      ENUM('ADOPTED', 'AVAILABLE', 'INACTIVE', 'RESERVED') NOT NULL,
@@ -99,5 +99,5 @@ VALUES
   (2, 'Milo', 'Gato', 'Mestizo', 'MALE', 1, 0, 'HEALTHY', 'STERILIZED', 'AVAILABLE', 'Curioso y juguetón. Le encanta dormir al sol.', '15dd6e12-3a20-4484-95f7-2b1d3142a045.png', 0, NOW(6), NOW(6)),
   (3, 'Coco', 'Perro', 'Boyero de Berna', 'MALE', 3, 0, 'HEALTHY', 'NOT_STERILIZED', 'AVAILABLE', 'Noble y protector. Ideal para una casa con patio.', '38a2c800-594d-4be4-8e28-531f8dc1440f.png', 0, NOW(6), NOW(6));
 
--- Check:
+-- Verificar:
 -- SELECT id, name, species, adoption_status FROM pets ORDER BY id;
