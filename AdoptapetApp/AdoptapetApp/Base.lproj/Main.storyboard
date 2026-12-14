@@ -1044,68 +1044,6 @@
                                     </collectionViewCell>
                                 </cells>
                             </collectionView>
-                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ap-5-f1">
-                                <rect key="frame" x="40" y="437.66666666666674" width="313" height="344.33333333333326"/>
-                                <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="sin-resultados" translatesAutoresizingMaskIntoConstraints="NO" id="ap-1-f1">
-                                        <rect key="frame" x="71.666666666666686" y="0.0" width="170" height="170"/>
-                                        <constraints>
-                                            <constraint firstAttribute="width" constant="170" id="ct-6-f1"/>
-                                            <constraint firstAttribute="height" constant="170" id="ct-7-f1"/>
-                                        </constraints>
-                                    </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Sin resultados" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-2-f1">
-                                        <rect key="frame" x="0.0" y="185.99999999999994" width="313" height="33.666666666666657"/>
-                                        <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="28"/>
-                                        <color key="textColor" red="0.1176" green="0.043099999999999999" blue="0.22750000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="No encontramos mascotas con esta búsqueda y especie." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-3-f1">
-                                        <rect key="frame" x="0.0" y="227.66666666666669" width="313" height="40.666666666666686"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                        <color key="textColor" red="0.36859999999999998" green="0.3412" blue="0.41959999999999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ap-4-f1">
-                                        <rect key="frame" x="0.0" y="292.33333333333331" width="313" height="52"/>
-                                        <color key="backgroundColor" red="0.3569" green="0.1216" blue="0.83919999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="52" id="ct-8-f1"/>
-                                        </constraints>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
-                                        <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <state key="normal" title="Limpiar búsqueda y especie">
-                                            <color key="titleColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        </state>
-                                        <state key="disabled">
-                                            <color key="titleColor" red="1" green="1" blue="1" alpha="0.75" colorSpace="custom" customColorSpace="sRGB"/>
-                                        </state>
-                                        <userDefinedRuntimeAttributes>
-                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                                                <integer key="value" value="16"/>
-                                            </userDefinedRuntimeAttribute>
-                                        </userDefinedRuntimeAttributes>
-                                        <connections>
-                                            <action selector="btnLimpiarBusqueda:" destination="vc-103-ui" eventType="touchUpInside" id="ac-9-f1"/>
-                                        </connections>
-                                    </button>
-                                </subviews>
-                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <constraints>
-                                    <constraint firstItem="ap-1-f1" firstAttribute="top" secondItem="ap-5-f1" secondAttribute="top" id="ct-10-f1"/>
-                                    <constraint firstItem="ap-1-f1" firstAttribute="centerX" secondItem="ap-5-f1" secondAttribute="centerX" id="ct-11-f1"/>
-                                    <constraint firstItem="ap-2-f1" firstAttribute="top" secondItem="ap-1-f1" secondAttribute="bottom" constant="16" id="ct-12-f1"/>
-                                    <constraint firstItem="ap-2-f1" firstAttribute="leading" secondItem="ap-5-f1" secondAttribute="leading" id="ct-13-f1"/>
-                                    <constraint firstAttribute="trailing" secondItem="ap-2-f1" secondAttribute="trailing" id="ct-14-f1"/>
-                                    <constraint firstItem="ap-3-f1" firstAttribute="top" secondItem="ap-2-f1" secondAttribute="bottom" constant="8" id="ct-15-f1"/>
-                                    <constraint firstItem="ap-3-f1" firstAttribute="leading" secondItem="ap-5-f1" secondAttribute="leading" id="ct-16-f1"/>
-                                    <constraint firstAttribute="trailing" secondItem="ap-3-f1" secondAttribute="trailing" id="ct-17-f1"/>
-                                    <constraint firstItem="ap-4-f1" firstAttribute="top" secondItem="ap-3-f1" secondAttribute="bottom" constant="24" id="ct-18-f1"/>
-                                    <constraint firstItem="ap-4-f1" firstAttribute="leading" secondItem="ap-5-f1" secondAttribute="leading" id="ct-19-f1"/>
-                                    <constraint firstAttribute="trailing" secondItem="ap-4-f1" secondAttribute="trailing" id="ct-20-f1"/>
-                                    <constraint firstAttribute="bottom" secondItem="ap-4-f1" secondAttribute="bottom" id="ct-21-f1"/>
-                                </constraints>
-                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="sa-105-ui"/>
                         <color key="backgroundColor" red="0.97250000000000003" green="0.95689999999999997" blue="0.99609999999999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -1138,9 +1076,6 @@
                             <constraint firstItem="ap-130-ui" firstAttribute="leading" secondItem="ap-104-ui" secondAttribute="leading" id="fl-274-ct"/>
                             <constraint firstAttribute="trailing" secondItem="ap-130-ui" secondAttribute="trailing" id="fl-275-ct"/>
                             <constraint firstAttribute="bottom" secondItem="ap-130-ui" secondAttribute="bottom" id="fl-276-ct"/>
-                            <constraint firstItem="ap-5-f1" firstAttribute="centerY" secondItem="ap-130-ui" secondAttribute="centerY" constant="-40" id="fl-277-ct"/>
-                            <constraint firstItem="ap-5-f1" firstAttribute="leading" secondItem="ap-104-ui" secondAttribute="leading" constant="40" id="fl-278-ct"/>
-                            <constraint firstAttribute="trailing" secondItem="ap-5-f1" secondAttribute="trailing" constant="40" id="fl-279-ct"/>
                         </constraints>
                     </view>
                     <connections>
@@ -1149,11 +1084,87 @@
                         <outlet property="collectionView" destination="ap-130-ui" id="ol-461-ui"/>
                         <outlet property="scCategoria" destination="ap-110-ui" id="ol-466-ui"/>
                         <outlet property="txtBuscar" destination="ap-108-ui" id="ol-462-ui"/>
-                        <outlet property="vistaSinResultados" destination="ap-5-f1" id="ol-467-ui"/>
+                        <outlet property="btnVacio" destination="ap-4-f1" id="ol-9023-ui"/>
+                        <outlet property="lblVacioMensaje" destination="ap-3-f1" id="ol-9022-ui"/>
+                        <outlet property="lblVacioTitulo" destination="ap-2-f1" id="ol-9021-ui"/>
+                        <outlet property="vistaSinResultados" destination="ap-9020-ui" id="ol-467-ui"/>
                         <segue destination="vc-133-ui" kind="show" identifier="mostrarDetalleMascota" id="sg-468-ui"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="fr-470-ui" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <view opaque="NO" contentMode="scaleToFill" id="ap-9020-ui" userLabel="Vista Sin Resultados">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="404"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ap-5-f1" userLabel="Bloque Sin Resultados">
+                            <rect key="frame" x="40" y="-10" width="313" height="344.33333333333326"/>
+                            <subviews>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="sin-resultados" translatesAutoresizingMaskIntoConstraints="NO" id="ap-1-f1">
+                                    <rect key="frame" x="71.666666666666686" y="0.0" width="170" height="170"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="170" id="ct-6-f1"/>
+                                        <constraint firstAttribute="height" constant="170" id="ct-7-f1"/>
+                                    </constraints>
+                                </imageView>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Sin resultados" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-2-f1">
+                                    <rect key="frame" x="0.0" y="185.99999999999994" width="313" height="33.666666666666657"/>
+                                    <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="28"/>
+                                    <color key="textColor" red="0.1176" green="0.043099999999999999" blue="0.22750000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="No encontramos mascotas con esta búsqueda y especie." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-3-f1">
+                                    <rect key="frame" x="0.0" y="227.66666666666669" width="313" height="40.666666666666686"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" red="0.36859999999999998" green="0.3412" blue="0.41959999999999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ap-4-f1">
+                                    <rect key="frame" x="0.0" y="292.33333333333331" width="313" height="52"/>
+                                    <color key="backgroundColor" red="0.3569" green="0.1216" blue="0.83919999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="52" id="ct-8-f1"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                    <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <state key="normal" title="Limpiar búsqueda y especie">
+                                        <color key="titleColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </state>
+                                    <state key="disabled">
+                                        <color key="titleColor" red="1" green="1" blue="1" alpha="0.75" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </state>
+                                    <userDefinedRuntimeAttributes>
+                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                            <integer key="value" value="16"/>
+                                        </userDefinedRuntimeAttribute>
+                                    </userDefinedRuntimeAttributes>
+                                    <connections>
+                                        <action selector="btnLimpiarBusqueda:" destination="vc-103-ui" eventType="touchUpInside" id="ac-9-f1"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstItem="ap-1-f1" firstAttribute="top" secondItem="ap-5-f1" secondAttribute="top" id="ct-10-f1"/>
+                                <constraint firstItem="ap-1-f1" firstAttribute="centerX" secondItem="ap-5-f1" secondAttribute="centerX" id="ct-11-f1"/>
+                                <constraint firstItem="ap-2-f1" firstAttribute="top" secondItem="ap-1-f1" secondAttribute="bottom" constant="16" id="ct-12-f1"/>
+                                <constraint firstItem="ap-2-f1" firstAttribute="leading" secondItem="ap-5-f1" secondAttribute="leading" id="ct-13-f1"/>
+                                <constraint firstAttribute="trailing" secondItem="ap-2-f1" secondAttribute="trailing" id="ct-14-f1"/>
+                                <constraint firstItem="ap-3-f1" firstAttribute="top" secondItem="ap-2-f1" secondAttribute="bottom" constant="8" id="ct-15-f1"/>
+                                <constraint firstItem="ap-3-f1" firstAttribute="leading" secondItem="ap-5-f1" secondAttribute="leading" id="ct-16-f1"/>
+                                <constraint firstAttribute="trailing" secondItem="ap-3-f1" secondAttribute="trailing" id="ct-17-f1"/>
+                                <constraint firstItem="ap-4-f1" firstAttribute="top" secondItem="ap-3-f1" secondAttribute="bottom" constant="24" id="ct-18-f1"/>
+                                <constraint firstItem="ap-4-f1" firstAttribute="leading" secondItem="ap-5-f1" secondAttribute="leading" id="ct-19-f1"/>
+                                <constraint firstAttribute="trailing" secondItem="ap-4-f1" secondAttribute="trailing" id="ct-20-f1"/>
+                                <constraint firstAttribute="bottom" secondItem="ap-4-f1" secondAttribute="bottom" id="ct-21-f1"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="ap-5-f1" firstAttribute="centerY" secondItem="ap-9020-ui" secondAttribute="centerY" constant="-40" id="fl-970-ct"/>
+                        <constraint firstItem="ap-5-f1" firstAttribute="leading" secondItem="ap-9020-ui" secondAttribute="leading" constant="40" id="fl-971-ct"/>
+                        <constraint firstAttribute="trailing" secondItem="ap-5-f1" secondAttribute="trailing" constant="40" id="fl-972-ct"/>
+                    </constraints>
+                </view>
             </objects>
             <point key="canvasLocation" x="1400" y="1900"/>
         </scene>
@@ -1238,7 +1249,7 @@
                                                 <rect key="frame" x="0.0" y="318" width="107" height="92"/>
                                                 <subviews>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="figure.stand.dress" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="ap-146-ui">
-                                                        <rect key="frame" x="42.666666666666671" y="15.666666666666664" width="21.666666666666671" height="31.666666666666671"/>
+                                                        <rect key="frame" x="42.666666666666671" y="15.666666666666666" width="21.666666666666671" height="31.666666666666671"/>
                                                         <color key="tintColor" red="0.3569" green="0.1216" blue="0.83919999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                         <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="26"/>
                                                     </imageView>
@@ -1685,73 +1696,6 @@
                                     </tableViewCell>
                                 </prototypes>
                             </tableView>
-                            <view hidden="YES" opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ap-232-ui">
-                                <rect key="frame" x="24" y="357" width="345" height="390.66666666666674"/>
-                                <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="icono-solicitud" translatesAutoresizingMaskIntoConstraints="NO" id="ap-211-ui">
-                                        <rect key="frame" x="24" y="32" width="297" height="170"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="170" id="ct-631-ui"/>
-                                        </constraints>
-                                    </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Aún no tienes solicitudes" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-230-ui">
-                                        <rect key="frame" x="24" y="214" width="297" height="26.333333333333343"/>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
-                                        <color key="textColor" red="0.1176" green="0.043099999999999999" blue="0.22750000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Cuando quieras adoptar a una mascota, tu solicitud aparecerá aquí." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-231-ui">
-                                        <rect key="frame" x="24" y="252.3333333333334" width="297" height="38.333333333333343"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                        <color key="textColor" red="0.36859999999999998" green="0.3412" blue="0.41959999999999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ap-229-ui">
-                                        <rect key="frame" x="24" y="314.66666666666663" width="297" height="52"/>
-                                        <color key="backgroundColor" red="0.3569" green="0.1216" blue="0.83919999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="52" id="ct-632-ui"/>
-                                        </constraints>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
-                                        <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <state key="normal" title="Explorar mascotas">
-                                            <color key="titleColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        </state>
-                                        <state key="disabled">
-                                            <color key="titleColor" red="1" green="1" blue="1" alpha="0.75" colorSpace="custom" customColorSpace="sRGB"/>
-                                        </state>
-                                        <userDefinedRuntimeAttributes>
-                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                                                <integer key="value" value="16"/>
-                                            </userDefinedRuntimeAttribute>
-                                        </userDefinedRuntimeAttributes>
-                                        <connections>
-                                            <action selector="btnEstadoVacio:" destination="vc-213-ui" eventType="touchUpInside" id="ac-633-ui"/>
-                                        </connections>
-                                    </button>
-                                </subviews>
-                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <constraints>
-                                    <constraint firstItem="ap-211-ui" firstAttribute="top" secondItem="ap-232-ui" secondAttribute="top" constant="32" id="ct-379-ns"/>
-                                    <constraint firstItem="ap-230-ui" firstAttribute="top" secondItem="ap-211-ui" secondAttribute="bottom" constant="12" id="ct-380-ns"/>
-                                    <constraint firstItem="ap-231-ui" firstAttribute="top" secondItem="ap-230-ui" secondAttribute="bottom" constant="12" id="ct-381-ns"/>
-                                    <constraint firstItem="ap-229-ui" firstAttribute="top" secondItem="ap-231-ui" secondAttribute="bottom" constant="24" id="ct-382-ns"/>
-                                    <constraint firstAttribute="bottom" secondItem="ap-229-ui" secondAttribute="bottom" constant="24" id="ct-383-ns"/>
-                                    <constraint firstItem="ap-211-ui" firstAttribute="leading" secondItem="ap-232-ui" secondAttribute="leading" constant="24" id="ct-384-ns"/>
-                                    <constraint firstAttribute="trailing" secondItem="ap-211-ui" secondAttribute="trailing" constant="24" id="ct-385-ns"/>
-                                    <constraint firstItem="ap-230-ui" firstAttribute="leading" secondItem="ap-232-ui" secondAttribute="leading" constant="24" id="ct-386-ns"/>
-                                    <constraint firstAttribute="trailing" secondItem="ap-230-ui" secondAttribute="trailing" constant="24" id="ct-387-ns"/>
-                                    <constraint firstItem="ap-231-ui" firstAttribute="leading" secondItem="ap-232-ui" secondAttribute="leading" constant="24" id="ct-388-ns"/>
-                                    <constraint firstAttribute="trailing" secondItem="ap-231-ui" secondAttribute="trailing" constant="24" id="ct-389-ns"/>
-                                    <constraint firstItem="ap-229-ui" firstAttribute="leading" secondItem="ap-232-ui" secondAttribute="leading" constant="24" id="ct-390-ns"/>
-                                    <constraint firstAttribute="trailing" secondItem="ap-229-ui" secondAttribute="trailing" constant="24" id="ct-391-ns"/>
-                                </constraints>
-                                <userDefinedRuntimeAttributes>
-                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                                        <integer key="value" value="24"/>
-                                    </userDefinedRuntimeAttribute>
-                                </userDefinedRuntimeAttributes>
-                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="sa-215-ui"/>
                         <color key="backgroundColor" red="0.97250000000000003" green="0.95689999999999997" blue="0.99609999999999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -1772,9 +1716,6 @@
                             <constraint firstItem="ap-228-ui" firstAttribute="leading" secondItem="ap-214-ui" secondAttribute="leading" id="ct-639-ui"/>
                             <constraint firstAttribute="trailing" secondItem="ap-228-ui" secondAttribute="trailing" id="ct-640-ui"/>
                             <constraint firstAttribute="bottom" secondItem="ap-228-ui" secondAttribute="bottom" id="ct-641-ui"/>
-                            <constraint firstItem="ap-232-ui" firstAttribute="top" secondItem="ap-217-ui" secondAttribute="bottom" constant="30" id="ct-642-ui"/>
-                            <constraint firstItem="ap-232-ui" firstAttribute="leading" secondItem="ap-214-ui" secondAttribute="leading" constant="24" id="ct-643-ui"/>
-                            <constraint firstAttribute="trailing" secondItem="ap-232-ui" secondAttribute="trailing" constant="24" id="ct-644-ui"/>
                         </constraints>
                     </view>
                     <connections>
@@ -1784,11 +1725,90 @@
                         <outlet property="lblVacioTitulo" destination="ap-230-ui" id="ol-648-ui"/>
                         <outlet property="tableView" destination="ap-228-ui" id="ol-645-ui"/>
                         <outlet property="vistaAvatar" destination="ap-28-f1" id="ol-44-f1"/>
-                        <outlet property="vistaVacia" destination="ap-232-ui" id="ol-647-ui"/>
+                        <outlet property="vistaVacia" destination="ap-9000-ui" id="ol-647-ui"/>
                         <segue destination="vc-4290-sol" kind="show" identifier="mostrarDetalleSolicitud" id="sg-651-ui"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="fr-653-ui" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <view opaque="NO" contentMode="scaleToFill" id="ap-9000-ui" userLabel="Vista Vacia">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="500"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    <subviews>
+                        <view opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ap-232-ui" userLabel="Tarjeta Vacia">
+                            <rect key="frame" x="24" y="123.00000000000003" width="345" height="390.66666666666674"/>
+                            <subviews>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="icono-solicitud" translatesAutoresizingMaskIntoConstraints="NO" id="ap-211-ui">
+                                    <rect key="frame" x="24" y="32" width="297" height="170"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="170" id="ct-631-ui"/>
+                                    </constraints>
+                                </imageView>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Aún no tienes solicitudes" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-230-ui">
+                                    <rect key="frame" x="24" y="214" width="297" height="26.333333333333343"/>
+                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                    <color key="textColor" red="0.1176" green="0.043099999999999999" blue="0.22750000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Cuando quieras adoptar a una mascota, tu solicitud aparecerá aquí." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-231-ui">
+                                    <rect key="frame" x="24" y="252.33333333333334" width="297" height="38.333333333333343"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <color key="textColor" red="0.36859999999999998" green="0.3412" blue="0.41959999999999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ap-229-ui">
+                                    <rect key="frame" x="24" y="314.66666666666669" width="297" height="52"/>
+                                    <color key="backgroundColor" red="0.3569" green="0.1216" blue="0.83919999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="52" id="ct-632-ui"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                    <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <state key="normal" title="Explorar mascotas">
+                                        <color key="titleColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </state>
+                                    <state key="disabled">
+                                        <color key="titleColor" red="1" green="1" blue="1" alpha="0.75" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </state>
+                                    <userDefinedRuntimeAttributes>
+                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                            <integer key="value" value="16"/>
+                                        </userDefinedRuntimeAttribute>
+                                    </userDefinedRuntimeAttributes>
+                                    <connections>
+                                        <action selector="btnEstadoVacio:" destination="vc-213-ui" eventType="touchUpInside" id="ac-633-ui"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            <constraints>
+                                <constraint firstItem="ap-211-ui" firstAttribute="top" secondItem="ap-232-ui" secondAttribute="top" constant="32" id="ct-379-ns"/>
+                                <constraint firstItem="ap-230-ui" firstAttribute="top" secondItem="ap-211-ui" secondAttribute="bottom" constant="12" id="ct-380-ns"/>
+                                <constraint firstItem="ap-231-ui" firstAttribute="top" secondItem="ap-230-ui" secondAttribute="bottom" constant="12" id="ct-381-ns"/>
+                                <constraint firstItem="ap-229-ui" firstAttribute="top" secondItem="ap-231-ui" secondAttribute="bottom" constant="24" id="ct-382-ns"/>
+                                <constraint firstAttribute="bottom" secondItem="ap-229-ui" secondAttribute="bottom" constant="24" id="ct-383-ns"/>
+                                <constraint firstItem="ap-211-ui" firstAttribute="leading" secondItem="ap-232-ui" secondAttribute="leading" constant="24" id="ct-384-ns"/>
+                                <constraint firstAttribute="trailing" secondItem="ap-211-ui" secondAttribute="trailing" constant="24" id="ct-385-ns"/>
+                                <constraint firstItem="ap-230-ui" firstAttribute="leading" secondItem="ap-232-ui" secondAttribute="leading" constant="24" id="ct-386-ns"/>
+                                <constraint firstAttribute="trailing" secondItem="ap-230-ui" secondAttribute="trailing" constant="24" id="ct-387-ns"/>
+                                <constraint firstItem="ap-231-ui" firstAttribute="leading" secondItem="ap-232-ui" secondAttribute="leading" constant="24" id="ct-388-ns"/>
+                                <constraint firstAttribute="trailing" secondItem="ap-231-ui" secondAttribute="trailing" constant="24" id="ct-389-ns"/>
+                                <constraint firstItem="ap-229-ui" firstAttribute="leading" secondItem="ap-232-ui" secondAttribute="leading" constant="24" id="ct-390-ns"/>
+                                <constraint firstAttribute="trailing" secondItem="ap-229-ui" secondAttribute="trailing" constant="24" id="ct-391-ns"/>
+                            </constraints>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                    <integer key="value" value="24"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                        </view>
+                    </subviews>
+                    <viewLayoutGuide key="safeArea" id="sa-9001-ui"/>
+                    <constraints>
+                        <constraint firstItem="ap-232-ui" firstAttribute="top" secondItem="sa-9001-ui" secondAttribute="top" constant="5" id="fl-950-ct"/>
+                        <constraint firstItem="ap-232-ui" firstAttribute="leading" secondItem="sa-9001-ui" secondAttribute="leading" constant="24" id="fl-951-ct"/>
+                        <constraint firstItem="sa-9001-ui" firstAttribute="trailing" secondItem="ap-232-ui" secondAttribute="trailing" constant="24" id="fl-952-ct"/>
+                    </constraints>
+                </view>
             </objects>
             <point key="canvasLocation" x="1400" y="3100"/>
         </scene>
@@ -1998,12 +2018,12 @@
                         <outlet property="lblVacioTitulo" destination="ap-6029-avi" id="ol-6059-avi"/>
                         <outlet property="tableView" destination="ap-6027-avi" id="ol-6057-avi"/>
                         <outlet property="vistaAvatar" destination="ap-6005-avi" id="ol-6056-avi"/>
-                        <outlet property="vistaVacia" destination="ap-6032-avi" id="ol-6058-avi"/>
+                        <outlet property="vistaVacia" destination="ap-9050-avi" id="ol-6058-avi"/>
                         <segue destination="vc-4290-sol" kind="show" identifier="mostrarDetalleSolicitud" id="sg-6062-avi"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="fr-6064-avi" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-                <view opaque="NO" contentMode="scaleToFill" id="ap-6032-avi" userLabel="Vista Vacia">
+                <view opaque="NO" contentMode="scaleToFill" id="ap-9050-avi" userLabel="Vista Vacia">
                     <rect key="frame" x="0.0" y="0.0" width="393" height="498"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                     <subviews>
@@ -2051,20 +2071,20 @@
                             </connections>
                         </button>
                     </subviews>
-                    <viewLayoutGuide key="safeArea" id="sa-6100-avi"/>
+                    <viewLayoutGuide key="safeArea" id="sa-9051-avi"/>
                     <constraints>
-                        <constraint firstItem="ap-6028-avi" firstAttribute="top" secondItem="sa-6100-avi" secondAttribute="top" constant="40" id="fl-900-ct"/>
+                        <constraint firstItem="ap-6028-avi" firstAttribute="top" secondItem="sa-9051-avi" secondAttribute="top" constant="40" id="fl-900-ct"/>
                         <constraint firstItem="ap-6029-avi" firstAttribute="top" secondItem="ap-6028-avi" secondAttribute="bottom" constant="12" id="fl-901-ct"/>
                         <constraint firstItem="ap-6030-avi" firstAttribute="top" secondItem="ap-6029-avi" secondAttribute="bottom" constant="12" id="fl-902-ct"/>
                         <constraint firstItem="ap-6031-avi" firstAttribute="top" secondItem="ap-6030-avi" secondAttribute="bottom" constant="12" id="fl-903-ct"/>
-                        <constraint firstItem="ap-6028-avi" firstAttribute="leading" secondItem="sa-6100-avi" secondAttribute="leading" constant="32" id="fl-904-ct"/>
-                        <constraint firstItem="sa-6100-avi" firstAttribute="trailing" secondItem="ap-6028-avi" secondAttribute="trailing" constant="32" id="fl-905-ct"/>
-                        <constraint firstItem="ap-6029-avi" firstAttribute="leading" secondItem="sa-6100-avi" secondAttribute="leading" constant="32" id="fl-906-ct"/>
-                        <constraint firstItem="sa-6100-avi" firstAttribute="trailing" secondItem="ap-6029-avi" secondAttribute="trailing" constant="32" id="fl-907-ct"/>
-                        <constraint firstItem="ap-6030-avi" firstAttribute="leading" secondItem="sa-6100-avi" secondAttribute="leading" constant="32" id="fl-908-ct"/>
-                        <constraint firstItem="sa-6100-avi" firstAttribute="trailing" secondItem="ap-6030-avi" secondAttribute="trailing" constant="32" id="fl-909-ct"/>
-                        <constraint firstItem="ap-6031-avi" firstAttribute="leading" secondItem="sa-6100-avi" secondAttribute="leading" constant="32" id="fl-910-ct"/>
-                        <constraint firstItem="sa-6100-avi" firstAttribute="trailing" secondItem="ap-6031-avi" secondAttribute="trailing" constant="32" id="fl-911-ct"/>
+                        <constraint firstItem="ap-6028-avi" firstAttribute="leading" secondItem="sa-9051-avi" secondAttribute="leading" constant="32" id="fl-904-ct"/>
+                        <constraint firstItem="sa-9051-avi" firstAttribute="trailing" secondItem="ap-6028-avi" secondAttribute="trailing" constant="32" id="fl-905-ct"/>
+                        <constraint firstItem="ap-6029-avi" firstAttribute="leading" secondItem="sa-9051-avi" secondAttribute="leading" constant="32" id="fl-906-ct"/>
+                        <constraint firstItem="sa-9051-avi" firstAttribute="trailing" secondItem="ap-6029-avi" secondAttribute="trailing" constant="32" id="fl-907-ct"/>
+                        <constraint firstItem="ap-6030-avi" firstAttribute="leading" secondItem="sa-9051-avi" secondAttribute="leading" constant="32" id="fl-908-ct"/>
+                        <constraint firstItem="sa-9051-avi" firstAttribute="trailing" secondItem="ap-6030-avi" secondAttribute="trailing" constant="32" id="fl-909-ct"/>
+                        <constraint firstItem="ap-6031-avi" firstAttribute="leading" secondItem="sa-9051-avi" secondAttribute="leading" constant="32" id="fl-910-ct"/>
+                        <constraint firstItem="sa-9051-avi" firstAttribute="trailing" secondItem="ap-6031-avi" secondAttribute="trailing" constant="32" id="fl-911-ct"/>
                     </constraints>
                 </view>
             </objects>
@@ -2462,74 +2482,6 @@
                                 <viewLayoutGuide key="contentLayoutGuide" id="cg-40-f2"/>
                                 <viewLayoutGuide key="frameLayoutGuide" id="fg-41-f2"/>
                             </scrollView>
-                            <view hidden="YES" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ap-281-ui">
-                                <rect key="frame" x="32" y="262" width="329" height="328"/>
-                                <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="logo-huella" translatesAutoresizingMaskIntoConstraints="NO" id="ap-276-ui">
-                                        <rect key="frame" x="0.0" y="0.0" width="329" height="130"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="130" id="ct-739-ui"/>
-                                        </constraints>
-                                    </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Crea tu perfil" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-279-ui">
-                                        <rect key="frame" x="0.0" y="142" width="329" height="26.333333333333343"/>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
-                                        <color key="textColor" red="0.1176" green="0.043099999999999999" blue="0.22750000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Ingresa o regístrate para enviar solicitudes de adopción." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-280-ui">
-                                        <rect key="frame" x="0.0" y="180.33333333333331" width="329" height="38.333333333333343"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                        <color key="textColor" red="0.36859999999999998" green="0.3412" blue="0.41959999999999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ap-277-ui">
-                                        <rect key="frame" x="0.0" y="230.66666666666669" width="329" height="52"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="52" id="ct-740-ui"/>
-                                        </constraints>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="filled" title="Ingresar" cornerStyle="fixed">
-                                            <backgroundConfiguration key="background" cornerRadius="16"/>
-                                            <fontDescription key="titleFontDescription" type="boldSystem" pointSize="18"/>
-                                            <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                            <color key="baseBackgroundColor" red="0.3569" green="0.1216" blue="0.83919999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        </buttonConfiguration>
-                                        <connections>
-                                            <action selector="btnIngresar:" destination="vc-251-ui" eventType="touchUpInside" id="ac-741-ui"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ap-278-ui">
-                                        <rect key="frame" x="0.0" y="294.66666666666663" width="329" height="33.333333333333314"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" title="¿Aún no tienes cuenta? Regístrate">
-                                            <fontDescription key="titleFontDescription" type="boldSystem" pointSize="16"/>
-                                            <color key="baseForegroundColor" red="0.3569" green="0.1216" blue="0.83919999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        </buttonConfiguration>
-                                        <connections>
-                                            <action selector="btnRegistrate:" destination="vc-251-ui" eventType="touchUpInside" id="ac-742-ui"/>
-                                        </connections>
-                                    </button>
-                                </subviews>
-                                <constraints>
-                                    <constraint firstItem="ap-276-ui" firstAttribute="top" secondItem="ap-281-ui" secondAttribute="top" id="ct-498-ns"/>
-                                    <constraint firstItem="ap-279-ui" firstAttribute="top" secondItem="ap-276-ui" secondAttribute="bottom" constant="12" id="ct-499-ns"/>
-                                    <constraint firstItem="ap-280-ui" firstAttribute="top" secondItem="ap-279-ui" secondAttribute="bottom" constant="12" id="ct-500-ns"/>
-                                    <constraint firstItem="ap-277-ui" firstAttribute="top" secondItem="ap-280-ui" secondAttribute="bottom" constant="12" id="ct-501-ns"/>
-                                    <constraint firstItem="ap-278-ui" firstAttribute="top" secondItem="ap-277-ui" secondAttribute="bottom" constant="12" id="ct-502-ns"/>
-                                    <constraint firstAttribute="bottom" secondItem="ap-278-ui" secondAttribute="bottom" id="ct-503-ns"/>
-                                    <constraint firstItem="ap-276-ui" firstAttribute="leading" secondItem="ap-281-ui" secondAttribute="leading" id="ct-504-ns"/>
-                                    <constraint firstAttribute="trailing" secondItem="ap-276-ui" secondAttribute="trailing" id="ct-505-ns"/>
-                                    <constraint firstItem="ap-279-ui" firstAttribute="leading" secondItem="ap-281-ui" secondAttribute="leading" id="ct-506-ns"/>
-                                    <constraint firstAttribute="trailing" secondItem="ap-279-ui" secondAttribute="trailing" id="ct-507-ns"/>
-                                    <constraint firstItem="ap-280-ui" firstAttribute="leading" secondItem="ap-281-ui" secondAttribute="leading" id="ct-508-ns"/>
-                                    <constraint firstAttribute="trailing" secondItem="ap-280-ui" secondAttribute="trailing" id="ct-509-ns"/>
-                                    <constraint firstItem="ap-277-ui" firstAttribute="leading" secondItem="ap-281-ui" secondAttribute="leading" id="ct-510-ns"/>
-                                    <constraint firstAttribute="trailing" secondItem="ap-277-ui" secondAttribute="trailing" id="ct-511-ns"/>
-                                    <constraint firstItem="ap-278-ui" firstAttribute="leading" secondItem="ap-281-ui" secondAttribute="leading" id="ct-512-ns"/>
-                                    <constraint firstAttribute="trailing" secondItem="ap-278-ui" secondAttribute="trailing" id="ct-513-ns"/>
-                                </constraints>
-                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="sa-253-ui"/>
                         <color key="backgroundColor" red="0.97250000000000003" green="0.95689999999999997" blue="0.99609999999999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -2543,9 +2495,6 @@
                             <constraint firstItem="ap-2-f2" firstAttribute="leading" secondItem="ap-1-f2" secondAttribute="trailing" constant="8" id="ct-7-f2"/>
                             <constraint firstItem="ap-254-ui" firstAttribute="top" secondItem="ap-1-f2" secondAttribute="bottom" constant="30" id="ct-743-ui"/>
                             <constraint firstItem="ap-254-ui" firstAttribute="leading" secondItem="sa-253-ui" secondAttribute="leading" constant="24" id="ct-744-ui"/>
-                            <constraint firstItem="ap-281-ui" firstAttribute="centerY" secondItem="ap-252-ui" secondAttribute="centerY" id="ct-748-ui"/>
-                            <constraint firstItem="ap-281-ui" firstAttribute="leading" secondItem="ap-252-ui" secondAttribute="leading" constant="32" id="ct-749-ui"/>
-                            <constraint firstAttribute="trailing" secondItem="ap-281-ui" secondAttribute="trailing" constant="32" id="ct-750-ui"/>
                             <constraint firstItem="ap-2-f2" firstAttribute="centerY" secondItem="ap-1-f2" secondAttribute="centerY" id="ct-8-f2"/>
                         </constraints>
                     </view>
@@ -2558,12 +2507,92 @@
                         <outlet property="lblNacimiento" destination="ap-23-f2" id="ol-158-f2"/>
                         <outlet property="lblNombre" destination="ap-11-f2" id="ol-155-f2"/>
                         <outlet property="lblTelefono" destination="ap-29-f2" id="ol-160-f2"/>
-                        <outlet property="vistaInvitado" destination="ap-281-ui" id="ol-752-ui"/>
+                        <outlet property="vistaInvitado" destination="ap-9060-ui" id="ol-752-ui"/>
                         <outlet property="vistaUsuario" destination="ap-39-f2" id="ol-153-f2"/>
                         <segue destination="vc-162-f2" kind="show" identifier="mostrarEditarDatos" id="sg-326-f2"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="fr-760-ui" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <view opaque="NO" contentMode="scaleToFill" id="ap-9060-ui" userLabel="Vista Invitado">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    <subviews>
+                        <view opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ap-281-ui" userLabel="Bloque Invitado">
+                            <rect key="frame" x="32" y="262" width="329" height="328"/>
+                            <subviews>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="logo-huella" translatesAutoresizingMaskIntoConstraints="NO" id="ap-276-ui">
+                                    <rect key="frame" x="0.0" y="0.0" width="329" height="130"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="130" id="ct-739-ui"/>
+                                    </constraints>
+                                </imageView>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Crea tu perfil" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-279-ui">
+                                    <rect key="frame" x="0.0" y="142" width="329" height="26.333333333333343"/>
+                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                    <color key="textColor" red="0.1176" green="0.043099999999999999" blue="0.22750000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Ingresa o regístrate para enviar solicitudes de adopción." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-280-ui">
+                                    <rect key="frame" x="0.0" y="180.33333333333331" width="329" height="38.333333333333343"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <color key="textColor" red="0.36859999999999998" green="0.3412" blue="0.41959999999999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ap-277-ui">
+                                    <rect key="frame" x="0.0" y="230.66666666666669" width="329" height="52"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="52" id="ct-740-ui"/>
+                                    </constraints>
+                                    <state key="normal" title="Button"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="Ingresar" cornerStyle="fixed">
+                                        <backgroundConfiguration key="background" cornerRadius="16"/>
+                                        <fontDescription key="titleFontDescription" type="boldSystem" pointSize="18"/>
+                                        <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <color key="baseBackgroundColor" red="0.3569" green="0.1216" blue="0.83919999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </buttonConfiguration>
+                                    <connections>
+                                        <action selector="btnIngresar:" destination="vc-251-ui" eventType="touchUpInside" id="ac-741-ui"/>
+                                    </connections>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ap-278-ui">
+                                    <rect key="frame" x="0.0" y="294.66666666666663" width="329" height="33.333333333333314"/>
+                                    <state key="normal" title="Button"/>
+                                    <buttonConfiguration key="configuration" style="plain" title="¿Aún no tienes cuenta? Regístrate">
+                                        <fontDescription key="titleFontDescription" type="boldSystem" pointSize="16"/>
+                                        <color key="baseForegroundColor" red="0.3569" green="0.1216" blue="0.83919999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </buttonConfiguration>
+                                    <connections>
+                                        <action selector="btnRegistrate:" destination="vc-251-ui" eventType="touchUpInside" id="ac-742-ui"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                            <constraints>
+                                <constraint firstItem="ap-276-ui" firstAttribute="top" secondItem="ap-281-ui" secondAttribute="top" id="ct-498-ns"/>
+                                <constraint firstItem="ap-279-ui" firstAttribute="top" secondItem="ap-276-ui" secondAttribute="bottom" constant="12" id="ct-499-ns"/>
+                                <constraint firstItem="ap-280-ui" firstAttribute="top" secondItem="ap-279-ui" secondAttribute="bottom" constant="12" id="ct-500-ns"/>
+                                <constraint firstItem="ap-277-ui" firstAttribute="top" secondItem="ap-280-ui" secondAttribute="bottom" constant="12" id="ct-501-ns"/>
+                                <constraint firstItem="ap-278-ui" firstAttribute="top" secondItem="ap-277-ui" secondAttribute="bottom" constant="12" id="ct-502-ns"/>
+                                <constraint firstAttribute="bottom" secondItem="ap-278-ui" secondAttribute="bottom" id="ct-503-ns"/>
+                                <constraint firstItem="ap-276-ui" firstAttribute="leading" secondItem="ap-281-ui" secondAttribute="leading" id="ct-504-ns"/>
+                                <constraint firstAttribute="trailing" secondItem="ap-276-ui" secondAttribute="trailing" id="ct-505-ns"/>
+                                <constraint firstItem="ap-279-ui" firstAttribute="leading" secondItem="ap-281-ui" secondAttribute="leading" id="ct-506-ns"/>
+                                <constraint firstAttribute="trailing" secondItem="ap-279-ui" secondAttribute="trailing" id="ct-507-ns"/>
+                                <constraint firstItem="ap-280-ui" firstAttribute="leading" secondItem="ap-281-ui" secondAttribute="leading" id="ct-508-ns"/>
+                                <constraint firstAttribute="trailing" secondItem="ap-280-ui" secondAttribute="trailing" id="ct-509-ns"/>
+                                <constraint firstItem="ap-277-ui" firstAttribute="leading" secondItem="ap-281-ui" secondAttribute="leading" id="ct-510-ns"/>
+                                <constraint firstAttribute="trailing" secondItem="ap-277-ui" secondAttribute="trailing" id="ct-511-ns"/>
+                                <constraint firstItem="ap-278-ui" firstAttribute="leading" secondItem="ap-281-ui" secondAttribute="leading" id="ct-512-ns"/>
+                                <constraint firstAttribute="trailing" secondItem="ap-278-ui" secondAttribute="trailing" id="ct-513-ns"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <viewLayoutGuide key="safeArea" id="sa-9061-ui"/>
+                    <constraints>
+                        <constraint firstItem="ap-281-ui" firstAttribute="centerY" secondItem="ap-9060-ui" secondAttribute="centerY" id="fl-960-ct"/>
+                        <constraint firstItem="ap-281-ui" firstAttribute="leading" secondItem="ap-9060-ui" secondAttribute="leading" constant="32" id="fl-961-ct"/>
+                        <constraint firstAttribute="trailing" secondItem="ap-281-ui" secondAttribute="trailing" constant="32" id="fl-962-ct"/>
+                    </constraints>
+                </view>
             </objects>
             <point key="canvasLocation" x="1400" y="5500"/>
         </scene>

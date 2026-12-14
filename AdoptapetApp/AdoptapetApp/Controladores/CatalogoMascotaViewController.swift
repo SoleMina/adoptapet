@@ -9,12 +9,18 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
     @IBOutlet weak var btnIngresar: UIButton!
     @IBOutlet weak var btnFiltros: UIButton!
     @IBOutlet weak var scCategoria: UISegmentedControl!
-    @IBOutlet weak var vistaSinResultados: UIView!
+    // Fuerte: vive en la barra de la escena y solo entra a la jerarquía como fondo de la colección.
+    @IBOutlet var vistaSinResultados: UIView!
+    @IBOutlet weak var lblVacioTitulo: UILabel!
+    @IBOutlet weak var lblVacioMensaje: UILabel!
+    @IBOutlet weak var btnVacio: UIButton!
 
     private var mascotas: [MascotaEntity] = []
     private var mascotasFiltradas: [MascotaEntity] = []
     private var filtroSexo: String?        // nil, "Hembra" o "Macho"
     private var avisoSinConexionMostrado = false
+    /// Hasta que el backend responda (o falle) no se dice "no hay mascotas": la caché puede estar vacía la primera vez.
+    private var catalogoConsultado = false
 
     private var contexto: NSManagedObjectContext {
         Sesion.contexto
@@ -58,6 +64,7 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
     private func sincronizarMascotas() {
         MascotasAPIService.shared.listarDisponibles { [weak self] resultado in
             guard let self else { return }
+            self.catalogoConsultado = true
             switch resultado {
             case .success(let lista):
                 // Las que salieron del catálogo pero tienen solicitud: se pide su estado real (En proceso, Adoptado...)
@@ -76,6 +83,7 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
                 }
             case .failure(let error):
                 // Sin conexión se sigue mostrando la caché; el aviso aparece una sola vez
+                self.aplicarFiltros()
                 if !self.avisoSinConexionMostrado {
                     self.avisoSinConexionMostrado = true
                     self.mostrarErrorAPI(error, titulo: "No se pudo actualizar el catálogo")
@@ -94,8 +102,27 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
             let coincideTexto = texto.isEmpty || mascota.nombre.lowercased().contains(texto)
             return coincideCategoria && coincideSexo && coincideTexto
         }
-        vistaSinResultados.isHidden = !mascotasFiltradas.isEmpty
+        actualizarVistaVacia()
         collectionView.reloadData()
+    }
+
+    /// Fondo de la colección cuando no hay nada que mostrar:
+    /// sin mascotas en el albergue, o sin coincidencias con la búsqueda y los filtros.
+    private func actualizarVistaVacia() {
+        guard mascotasFiltradas.isEmpty, !mascotas.isEmpty || catalogoConsultado else {
+            collectionView.backgroundView = nil
+            return
+        }
+        if mascotas.isEmpty {
+            lblVacioTitulo.text = "Aún no hay mascotas"
+            lblVacioMensaje.text = "Pronto publicaremos nuevas mascotas que buscan un hogar."
+            btnVacio.isHidden = true
+        } else {
+            lblVacioTitulo.text = "Sin resultados"
+            lblVacioMensaje.text = "No encontramos mascotas con esta búsqueda y especie."
+            btnVacio.isHidden = false
+        }
+        collectionView.backgroundView = vistaSinResultados
     }
 
     private func actualizarMenuFiltros() {

@@ -4,7 +4,8 @@ import CoreData
 class PerfilViewController: UIViewController {
 
     @IBOutlet weak var vistaUsuario: UIView!
-    @IBOutlet weak var vistaInvitado: UIView!
+    // Fuerte: vive en la barra de la escena y solo se agrega a la pantalla cuando no hay sesión.
+    @IBOutlet var vistaInvitado: UIView!
     @IBOutlet weak var lblIniciales: UILabel!
     @IBOutlet weak var lblNombre: UILabel!
 
@@ -36,14 +37,25 @@ class PerfilViewController: UIViewController {
         }
     }
 
+    // Agrega o quita la vista de invitado. Ocupa toda la pantalla y se estira sola
+    private func mostrarInvitado(_ mostrar: Bool) {
+        if mostrar {
+            guard vistaInvitado.superview == nil else { return }
+            vistaInvitado.frame = view.bounds
+            view.addSubview(vistaInvitado)
+        } else {
+            vistaInvitado.removeFromSuperview()
+        }
+    }
+
     private func configurarVista() {
         guard let usuario = Sesion.usuarioActual else {
             vistaUsuario.isHidden = true
-            vistaInvitado.isHidden = false
+            mostrarInvitado(true)
             return
         }
         vistaUsuario.isHidden = false
-        vistaInvitado.isHidden = true
+        mostrarInvitado(false)
 
         lblIniciales.text = usuario.iniciales
         lblNombre.text = usuario.nombreCompleto
