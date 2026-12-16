@@ -6,7 +6,6 @@ class AvisosViewController: UIViewController, UITableViewDelegate, UITableViewDa
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var vistaAvatar: UIView!
     @IBOutlet weak var lblIniciales: UILabel!
-    // Fuerte: vive en la barra de la escena y solo entra a la jerarquía como fondo de la tabla.
     @IBOutlet var vistaVacia: UIView!
     @IBOutlet weak var lblVacioTitulo: UILabel!
     @IBOutlet weak var lblVacioMensaje: UILabel!

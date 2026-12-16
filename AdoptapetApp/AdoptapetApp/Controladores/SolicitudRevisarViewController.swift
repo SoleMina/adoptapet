@@ -23,7 +23,6 @@ class SolicitudRevisarViewController: UIViewController {
         imgMascota.image = borrador.mascota.imagenMascota
         lblMascota.text = "Adoptar a \(borrador.mascota.nombre)"
         lblNombre.text = "\(borrador.nombres) \(borrador.apellidos)"
-        // Con DNI basta el número; con CE o pasaporte se indica el tipo
         lblDNI.text = borrador.documentoTipo == .dni ? borrador.dni : "\(borrador.documentoTipo.nombre): \(borrador.dni)"
         lblNacimiento.text = SolicitudBorrador.textoFecha(borrador.fechaNacimiento)
         lblCorreo.text = borrador.correo
@@ -70,9 +69,6 @@ class SolicitudRevisarViewController: UIViewController {
         guard let usuario = Sesion.usuarioActual else { return }
         mostrarEnviando(true)
 
-        // 1. Los datos personales (paso 1) se guardan en el perfil: PUT /api/users/me
-        // 2. La solicitud y sus documentos se envían al albergue: POST /api/applications (multipart)
-        // URLSession trabaja en segundo plano y las respuestas llegan al hilo principal.
         let perfil = PerfilPeticion(email: borrador.correo, firstName: borrador.nombres, lastName: borrador.apellidos,
                                     documentType: borrador.documentoTipo.rawValue, dni: borrador.dni, birthDate: APIService.textoFechaAPI(borrador.fechaNacimiento ?? Date()),
                                     phone: borrador.telefono, address: borrador.direccion.isEmpty ? nil : borrador.direccion)

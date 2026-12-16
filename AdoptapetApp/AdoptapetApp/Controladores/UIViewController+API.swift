@@ -19,7 +19,7 @@ extension UIViewController {
         present(alerta, animated: true)
     }
 
-    // Bloquea un botón mientras responde el servidor ("Ingresando…") y devuelve su título original al terminar.
+  
     func mostrarCargando(_ boton: UIButton, _ cargando: Bool, texto: String, original: String) {
         boton.isEnabled = !cargando
         boton.setTitle(cargando ? texto : original, for: .normal)

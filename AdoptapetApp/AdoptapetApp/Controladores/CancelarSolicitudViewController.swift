@@ -44,7 +44,7 @@ class CancelarSolicitudViewController: UIViewController, UITextViewDelegate {
         actualizarMotivo()
     }
 
-    /// No deja escribir más de 500 caracteres.
+    // No deja escribir más de 500 caracteres.
     func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
         let actual = textView.text as NSString
         return actual.replacingCharacters(in: range, with: text).count <= maximoCaracteres
@@ -54,7 +54,6 @@ class CancelarSolicitudViewController: UIViewController, UITextViewDelegate {
         txtMotivo.text.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    /// Placeholder, contador y botón "Confirmar cancelación" (solo con motivo).
     private func actualizarMotivo() {
         lblPlaceholder.isHidden = !txtMotivo.text.isEmpty
         lblContador.text = "\(txtMotivo.text.count)/\(maximoCaracteres)"
@@ -77,7 +76,6 @@ class CancelarSolicitudViewController: UIViewController, UITextViewDelegate {
         mostrarCancelando(true)
         let motivoCancelacion = motivo
 
-        // PUT /api/applications/{id}/withdraw: el albergue ve la cancelación en la web
         SolicitudesAPIService.shared.cancelar(idRemoto: solicitud.idRemoto, motivo: motivoCancelacion) { [weak self] resultado in
             guard let self else { return }
             self.mostrarCancelando(false)
@@ -93,7 +91,7 @@ class CancelarSolicitudViewController: UIViewController, UITextViewDelegate {
         }
     }
 
-    /// Bloquea la pantalla mientras se cancela para evitar toques dobles.
+    // Bloquea la pantalla mientras se cancela para evitar toques dobles.
     private func mostrarCancelando(_ cancelando: Bool) {
         btnConfirmar.isEnabled = !cancelando
         btnConfirmar.setTitle(cancelando ? "Cancelando…" : "Confirmar cancelación", for: .normal)

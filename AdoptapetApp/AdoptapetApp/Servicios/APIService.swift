@@ -1,22 +1,18 @@
 import Foundation
 import Security
 
-/// Cliente base del backend AdoptaPet (API Gateway publicado en Oracle Cloud).
-/// Mismo flujo que ClimaAPIService: URLSession -> JSON -> Codable -> completion en el hilo principal.
-/// Los servicios de cada tema (usuarios, mascotas, solicitudes) usan este cliente.
+// Cliente base del backend AdoptaPet (API Gateway publicado en Oracle Cloud).
 final class APIService {
 
     static let shared = APIService()
 
     private init() {}
 
-    // Dominio del backend publicado en Oracle Cloud (el mismo que usa la web en Angular).
+    // Dominio del backend publicado en Oracle Cloud
     static let urlBase = "https://148-116-104-143.sslip.io"
 
     // MARK: - Token JWT del backend
 
-    // El JWT que entrega /api/auth/login o /api/auth/firebase se guarda en el Llavero (Keychain),
-    // no en UserDefaults, porque es una credencial.
     var token: String? {
         get { Llavero.leer() }
         set { newValue == nil ? Llavero.borrar() : Llavero.guardar(newValue!) }
@@ -24,9 +20,8 @@ final class APIService {
 
     // MARK: - Peticiones
 
-    /// Envía una petición y convierte la respuesta JSON al tipo indicado.
-    /// - autenticado: agrega "Authorization: Bearer <token>".
-    /// - Si el token venció (401) y hay sesión de Firebase, lo renueva una vez y repite la petición.
+    // - autenticado: agrega "Authorization: Bearer <token>".
+    // - Si el token venció (401) y hay sesión de Firebase, lo renueva una vez y repite la petición.
     func enviar<T: Decodable>(_ tipo: T.Type, metodo: String = "GET", ruta: String, cuerpo: Data? = nil,
                               contentType: String = "application/json", autenticado: Bool = true,
                               reintentar: Bool = true, completion: @escaping (Result<T, Error>) -> Void) {
@@ -47,7 +42,6 @@ final class APIService {
             peticion.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         }
 
-        // URLSession descarga en segundo plano; la respuesta se procesa en el hilo principal
         URLSession.shared.dataTask(with: peticion) { data, respuesta, error in
             let codigo = (respuesta as? HTTPURLResponse)?.statusCode ?? 0
             let mensajeError = error?.localizedDescription
@@ -69,7 +63,6 @@ final class APIService {
             return
         }
 
-        // Token vencido: con Firebase se pide un token nuevo sin volver a escribir la contraseña
         if codigo == 401, autenticado {
             if reintentar, AuthService.shared.usuarioYaInicioSesion {
                 AuthService.shared.renovarTokenBackend { resultado in
@@ -102,7 +95,6 @@ final class APIService {
         }
     }
 
-    /// Igual que enviar(...), pero convierte el cuerpo Encodable a JSON.
     func enviarJSON<T: Decodable, C: Encodable>(_ tipo: T.Type, metodo: String, ruta: String, cuerpo: C,
                                                  autenticado: Bool = true, completion: @escaping (Result<T, Error>) -> Void) {
         do {
@@ -113,7 +105,7 @@ final class APIService {
         }
     }
 
-    /// Descarga una imagen del backend (por ejemplo /api/pets/images/xxx.png). Devuelve nil si falla.
+    // Descarga una imagen del backend (por ejemplo /api/pets/images/xxx.png). Devuelve nil si falla.
     func descargarImagen(ruta: String, completion: @escaping (Data?) -> Void) {
         guard let url = URL(string: ruta.hasPrefix("http") ? ruta : APIService.urlBase + ruta) else {
             completion(nil)
@@ -152,7 +144,7 @@ final class APIService {
 
     // MARK: - Fechas
 
-    /// "2026-11-24T00:38:46.634893", "2026-11-24T00:38:46" o "1995-05-15" -> Date
+    // "2026-11-24T00:38:46.634893", "2026-11-24T00:38:46" o "1995-05-15" -> Date
     static func fecha(_ texto: String?) -> Date? {
         guard let texto, !texto.isEmpty else { return nil }
         let formato = DateFormatter()
@@ -165,7 +157,7 @@ final class APIService {
         return nil
     }
 
-    /// Date -> "1995-05-15" (formato LocalDate del backend)
+    // Date -> "1995-05-15" (formato LocalDate del backend)
     static func textoFechaAPI(_ fecha: Date) -> String {
         let formato = DateFormatter()
         formato.locale = Locale(identifier: "en_US_POSIX")
@@ -286,7 +278,7 @@ private extension Data {
     }
 }
 
-/// Guarda el JWT del backend en el Llavero de iOS.
+// Guarda el JWT del backend en el Llavero de iOS.
 private enum Llavero {
     private static let consulta: [String: Any] = [
         kSecClass as String: kSecClassGenericPassword,

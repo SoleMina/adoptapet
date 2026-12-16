@@ -4,7 +4,6 @@ import CoreData
 // Paso 2 de 5: información del hogar.
 class SolicitudHogarViewController: UIViewController, UITextFieldDelegate {
 
-    /// Límites del backend (ApplicationRequest.householdSize).
     private static let personasPermitidas = 1...30
 
     var borrador: SolicitudBorrador!

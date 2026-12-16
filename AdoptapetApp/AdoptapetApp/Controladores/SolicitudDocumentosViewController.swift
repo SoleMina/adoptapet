@@ -32,7 +32,6 @@ class SolicitudDocumentosViewController: UIViewController, UIDocumentPickerDeleg
     private func actualizarVista() {
         lblArchivoDNI.text = borrador.documentoDNINombre ?? "Ningún archivo seleccionado"
         lblArchivoDomicilio.text = borrador.documentoDomicilioNombre ?? "Ningún archivo seleccionado"
-        // Continuar solo con ambos documentos adjuntos
         let listo = borrador.documentoDNI != nil && borrador.documentoDomicilio != nil
         btnContinuar.isEnabled = listo
         btnContinuar.alpha = listo ? 1 : 0.4

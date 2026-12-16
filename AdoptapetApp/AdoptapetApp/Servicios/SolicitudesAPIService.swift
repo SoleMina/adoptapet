@@ -1,6 +1,5 @@
 import UIKit
 
-/// Solicitudes de adopción del adoptante en adoption-service (/api/applications).
 final class SolicitudesAPIService {
 
     static let shared = SolicitudesAPIService()
@@ -15,8 +14,7 @@ final class SolicitudesAPIService {
         APIService.shared.enviar([SolicitudAPI].self, ruta: "/api/applications/me", completion: completion)
     }
 
-    /// Trae las solicitudes del backend y actualiza Core Data (caché que leen Mis solicitudes y Avisos).
-    /// Las mascotas que ya no están en el catálogo se completan con GET /api/pets/{id}.
+    // Trae las solicitudes del backend y actualiza Core Data (caché que leen Mis solicitudes y Avisos).
     func sincronizar(usuario: UsuarioEntity, completion: @escaping (Error?) -> Void) {
         misSolicitudes { resultado in
             switch resultado {
@@ -37,8 +35,7 @@ final class SolicitudesAPIService {
         }
     }
 
-    /// Envía la solicitud como multipart/form-data: datos del hogar y motivo + DNI y comprobante de domicilio.
-    /// Los datos personales (paso 1) se guardan antes en el perfil con PUT /api/users/me.
+    // Envía la solicitud como multipart/form-data: datos del hogar y motivo + DNI y comprobante de domicilio.
     func enviar(_ borrador: SolicitudBorrador, completion: @escaping (Result<SolicitudAPI, Error>) -> Void) {
         guard let dni = archivo(campo: "dniFile", datos: borrador.documentoDNI, nombre: borrador.documentoDNINombre, base: "dni"),
               let domicilio = archivo(campo: "addressProofFile", datos: borrador.documentoDomicilio,
@@ -61,13 +58,12 @@ final class SolicitudesAPIService {
                                  contentType: multipart.contentType, completion: completion)
     }
 
-    /// El adoptante cancela su solicitud pendiente indicando el motivo.
     func cancelar(idRemoto: Int64, motivo: String, completion: @escaping (Result<SolicitudAPI, Error>) -> Void) {
         APIService.shared.enviarJSON(SolicitudAPI.self, metodo: "PUT", ruta: "/api/applications/\(idRemoto)/withdraw",
                                      cuerpo: MotivoPeticion(reason: motivo), completion: completion)
     }
 
-    /// El backend acepta PDF, JPG o PNG. Otras imágenes (por ejemplo HEIC de la galería) se convierten a JPG.
+    // El backend acepta PDF, JPG o PNG. Otras imágenes (por ejemplo HEIC de la galería) se convierten a JPG.
     private func archivo(campo: String, datos: Data?, nombre: String?, base: String) -> APIService.Archivo? {
         guard let datos else { return nil }
         let extension_ = (nombre as NSString?)?.pathExtension.lowercased() ?? ""

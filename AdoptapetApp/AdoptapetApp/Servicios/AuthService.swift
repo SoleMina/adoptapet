@@ -5,9 +5,7 @@ import FirebaseAuth
 import FirebaseCore
 #endif
 
-/// Firebase Auth para el registro y el ingreso de adoptantes (misma estructura que ClimaFavoritos).
-/// Firebase guarda la contraseña; luego su ID token se canjea en el backend (POST /api/auth/firebase)
-/// por el JWT de AdoptaPet, que es el que usan las demás peticiones al API.
+
 final class AuthService {
 
     static let shared = AuthService()
@@ -15,8 +13,6 @@ final class AuthService {
     private init() {}
 
     // AUTH 1:
-    // Firebase está listo solo si el SDK está instalado y existe GoogleService-Info.plist.
-    // Si falta el plist, la app funciona en "modo práctica": ingresa con el usuario y la contraseña
     // del backend (POST /api/auth/login) y el registro se hace desde la web.
     var authDisponible: Bool {
         #if canImport(FirebaseAuth)
@@ -71,7 +67,6 @@ final class AuthService {
     }
 
     // AUTH 5: canjea el ID token de Firebase por el JWT del backend.
-    // nombres/apellidos/usuario solo se usan la primera vez, para crear el adoptante en el backend.
     func iniciarSesionBackend(usuario: String? = nil, nombres: String? = nil, apellidos: String? = nil,
                               completion: @escaping (Result<AuthRespuesta, Error>) -> Void) {
         #if canImport(FirebaseAuth)
@@ -123,7 +118,6 @@ final class AuthService {
     }
 
     // AUTH 8: si el backend rechaza el registro (por ejemplo, usuario repetido) se borra la cuenta recién creada
-    // en Firebase para que la persona pueda intentarlo de nuevo con el mismo correo.
     func eliminarUsuarioActual() {
         #if canImport(FirebaseAuth)
         guard authDisponible else { return }

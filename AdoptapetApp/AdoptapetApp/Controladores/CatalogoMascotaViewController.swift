@@ -9,7 +9,6 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
     @IBOutlet weak var btnIngresar: UIButton!
     @IBOutlet weak var btnFiltros: UIButton!
     @IBOutlet weak var scCategoria: UISegmentedControl!
-    // Fuerte: vive en la barra de la escena y solo entra a la jerarquía como fondo de la colección.
     @IBOutlet var vistaSinResultados: UIView!
     @IBOutlet weak var lblVacioTitulo: UILabel!
     @IBOutlet weak var lblVacioMensaje: UILabel!
@@ -19,7 +18,6 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
     private var mascotasFiltradas: [MascotaEntity] = []
     private var filtroSexo: String?        // nil, "Hembra" o "Macho"
     private var avisoSinConexionMostrado = false
-    /// Hasta que el backend responda (o falle) no se dice "no hay mascotas": la caché puede estar vacía la primera vez.
     private var catalogoConsultado = false
 
     private var contexto: NSManagedObjectContext {
@@ -48,7 +46,6 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
     // Muestra lo que hay en Core Data (caché): el catálogo se ve al instante, incluso sin internet.
     private func cargarMascotas() {
         let request: NSFetchRequest<MascotaEntity> = MascotaEntity.fetchRequest()
-        // Solo mascotas del backend (idRemoto > 0) que siguen disponibles
         request.predicate = NSPredicate(format: "idRemoto > 0 AND estado == %@", "Disponible")
         request.sortDescriptors = [NSSortDescriptor(key: "fechaRegistro", ascending: true)]
 
@@ -60,14 +57,12 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
         }
     }
 
-    // Pide el catálogo al backend (GET /api/pets), actualiza Core Data y descarga las fotos que faltan.
     private func sincronizarMascotas() {
         MascotasAPIService.shared.listarDisponibles { [weak self] resultado in
             guard let self else { return }
             self.catalogoConsultado = true
             switch resultado {
             case .success(let lista):
-                // Las que salieron del catálogo pero tienen solicitud: se pide su estado real (En proceso, Adoptado...)
                 for mascota in MascotaEntity.sincronizar(lista) {
                     MascotasAPIService.shared.obtener(id: mascota.idRemoto) { resultado in
                         if case .success(let api) = resultado {
@@ -82,7 +77,6 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
                     self.collectionView.reloadItems(at: [IndexPath(item: fila, section: 0)])
                 }
             case .failure(let error):
-                // Sin conexión se sigue mostrando la caché; el aviso aparece una sola vez
                 self.aplicarFiltros()
                 if !self.avisoSinConexionMostrado {
                     self.avisoSinConexionMostrado = true
@@ -106,8 +100,7 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
         collectionView.reloadData()
     }
 
-    /// Fondo de la colección cuando no hay nada que mostrar:
-    /// sin mascotas en el albergue, o sin coincidencias con la búsqueda y los filtros.
+    // Sin mascotas en el albergue, o sin coincidencias con la búsqueda y los filtros.
     private func actualizarVistaVacia() {
         guard mascotasFiltradas.isEmpty, !mascotas.isEmpty || catalogoConsultado else {
             collectionView.backgroundView = nil
