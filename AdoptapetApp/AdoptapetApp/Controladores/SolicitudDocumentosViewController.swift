@@ -173,7 +173,6 @@ class SolicitudDocumentosViewController: UIViewController, UIDocumentPickerDeleg
 
         DispatchQueue.global(qos: .userInitiated).async {
             let datos = try? Data(contentsOf: url)
-            // La interfaz se actualiza en el hilo principal.
             DispatchQueue.main.async { [weak self] in
                 self?.guardar(datos, nombre: url.lastPathComponent, esDNI: esDNI)
             }
