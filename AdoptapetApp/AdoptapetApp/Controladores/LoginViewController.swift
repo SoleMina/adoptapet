@@ -21,7 +21,7 @@ class LoginViewController: UIViewController {
         let contrasena = txtContrasena.text ?? ""
 
         if usuario.isEmpty || contrasena.isEmpty {
-            mostrarAlerta(titulo: "Datos faltantes", mensaje: "Ingresa tu correo o usuario y tu contraseña.")
+            mostrarAlerta(titulo: "Datos faltantes", mensaje: "Ingresa tu correo y tu contraseña.")
             return
         }
 
@@ -40,46 +40,18 @@ class LoginViewController: UIViewController {
             }
         }
 
-        if AuthService.shared.authDisponible {
-            // Firebase Auth: correo + contraseña en Firebase y luego el token se canjea en el backend
-            guard usuario.contains("@") else {
-                mostrarCargando(sender, false, texto: "", original: titulo)
-                mostrarAlerta(titulo: "Ingresa tu correo", mensaje: "Inicia sesión con el correo con el que creaste tu cuenta.")
-                return
-            }
-            AuthService.shared.iniciarSesion(email: usuario.lowercased(), password: contrasena) { resultado in
-                switch resultado {
-                case .success:
-                    AuthService.shared.iniciarSesionBackend(completion: terminar)
-                case .failure(let error):
-                    terminar(.failure(error))
-                }
-            }
-        } else {
-            UsuariosAPIService.shared.iniciarSesion(usuario: usuario.lowercased(), contrasena: contrasena, completion: terminar)
-        }
-    }
-
-    @IBAction func btnOlvidasteContrasena(_ sender: UIButton) {
-        let correo = txtUsuario.text?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() ?? ""
-        guard AuthService.shared.authDisponible else {
-            mostrarAlerta(titulo: "Recuperar contraseña", mensaje: "Comunícate con el albergue para restablecer tu contraseña.")
+        // Firebase Auth: correo + contraseña en Firebase y luego el token se canjea en el backend
+        guard usuario.contains("@") else {
+            mostrarCargando(sender, false, texto: "", original: titulo)
+            mostrarAlerta(titulo: "Ingresa tu correo", mensaje: "Inicia sesión con el correo con el que creaste tu cuenta.")
             return
         }
-        guard correo.contains("@") else {
-            mostrarAlerta(titulo: "Recuperar contraseña", mensaje: "Escribe tu correo arriba y vuelve a tocar \"¿Olvidaste tu contraseña?\".")
-            return
-        }
-        // El botón queda deshabilitado mientras se envía, para no mandar varios correos.
-        let titulo = sender.title(for: .normal) ?? "¿Olvidaste tu contraseña?"
-        mostrarCargando(sender, true, texto: "Enviando…", original: titulo)
-        AuthService.shared.enviarRecuperacion(email: correo) { [weak self] resultado in
-            self?.mostrarCargando(sender, false, texto: "Enviando…", original: titulo)
+        AuthService.shared.iniciarSesion(email: usuario.lowercased(), password: contrasena) { resultado in
             switch resultado {
             case .success:
-                self?.mostrarAlerta(titulo: "Revisa tu correo", mensaje: "Te enviamos un enlace para restablecer tu contraseña a \(correo).")
+                AuthService.shared.iniciarSesionBackend(completion: terminar)
             case .failure(let error):
-                self?.mostrarErrorAPI(error, titulo: "No se pudo enviar el correo")
+                terminar(.failure(error))
             }
         }
     }

@@ -1,7 +1,7 @@
 import Foundation
 import Security
 
-// Cliente base del backend AdoptaPet (API Gateway publicado en Oracle Cloud).
+// Cliente base del backend AdoptaPet
 final class APIService {
 
     static let shared = APIService()
@@ -19,8 +19,7 @@ final class APIService {
     }
 
     // MARK: - Peticiones
-
-    // - autenticado: agrega "Authorization: Bearer <token>".
+    
     // - Si el token venció (401) y hay sesión de Firebase, lo renueva una vez y repite la petición.
     func enviar<T: Decodable>(_ tipo: T.Type, metodo: String = "GET", ruta: String, cuerpo: Data? = nil,
                               contentType: String = "application/json", autenticado: Bool = true,
@@ -193,7 +192,6 @@ enum APIError: LocalizedError {
 
     // Mensajes del backend (en inglés) que el usuario puede ver, traducidos al español.
     private static let traducciones = [
-        "Invalid credentials": "El usuario o la contraseña son incorrectos.",
         "Your account is disabled": "Tu cuenta está desactivada. Comunícate con el albergue.",
         "Username is already registered": "Ese nombre de usuario ya está en uso.",
         "Email is already registered": "Ese correo ya pertenece a otra cuenta.",

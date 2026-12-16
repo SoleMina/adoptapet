@@ -19,7 +19,6 @@ extension UIViewController {
         present(alerta, animated: true)
     }
 
-  
     func mostrarCargando(_ boton: UIButton, _ cargando: Bool, texto: String, original: String) {
         boton.isEnabled = !cargando
         boton.setTitle(cargando ? texto : original, for: .normal)

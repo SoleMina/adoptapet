@@ -7,22 +7,11 @@ final class UsuariosAPIService {
 
     private init() {}
 
-    private struct LoginPeticion: Encodable {
-        let username: String
-        let password: String
-    }
-
     private struct FirebasePeticion: Encodable {
         let idToken: String
         let username: String?
         let firstName: String?
         let lastName: String?
-    }
-
-    func iniciarSesion(usuario: String, contrasena: String, completion: @escaping (Result<AuthRespuesta, Error>) -> Void) {
-        APIService.shared.enviarJSON(AuthRespuesta.self, metodo: "POST", ruta: "/api/auth/login",
-                                     cuerpo: LoginPeticion(username: usuario, password: contrasena),
-                                     autenticado: false, completion: completion)
     }
 
     func iniciarSesionFirebase(idToken: String, usuario: String?, nombres: String?, apellidos: String?,

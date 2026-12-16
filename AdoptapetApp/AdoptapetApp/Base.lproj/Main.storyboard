@@ -382,13 +382,13 @@
                                 <color key="textColor" red="0.36859999999999998" green="0.3412" blue="0.41959999999999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Usuario o correo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-049-ui">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="Correo electrónico" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-049-ui">
                                 <rect key="frame" x="24" y="393.66666666666669" width="345" height="19.333333333333314"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
                                 <color key="textColor" red="0.1176" green="0.043099999999999999" blue="0.22750000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Ingresa tu usuario o correo" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="ap-037-ui">
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="tu@correo.com" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="ap-037-ui">
                                 <rect key="frame" x="24" y="421" width="345" height="50"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <constraints>
@@ -414,19 +414,8 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <textInputTraits key="textInputTraits" autocorrectionType="no" secureTextEntry="YES" textContentType="password"/>
                             </textField>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ap-039-ui">
-                                <rect key="frame" x="155" y="580.33333333333337" width="214" height="32"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="¿Olvidaste tu contraseña?">
-                                    <fontDescription key="titleFontDescription" type="boldSystem" pointSize="15"/>
-                                    <color key="baseForegroundColor" red="0.3569" green="0.1216" blue="0.83919999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                </buttonConfiguration>
-                                <connections>
-                                    <action selector="btnOlvidasteContrasena:" destination="vc-028-ui" eventType="touchUpInside" id="ac-374-ui"/>
-                                </connections>
-                            </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ap-040-ui">
-                                <rect key="frame" x="24" y="640.33333333333337" width="345" height="56"/>
+                                <rect key="frame" x="24" y="594.33333333333337" width="345" height="56"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="56" id="ct-375-ui"/>
                                 </constraints>
@@ -442,7 +431,7 @@
                                 </connections>
                             </button>
                             <view opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ap-057-ui">
-                                <rect key="frame" x="52" y="724.33333333333337" width="289" height="34.333333333333371"/>
+                                <rect key="frame" x="52" y="678.33333333333337" width="289" height="34.333333333333371"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="1000" text="¿Aún no tienes cuenta?" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ap-056-ui">
                                         <rect key="frame" x="0.0" y="6.9999999999999982" width="176.66666666666666" height="20.333333333333329"/>
@@ -472,7 +461,7 @@
                                 </constraints>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ap-042-ui">
-                                <rect key="frame" x="76.333333333333329" y="770.66666666666663" width="240.33333333333337" height="34.333333333333371"/>
+                                <rect key="frame" x="76.333333333333329" y="724.66666666666663" width="240.33333333333337" height="34.333333333333371"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Seguir explorando mascotas">
                                     <fontDescription key="titleFontDescription" type="system" pointSize="17"/>
@@ -513,9 +502,7 @@
                             <constraint firstItem="ap-038-ui" firstAttribute="top" secondItem="ap-051-ui" secondAttribute="bottom" constant="8" id="fl-025-ct"/>
                             <constraint firstItem="ap-038-ui" firstAttribute="leading" secondItem="sa-030-ui" secondAttribute="leading" constant="24" id="fl-026-ct"/>
                             <constraint firstItem="sa-030-ui" firstAttribute="trailing" secondItem="ap-038-ui" secondAttribute="trailing" constant="24" id="fl-027-ct"/>
-                            <constraint firstItem="ap-039-ui" firstAttribute="top" secondItem="ap-038-ui" secondAttribute="bottom" constant="16" id="fl-028-ct"/>
-                            <constraint firstItem="sa-030-ui" firstAttribute="trailing" secondItem="ap-039-ui" secondAttribute="trailing" constant="24" id="fl-029-ct"/>
-                            <constraint firstItem="ap-040-ui" firstAttribute="top" secondItem="ap-039-ui" secondAttribute="bottom" constant="28" id="fl-030-ct"/>
+                            <constraint firstItem="ap-040-ui" firstAttribute="top" secondItem="ap-038-ui" secondAttribute="bottom" constant="30" id="fl-030-ct"/>
                             <constraint firstItem="ap-040-ui" firstAttribute="leading" secondItem="sa-030-ui" secondAttribute="leading" constant="24" id="fl-031-ct"/>
                             <constraint firstItem="sa-030-ui" firstAttribute="trailing" secondItem="ap-040-ui" secondAttribute="trailing" constant="24" id="fl-032-ct"/>
                             <constraint firstItem="ap-057-ui" firstAttribute="top" secondItem="ap-040-ui" secondAttribute="bottom" constant="28" id="fl-033-ct"/>

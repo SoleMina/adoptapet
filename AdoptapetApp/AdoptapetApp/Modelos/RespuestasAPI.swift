@@ -1,8 +1,7 @@
 import Foundation
 
-// Las fechas llegan como texto ("2026-11-24T00:38:46.634893" o "1995-05-15") y se convierten con APIService.fecha(_:).
 
-// POST /api/auth/login y POST /api/auth/firebase
+// POST /api/auth/firebase
 struct AuthRespuesta: Codable {
     let token: String
     let tokenType: String
@@ -61,7 +60,6 @@ struct PerfilPeticion: Codable {
     let email: String
     let firstName: String
     let lastName: String
-    // DNI, CE o PASSPORT: se envía siempre para no perder el tipo guardado
     let documentType: String
     let dni: String
     let birthDate: String
@@ -69,7 +67,6 @@ struct PerfilPeticion: Codable {
     let address: String?
 }
 
-// Error estándar
 struct ErrorAPI: Codable {
     let detail: String?
     let errors: [String: String]?

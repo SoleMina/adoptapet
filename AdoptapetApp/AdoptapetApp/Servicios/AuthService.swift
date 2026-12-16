@@ -13,7 +13,8 @@ final class AuthService {
     private init() {}
 
     // AUTH 1:
-    // del backend (POST /api/auth/login) y el registro se hace desde la web.
+    // Firebase está listo cuando el SDK está instalado y AppDelegate lo configuró con GoogleService-Info.plist.
+    // La app solo ingresa y registra con Firebase; si falta, las acciones devuelven AuthError.noConfigurado.
     var authDisponible: Bool {
         #if canImport(FirebaseAuth)
         return FirebaseApp.app() != nil
@@ -100,24 +101,7 @@ final class AuthService {
         }
     }
 
-    // AUTH 7: correo para restablecer la contraseña.
-    func enviarRecuperacion(email: String, completion: @escaping (Result<Void, Error>) -> Void) {
-        #if canImport(FirebaseAuth)
-        Auth.auth().sendPasswordReset(withEmail: email) { error in
-            DispatchQueue.main.async {
-                if let error {
-                    completion(.failure(AuthService.traducir(error)))
-                } else {
-                    completion(.success(()))
-                }
-            }
-        }
-        #else
-        completion(.failure(AuthError.noConfigurado))
-        #endif
-    }
-
-    // AUTH 8: si el backend rechaza el registro (por ejemplo, usuario repetido) se borra la cuenta recién creada
+    // AUTH 7: si el backend rechaza el registro (por ejemplo, usuario repetido) se borra la cuenta recién creada
     func eliminarUsuarioActual() {
         #if canImport(FirebaseAuth)
         guard authDisponible else { return }

@@ -15,9 +15,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Firebase se configura solo cuando el SDK y GoogleService-Info.plist ya están en el proyecto
-        // (igual que en ClimaFavoritos). Sin el plist, la app entra en "modo práctica":
-        // ingresa con el usuario y la contraseña del backend.
+       
         #if canImport(FirebaseCore)
         if Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil {
             FirebaseApp.configure()

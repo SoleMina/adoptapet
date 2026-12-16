@@ -58,12 +58,6 @@ class RegistroUsuarioViewController: UIViewController {
             mostrarAlerta(titulo: "Términos y condiciones", mensaje: "Debes aceptar los términos y la política de privacidad.")
             return
         }
-        guard AuthService.shared.authDisponible else {
-            mostrarAlerta(titulo: "Registro no disponible",
-                          mensaje: "Firebase Auth no está configurado en esta versión de la app. Crea tu cuenta en la web de AdoptaPet e ingresa con tu usuario.")
-            return
-        }
-
         // 1. Firebase crea la cuenta (guarda la contraseña)
         // 2. El backend crea el adoptante con el uid de Firebase y devuelve su JWT
         let titulo = sender.title(for: .normal) ?? "Crear cuenta"
