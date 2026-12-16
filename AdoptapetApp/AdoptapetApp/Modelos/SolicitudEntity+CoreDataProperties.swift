@@ -11,8 +11,6 @@ extension SolicitudEntity {
     // id de la solicitud en el backend (adoption-service); 0 = solo existe en el teléfono
     @NSManaged public var idRemoto: Int64
     @NSManaged public var fecha: Date
-    // "En revisión", "Aprobada", "Completada" o "Rechazada" (el albergue lo cambia desde la web);
-    // "Cancelada" cuando el adoptante cancela su solicitud desde la app
     @NSManaged public var estado: String
     @NSManaged public var numero: Int32
 
@@ -32,7 +30,6 @@ extension SolicitudEntity {
 
     // Paso 3: motivo
     @NSManaged public var motivo: String?
-    // Motivo que escribe el adoptante al cancelar (estado "Cancelada")
     @NSManaged public var motivoCancelacion: String?
 
     // Paso 4: documentos

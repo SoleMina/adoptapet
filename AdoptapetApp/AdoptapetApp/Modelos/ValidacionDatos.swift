@@ -1,16 +1,13 @@
 import UIKit
 
-// Reglas de los datos personales, iguales a las del backend (user-service, PersonRules):
-// mayor de 18 años (hora de Lima) y número de documento según su tipo.
+// Reglas de los datos personales: mayor de 18 años (hora de Lima) y número de documento según su tipo.
 
-// Documento de identidad: DNI para peruanos, carné de extranjería o pasaporte para extranjeros.
-// `rawValue` es el código que usa el API.
 enum DocumentoIdentidad: String, CaseIterable {
     case dni = "DNI"
     case ce = "CE"
     case pasaporte = "PASSPORT"
 
-    // Tipo guardado o recibido; sin tipo es DNI (cuentas anteriores).
+    
     static func desde(_ codigo: String?) -> DocumentoIdentidad {
         DocumentoIdentidad(rawValue: codigo ?? "") ?? .dni
     }
@@ -69,7 +66,6 @@ enum ValidacionDatos {
     static let maxNombre = 100
     static let maxDireccion = 250
 
-    // Calendario gregoriano en hora de Lima: la edad se cuenta igual que en el backend.
     static let calendarioLima: Calendar = {
         var calendario = Calendar(identifier: .gregorian)
         calendario.timeZone = TimeZone(identifier: "America/Lima") ?? .current
@@ -80,7 +76,7 @@ enum ValidacionDatos {
         texto.range(of: patron, options: .regularExpression) != nil
     }
 
-    // Exactamente 9 dígitos ASCII (no acepta "²" ni dígitos de otros alfabetos).
+    // Exactamente 9 dígitos ASCII.
     static func telefonoValido(_ telefono: String) -> Bool {
         coincide(telefono, "^[0-9]{9}$")
     }

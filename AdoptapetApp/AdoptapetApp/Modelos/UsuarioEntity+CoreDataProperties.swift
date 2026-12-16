@@ -14,9 +14,7 @@ extension UsuarioEntity {
     @NSManaged public var usuario: String
     @NSManaged public var correo: String
     @NSManaged public var contrasena: String
-    // Datos personales opcionales: se completan en "Editar datos" o al enviar una solicitud
     @NSManaged public var dni: String?
-    // DNI, CE o PASSPORT
     @NSManaged public var documentoTipo: String?
     @NSManaged public var fechaNacimiento: Date?
     @NSManaged public var telefono: String?

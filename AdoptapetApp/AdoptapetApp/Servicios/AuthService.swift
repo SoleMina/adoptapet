@@ -13,7 +13,6 @@ final class AuthService {
     private init() {}
 
     // AUTH 1:
-    // Firebase está listo cuando el SDK está instalado y AppDelegate lo configuró con GoogleService-Info.plist.
     // La app solo ingresa y registra con Firebase; si falta, las acciones devuelven AuthError.noConfigurado.
     var authDisponible: Bool {
         #if canImport(FirebaseAuth)
@@ -135,7 +134,6 @@ final class AuthService {
             return AuthError.mensaje("Tu sesión venció. Vuelve a iniciar sesión.")
         case .missingEmail: return AuthError.mensaje("Ingresa tu correo electrónico.")
         default:
-            // Cualquier otro error de Firebase llega en inglés: se muestra un mensaje general en español.
             return AuthError.mensaje("No se pudo completar la operación. Intenta nuevamente.")
         }
     }
