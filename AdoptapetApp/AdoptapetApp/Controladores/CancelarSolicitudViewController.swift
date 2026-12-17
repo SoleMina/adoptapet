@@ -1,7 +1,6 @@
 import UIKit
 import CoreData
 
-// Cancelar solicitud: el adoptante escribe el motivo (obligatorio, máximo 500 caracteres).
 class CancelarSolicitudViewController: UIViewController, UITextViewDelegate {
 
     var solicitud: SolicitudEntity!
@@ -44,7 +43,6 @@ class CancelarSolicitudViewController: UIViewController, UITextViewDelegate {
         actualizarMotivo()
     }
 
-    // No deja escribir más de 500 caracteres.
     func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
         let actual = textView.text as NSString
         return actual.replacingCharacters(in: range, with: text).count <= maximoCaracteres
@@ -91,7 +89,6 @@ class CancelarSolicitudViewController: UIViewController, UITextViewDelegate {
         }
     }
 
-    // Bloquea la pantalla mientras se cancela para evitar toques dobles.
     private func mostrarCancelando(_ cancelando: Bool) {
         btnConfirmar.isEnabled = !cancelando
         btnConfirmar.setTitle(cancelando ? "Cancelando…" : "Confirmar cancelación", for: .normal)

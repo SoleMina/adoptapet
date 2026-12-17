@@ -14,7 +14,6 @@ final class SolicitudesAPIService {
         APIService.shared.enviar([SolicitudAPI].self, ruta: "/api/applications/me", completion: completion)
     }
 
-    // Trae las solicitudes del backend y actualiza Core Data (caché que leen Mis solicitudes y Avisos).
     func sincronizar(usuario: UsuarioEntity, completion: @escaping (Error?) -> Void) {
         misSolicitudes { resultado in
             switch resultado {
@@ -35,7 +34,7 @@ final class SolicitudesAPIService {
         }
     }
 
-    // Envía la solicitud como multipart/form-data: datos del hogar y motivo + DNI y comprobante de domicilio.
+    // Envía la solicitud como multipart form-data
     func enviar(_ borrador: SolicitudBorrador, completion: @escaping (Result<SolicitudAPI, Error>) -> Void) {
         guard let dni = archivo(campo: "dniFile", datos: borrador.documentoDNI, nombre: borrador.documentoDNINombre, base: "dni"),
               let domicilio = archivo(campo: "addressProofFile", datos: borrador.documentoDomicilio,
@@ -49,7 +48,6 @@ final class SolicitudesAPIService {
             "housingType": borrador.tipoVivienda,
             "householdSize": "\(borrador.personasHogar)",
             "otherPets": borrador.otrasMascotas ? "Sí" : "No",
-            // El backend pide experiencia con mascotas; la app solo pregunta si tiene otras en casa
             "petExperience": borrador.otrasMascotas ? "Tiene otras mascotas en casa" : "No tiene otras mascotas en casa",
             "comments": "Enviada desde la app iOS"
         ]
@@ -63,7 +61,7 @@ final class SolicitudesAPIService {
                                      cuerpo: MotivoPeticion(reason: motivo), completion: completion)
     }
 
-    // El backend acepta PDF, JPG o PNG. Otras imágenes (por ejemplo HEIC de la galería) se convierten a JPG.
+    // El backend acepta PDF, JPG o PNG
     private func archivo(campo: String, datos: Data?, nombre: String?, base: String) -> APIService.Archivo? {
         guard let datos else { return nil }
         let extension_ = (nombre as NSString?)?.pathExtension.lowercased() ?? ""

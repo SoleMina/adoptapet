@@ -61,7 +61,6 @@ class SolicitudMotivoViewController: UIViewController, UITextViewDelegate {
         performSegue(withIdentifier: "mostrarPasoDocumentos", sender: nil)
     }
 
-    // No deja escribir (ni pegar) más de 1000 caracteres.
     func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
         guard let rango = Range(range, in: textView.text) else { return false }
         return textView.text.replacingCharacters(in: rango, with: text).count <= maximoCaracteres

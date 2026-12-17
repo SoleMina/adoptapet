@@ -34,7 +34,6 @@ class SolicitudBorrador {
         nombres = usuario?.nombres ?? ""
         apellidos = usuario?.apellidos ?? ""
         correo = usuario?.correo ?? ""
-        // Lo que ya guardó en su perfil llega prellenado al paso 1
         documentoTipo = DocumentoIdentidad.desde(usuario?.documentoTipo)
         dni = usuario?.dni ?? ""
         fechaNacimiento = usuario?.fechaNacimiento
@@ -46,7 +45,6 @@ class SolicitudBorrador {
         SolicitudBorrador.resumenHogar(tipo: tipoVivienda, personas: personasHogar, otrasMascotas: otrasMascotas)
     }
 
-    // Guarda la solicitud en Core Data con estado "En revisión".
     func guardar(usuario: UsuarioEntity) -> SolicitudEntity {
         let solicitud = SolicitudEntity(context: Sesion.contexto)
         solicitud.id = UUID()

@@ -1,7 +1,5 @@
 import UIKit
 
-// Reglas de los datos personales: mayor de 18 años (hora de Lima) y número de documento según su tipo.
-
 enum DocumentoIdentidad: String, CaseIterable {
     case dni = "DNI"
     case ce = "CE"
@@ -12,7 +10,6 @@ enum DocumentoIdentidad: String, CaseIterable {
         DocumentoIdentidad(rawValue: codigo ?? "") ?? .dni
     }
 
-    // Orden de los segmentos en pantalla (DNI, CE, Pasaporte).
     var indice: Int { DocumentoIdentidad.allCases.firstIndex(of: self) ?? 0 }
 
     var nombre: String {
@@ -41,7 +38,6 @@ enum DocumentoIdentidad: String, CaseIterable {
 
     var longitudMaxima: Int { self == .dni ? 8 : 12 }
 
-    // Sin espacios y en mayúsculas (los pasaportes pueden tener letras).
     static func normalizar(_ numero: String) -> String {
         numero.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
     }
@@ -50,7 +46,6 @@ enum DocumentoIdentidad: String, CaseIterable {
         ValidacionDatos.coincide(DocumentoIdentidad.normalizar(numero), patron)
     }
 
-    // Teclado numérico para DNI y CE; alfanumérico en mayúsculas para pasaporte.
     func configurar(_ campo: UITextField) {
         campo.keyboardType = self == .pasaporte ? .asciiCapable : .numberPad
         campo.autocapitalizationType = self == .pasaporte ? .allCharacters : .none
@@ -81,7 +76,6 @@ enum ValidacionDatos {
         coincide(telefono, "^[0-9]{9}$")
     }
 
-    // Fecha más reciente permitida: hoy menos 18 años.
     static var fechaMaximaNacimiento: Date {
         calendarioLima.date(byAdding: .year, value: -edadMinima, to: Date()) ?? Date()
     }
@@ -97,7 +91,6 @@ enum ValidacionDatos {
         return edad >= edadMinima
     }
 
-    // Selector de fecha de nacimiento: solo mayores de 18
     static func configurar(_ selector: UIDatePicker) {
         selector.datePickerMode = .date
         selector.preferredDatePickerStyle = .wheels
@@ -109,7 +102,7 @@ enum ValidacionDatos {
         selector.date = calendarioLima.date(byAdding: .year, value: -25, to: Date()) ?? fechaMaximaNacimiento
     }
 
-    // Mensaje del primer error de nombres, apellidos y dirección, o nil si están bien.
+    // Mensaje de error
     static func errorLongitudes(nombres: String, apellidos: String, direccion: String) -> String? {
         if nombres.count > maxNombre { return "Los nombres pueden tener hasta \(maxNombre) caracteres." }
         if apellidos.count > maxNombre { return "Los apellidos pueden tener hasta \(maxNombre) caracteres." }

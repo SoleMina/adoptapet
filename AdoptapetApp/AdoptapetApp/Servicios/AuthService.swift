@@ -12,8 +12,6 @@ final class AuthService {
 
     private init() {}
 
-    // AUTH 1:
-    // La app solo ingresa y registra con Firebase; si falta, las acciones devuelven AuthError.noConfigurado.
     var authDisponible: Bool {
         #if canImport(FirebaseAuth)
         return FirebaseApp.app() != nil
@@ -22,8 +20,6 @@ final class AuthService {
         #endif
     }
 
-    // AUTH 2:
-    // Firebase recuerda la sesión entre aperturas de la app.
     var usuarioYaInicioSesion: Bool {
         #if canImport(FirebaseAuth)
         return authDisponible && Auth.auth().currentUser != nil
@@ -32,7 +28,6 @@ final class AuthService {
         #endif
     }
 
-    // AUTH 3: ingresar con correo y contraseña.
     func iniciarSesion(email: String, password: String, completion: @escaping (Result<Void, Error>) -> Void) {
         #if canImport(FirebaseAuth)
         Auth.auth().signIn(withEmail: email, password: password) { _, error in
@@ -49,7 +44,6 @@ final class AuthService {
         #endif
     }
 
-    // AUTH 4: crear la cuenta. Al crearla, el usuario queda con sesión iniciada en Firebase.
     func registrar(email: String, password: String, completion: @escaping (Result<Void, Error>) -> Void) {
         #if canImport(FirebaseAuth)
         Auth.auth().createUser(withEmail: email, password: password) { _, error in
@@ -66,7 +60,6 @@ final class AuthService {
         #endif
     }
 
-    // AUTH 5: canjea el ID token de Firebase por el JWT del backend.
     func iniciarSesionBackend(usuario: String? = nil, nombres: String? = nil, apellidos: String? = nil,
                               completion: @escaping (Result<AuthRespuesta, Error>) -> Void) {
         #if canImport(FirebaseAuth)
@@ -87,7 +80,6 @@ final class AuthService {
         #endif
     }
 
-    // AUTH 6: el JWT del backend dura 1 hora; con Firebase se renueva sin pedir la contraseña.
     func renovarTokenBackend(completion: @escaping (Result<Void, Error>) -> Void) {
         iniciarSesionBackend { resultado in
             switch resultado {
@@ -99,8 +91,7 @@ final class AuthService {
             }
         }
     }
-
-    // AUTH 7: si el backend rechaza el registro (por ejemplo, usuario repetido) se borra la cuenta recién creada
+    
     func eliminarUsuarioActual() {
         #if canImport(FirebaseAuth)
         guard authDisponible else { return }

@@ -2,7 +2,6 @@ import UIKit
 
 extension UIViewController {
 
-    // Muestra un error del API. Si la sesión expiró, la cierra y abre el login.
     func mostrarErrorAPI(_ error: Error, titulo: String = "No se pudo completar") {
         if case APIError.sesionExpirada = error {
             Sesion.cerrar()

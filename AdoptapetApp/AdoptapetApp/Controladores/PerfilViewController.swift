@@ -4,12 +4,10 @@ import CoreData
 class PerfilViewController: UIViewController {
 
     @IBOutlet weak var vistaUsuario: UIView!
-    // Fuerte: vive en la barra de la escena y solo se agrega a la pantalla cuando no hay sesión.
     @IBOutlet var vistaInvitado: UIView!
     @IBOutlet weak var lblIniciales: UILabel!
     @IBOutlet weak var lblNombre: UILabel!
 
-    // Datos personales
     @IBOutlet weak var lblDatoUsuario: UILabel!
     @IBOutlet weak var lblDNI: UILabel!
     @IBOutlet weak var lblNacimiento: UILabel!
@@ -37,7 +35,6 @@ class PerfilViewController: UIViewController {
         }
     }
 
-    // Agrega o quita la vista de invitado. Ocupa toda la pantalla y se estira sola
     private func mostrarInvitado(_ mostrar: Bool) {
         if mostrar {
             guard vistaInvitado.superview == nil else { return }
@@ -89,7 +86,6 @@ class PerfilViewController: UIViewController {
         performSegue(withIdentifier: "mostrarEditarDatos", sender: nil)
     }
 
-    // Accesos rápidos de la cuenta.
     @IBAction func btnOpcionesCuenta(_ sender: UIButton) {
         let opciones = UIAlertController(title: "Opciones de cuenta", message: nil, preferredStyle: .actionSheet)
         opciones.addAction(UIAlertAction(title: "Mis solicitudes", style: .default) { [weak self] _ in

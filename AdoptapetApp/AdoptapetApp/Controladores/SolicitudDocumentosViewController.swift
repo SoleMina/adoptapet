@@ -3,12 +3,10 @@ import CoreData
 import UniformTypeIdentifiers
 import PhotosUI
 
-// Paso 4 de 5
-// Cada documento se puede elegir de la fototeca, tomar con la cámara o buscar en Archivos (PDF o imagen).
+// Paso 4 de 5 de Solicitud
 class SolicitudDocumentosViewController: UIViewController, UIDocumentPickerDelegate, PHPickerViewControllerDelegate,
                                          UIImagePickerControllerDelegate, UINavigationControllerDelegate {
 
-    // Límite del backend por archivo.
     nonisolated private static let tamanoMaximo = 5 * 1024 * 1024
 
     var borrador: SolicitudBorrador!
@@ -37,7 +35,6 @@ class SolicitudDocumentosViewController: UIViewController, UIDocumentPickerDeleg
         btnContinuar.alpha = listo ? 1 : 0.4
     }
 
-    // Menú con las tres fuentes del documento.
     private func elegirOrigen(desde boton: UIButton) {
         let menu = UIAlertController(title: eligiendoDNI ? "Documento de identidad" : "Comprobante de domicilio",
                                      message: "PDF, JPG o PNG · Máximo 5 MB", preferredStyle: .actionSheet)
@@ -81,7 +78,7 @@ class SolicitudDocumentosViewController: UIViewController, UIDocumentPickerDeleg
         present(selector, animated: true)
     }
 
-    // Foto de la fototeca o la cámara: se reduce y se guarda como JPG para no pasar de 5 MB.
+    // Foto de la fototeca
     private func guardarFoto(_ imagen: UIImage) {
         let esDNI = eligiendoDNI
         mostrarCargando(esDNI: esDNI)

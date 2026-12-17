@@ -16,7 +16,7 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
 
     private var mascotas: [MascotaEntity] = []
     private var mascotasFiltradas: [MascotaEntity] = []
-    private var filtroSexo: String?        // nil, "Hembra" o "Macho"
+    private var filtroSexo: String?
     private var avisoSinConexionMostrado = false
     private var catalogoConsultado = false
 
@@ -43,7 +43,6 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
 
     // MARK: - Datos
 
-    // Muestra lo que hay en Core Data (caché): el catálogo se ve al instante, incluso sin internet.
     private func cargarMascotas() {
         let request: NSFetchRequest<MascotaEntity> = MascotaEntity.fetchRequest()
         request.predicate = NSPredicate(format: "idRemoto > 0 AND estado == %@", "Disponible")
@@ -100,7 +99,6 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
         collectionView.reloadData()
     }
 
-    // Sin mascotas en el albergue, o sin coincidencias con la búsqueda y los filtros.
     private func actualizarVistaVacia() {
         guard mascotasFiltradas.isEmpty, !mascotas.isEmpty || catalogoConsultado else {
             collectionView.backgroundView = nil
@@ -139,7 +137,6 @@ class CatalogoMascotaViewController: UIViewController, UICollectionViewDelegate,
         aplicarFiltros()
     }
 
-    // Botón "Limpiar búsqueda y especie" del estado "Sin resultados".
     @IBAction func btnLimpiarBusqueda(_ sender: UIButton) {
         view.endEditing(true)
         txtBuscar.text = ""
@@ -213,7 +210,6 @@ class MascotaCollectionViewCell: UICollectionViewCell {
         vistaEstado.backgroundColor = colores.fondo
     }
 
-    // Colores (texto, fondo) de la insignia según el estado de la mascota.
     private func colorParaEstado(_ estado: String) -> (texto: UIColor, fondo: UIColor) {
         switch estado {
         case "En proceso":

@@ -12,7 +12,6 @@ public class SolicitudEntity: NSManagedObject {
         return formato.string(from: fecha)
     }
 
-    // Fecha en formato dd/MM/yyyy.
     var fechaCorta: String {
         SolicitudBorrador.textoFecha(fecha)
     }
@@ -24,7 +23,6 @@ public class SolicitudEntity: NSManagedObject {
 
     // MARK: - Insignia de estado (Mis solicitudes, Detalle y Cancelar)
 
-    // Mientras el albergue la revisa, la insignia dice "Pendiente".
     var textoInsignia: String {
         estado == "En revisión" ? "Pendiente" : estado
     }

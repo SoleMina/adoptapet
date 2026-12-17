@@ -31,7 +31,6 @@ class SolicitudHogarViewController: UIViewController, UITextFieldDelegate {
         configurarMenuVivienda()
     }
 
-    // Lista desplegable del tipo de vivienda.
     private func configurarMenuVivienda() {
         let opciones = tiposVivienda.map { tipo in
             UIAction(title: tipo, state: tipo == borrador.tipoVivienda ? .on : .off) { [weak self] _ in
@@ -76,7 +75,6 @@ class SolicitudHogarViewController: UIViewController, UITextFieldDelegate {
         performSegue(withIdentifier: "mostrarPasoMotivo", sender: nil)
     }
 
-    // Solo dígitos y como máximo 2 (el máximo permitido es 30).
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
         guard textField == txtPersonas else { return true }
         let actual = textField.text ?? ""

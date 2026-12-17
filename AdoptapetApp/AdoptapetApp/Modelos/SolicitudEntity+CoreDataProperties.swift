@@ -8,13 +8,12 @@ extension SolicitudEntity {
     }
 
     @NSManaged public var id: UUID
-    // id de la solicitud en el backend (adoption-service); 0 = solo existe en el teléfono
     @NSManaged public var idRemoto: Int64
     @NSManaged public var fecha: Date
     @NSManaged public var estado: String
     @NSManaged public var numero: Int32
 
-    // Paso 1: datos personales
+
     @NSManaged public var nombres: String?
     @NSManaged public var apellidos: String?
     @NSManaged public var dni: String?
@@ -23,16 +22,13 @@ extension SolicitudEntity {
     @NSManaged public var telefono: String?
     @NSManaged public var direccion: String?
 
-    // Paso 2: hogar
     @NSManaged public var tipoVivienda: String?
     @NSManaged public var personasHogar: Int16
     @NSManaged public var otrasMascotas: Bool
 
-    // Paso 3: motivo
     @NSManaged public var motivo: String?
     @NSManaged public var motivoCancelacion: String?
 
-    // Paso 4: documentos
     @NSManaged public var documentoDNI: Data?
     @NSManaged public var documentoDNINombre: String?
     @NSManaged public var documentoDomicilio: Data?

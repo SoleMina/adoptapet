@@ -20,7 +20,6 @@ enum Sesion {
         usuarioActual != nil
     }
 
-    // Guarda la sesión que devolvió el backend (login o canje del token de Firebase).
     @discardableResult
     static func iniciar(con respuesta: AuthRespuesta) -> UsuarioEntity {
         let usuario = UsuarioEntity.guardar(desde: respuesta.user)

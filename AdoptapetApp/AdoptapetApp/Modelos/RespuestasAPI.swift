@@ -1,7 +1,6 @@
 import Foundation
 
 
-// POST /api/auth/firebase
 struct AuthRespuesta: Codable {
     let token: String
     let tokenType: String
@@ -9,7 +8,6 @@ struct AuthRespuesta: Codable {
     let user: UsuarioAPI
 }
 
-// GET y PUT /api/users/me
 struct UsuarioAPI: Codable {
     let id: Int64
     let username: String
@@ -24,7 +22,6 @@ struct UsuarioAPI: Codable {
     let address: String?
 }
 
-// GET /api/pets y /api/pets/{id}
 struct MascotaAPI: Codable {
     let id: Int64
     let name: String
@@ -55,7 +52,6 @@ struct SolicitudAPI: Codable {
     let createdAt: String?
 }
 
-// Cuerpo de PUT /api/users/me
 struct PerfilPeticion: Codable {
     let email: String
     let firstName: String

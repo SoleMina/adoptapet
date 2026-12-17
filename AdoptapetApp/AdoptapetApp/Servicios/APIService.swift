@@ -1,7 +1,6 @@
 import Foundation
 import Security
 
-// Cliente base del backend AdoptaPet
 final class APIService {
 
     static let shared = APIService()
@@ -20,7 +19,6 @@ final class APIService {
 
     // MARK: - Peticiones
     
-    // - Si el token venció (401) y hay sesión de Firebase, lo renueva una vez y repite la petición.
     func enviar<T: Decodable>(_ tipo: T.Type, metodo: String = "GET", ruta: String, cuerpo: Data? = nil,
                               contentType: String = "application/json", autenticado: Bool = true,
                               reintentar: Bool = true, completion: @escaping (Result<T, Error>) -> Void) {
@@ -104,7 +102,6 @@ final class APIService {
         }
     }
 
-    // Descarga una imagen del backend (por ejemplo /api/pets/images/xxx.png). Devuelve nil si falla.
     func descargarImagen(ruta: String, completion: @escaping (Data?) -> Void) {
         guard let url = URL(string: ruta.hasPrefix("http") ? ruta : APIService.urlBase + ruta) else {
             completion(nil)
@@ -143,7 +140,6 @@ final class APIService {
 
     // MARK: - Fechas
 
-    // "2026-11-24T00:38:46.634893", "2026-11-24T00:38:46" o "1995-05-15" -> Date
     static func fecha(_ texto: String?) -> Date? {
         guard let texto, !texto.isEmpty else { return nil }
         let formato = DateFormatter()
@@ -156,7 +152,6 @@ final class APIService {
         return nil
     }
 
-    // Date -> "1995-05-15" (formato LocalDate del backend)
     static func textoFechaAPI(_ fecha: Date) -> String {
         let formato = DateFormatter()
         formato.locale = Locale(identifier: "en_US_POSIX")
@@ -215,7 +210,6 @@ enum APIError: LocalizedError {
         "The file content does not match its type": "El archivo está dañado o no es un PDF, JPG o PNG válido."
     ]
 
-    // Campos que el backend marca como inválidos, explicados en español.
     private static let camposInvalidos = [
         "adult": "Debes ser mayor de 18 años.",
         "dniValid": "El número de documento no coincide con el tipo elegido.",
@@ -276,7 +270,6 @@ private extension Data {
     }
 }
 
-// Guarda el JWT del backend en el Llavero de iOS.
 private enum Llavero {
     private static let consulta: [String: Any] = [
         kSecClass as String: kSecClassGenericPassword,

@@ -8,7 +8,6 @@ extension MascotaEntity {
     }
 
     @NSManaged public var id: UUID
-    // id de la mascota en el backend (pet-service); 0 = solo existe en el teléfono
     @NSManaged public var idRemoto: Int64
     @NSManaged public var nombre: String
     @NSManaged public var especie: String

@@ -8,7 +8,6 @@ public class UsuarioEntity: NSManagedObject {
         "\(nombres) \(apellidos)"
     }
 
-    // Iniciales para el avatar del perfil
     var iniciales: String {
         let primera = nombres.first.map { String($0) } ?? ""
         let segunda = apellidos.first.map { String($0) } ?? ""

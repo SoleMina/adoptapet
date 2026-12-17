@@ -43,9 +43,7 @@ class EditarDatosViewController: UIViewController, UITextFieldDelegate {
 
     // MARK: - Fecha de nacimiento
 
-    // La fecha se elige con un UIDatePicker en lugar del teclado (igual que en el paso 1 de la solicitud).
     private func configurarSelectorFecha() {
-        // Solo mayores de 18 (y menores de 120) años, contados en hora de Lima como en el backend.
         ValidacionDatos.configurar(selectorFecha)
         selectorFecha.addTarget(self, action: #selector(fechaCambio), for: .valueChanged)
         txtFechaNacimiento.inputView = selectorFecha
@@ -112,7 +110,6 @@ class EditarDatosViewController: UIViewController, UITextFieldDelegate {
         let telefono = limpiar(txtTelefono)
         let direccion = limpiar(txtDireccion)
 
-        // El backend exige todos los datos menos la dirección
         if nombres.isEmpty || apellidos.isEmpty || correo.isEmpty || dni.isEmpty || telefono.isEmpty || fechaNacimiento == nil {
             mostrarAlerta(titulo: "Datos faltantes", mensaje: "Completa nombres, apellidos, documento, fecha de nacimiento, correo y teléfono.")
             return
@@ -148,7 +145,6 @@ class EditarDatosViewController: UIViewController, UITextFieldDelegate {
                                     birthDate: APIService.textoFechaAPI(fechaNacimiento ?? Date()), phone: telefono,
                                     address: direccion.isEmpty ? nil : direccion)
 
-        // PUT /api/users/me: el cambio también se ve en la web
         UsuariosAPIService.shared.actualizarPerfil(perfil) { [weak self] resultado in
             guard let self else { return }
             self.mostrarGuardando(false)

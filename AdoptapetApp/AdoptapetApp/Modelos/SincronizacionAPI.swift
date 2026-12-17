@@ -1,14 +1,10 @@
 import Foundation
 import CoreData
 
-// Core Data funciona como caché del backend: las pantallas siguen leyendo entidades,
-// y estas funciones las crean o actualizan con lo que devuelve el API (se buscan por idRemoto).
-
 // MARK: - Usuario
 
 extension UsuarioEntity {
 
-    // Crea o actualiza el usuario local con los datos del backend.
     @discardableResult
     static func guardar(desde api: UsuarioAPI) -> UsuarioEntity {
         let request: NSFetchRequest<UsuarioEntity> = UsuarioEntity.fetchRequest()
@@ -50,8 +46,6 @@ extension MascotaEntity {
         return try? Sesion.contexto.fetch(request).first
     }
 
-    // Deja en Core Data el catálogo del backend. Se borran las mascotas que ya no están disponibles,
-    // Esas se marcan como no disponibles y se devuelven, para pedir su estado real con /api/pets/{id}.
     @discardableResult
     static func sincronizar(_ lista: [MascotaAPI]) -> [MascotaEntity] {
         var vigentes = Set<Int64>()
@@ -66,7 +60,6 @@ extension MascotaEntity {
             if (mascota.solicitudes?.count ?? 0) == 0 {
                 Sesion.contexto.delete(mascota)
             } else if mascota.estado == "Disponible" {
-                // Ya no sale en el catálogo (reservada o adoptada): que no se siga mostrando como disponible
                 mascota.estado = "No disponible"
                 desactualizadas.append(mascota)
             }
@@ -137,8 +130,6 @@ extension MascotaEntity {
 
 extension SolicitudEntity {
 
-    // Deja en Core Data las solicitudes del adoptante tal como están en el backend.
-    // Devuelve las mascotas que no estaban en el teléfono, para completarlas con /api/pets/{id}.
     @discardableResult
     static func sincronizar(_ lista: [SolicitudAPI], usuario: UsuarioEntity) -> [MascotaEntity] {
         var vigentes = Set<Int64>()
@@ -148,7 +139,7 @@ extension SolicitudEntity {
             request.predicate = NSPredicate(format: "idRemoto == %lld", api.id)
             request.fetchLimit = 1
             let solicitud = (try? Sesion.contexto.fetch(request).first) ?? nueva(para: usuario)
-            // value(forKey:) porque en una solicitud nueva la relación todavía está vacía
+            
             let actual = solicitud.value(forKey: "mascota") as? MascotaEntity
             if actual == nil || actual?.idRemoto != api.petId {
                 if let mascota = MascotaEntity.buscar(idRemoto: api.petId) {
@@ -180,7 +171,6 @@ extension SolicitudEntity {
         solicitud.fecha = Date()
         solicitud.estado = "En revisión"
         solicitud.usuario = usuario
-        // Los datos personales viven en el perfil del backend
         solicitud.nombres = usuario.nombres
         solicitud.apellidos = usuario.apellidos
         solicitud.correo = usuario.correo

@@ -1,6 +1,5 @@
 import Foundation
 
-// Cuenta y perfil del adoptante en user-service (/api/auth y /api/users/me).
 final class UsuariosAPIService {
 
     static let shared = UsuariosAPIService()

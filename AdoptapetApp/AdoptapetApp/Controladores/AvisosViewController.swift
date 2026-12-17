@@ -76,7 +76,7 @@ class AvisosViewController: UIViewController, UITableViewDelegate, UITableViewDa
         actualizarVista()
     }
 
-    //  Novedades de una solicitud según su estado (el albergue lo cambia desde la web)
+
     private func avisosDe(_ solicitud: SolicitudEntity) -> [Aviso] {
         let id = solicitud.id.uuidString
         let nombre = solicitud.mascota.nombre

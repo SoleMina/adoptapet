@@ -6,7 +6,6 @@ class SolicitudesViewController: UIViewController, UITableViewDelegate, UITableV
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var vistaAvatar: UIView!
     @IBOutlet weak var lblIniciales: UILabel!
-    // Fuerte: vive en la barra de la escena y solo entra a la jerarquía como fondo de la tabla.
     @IBOutlet var vistaVacia: UIView!
     @IBOutlet weak var lblVacioTitulo: UILabel!
     @IBOutlet weak var lblVacioMensaje: UILabel!
@@ -31,7 +30,6 @@ class SolicitudesViewController: UIViewController, UITableViewDelegate, UITableV
         SolicitudesAPIService.shared.sincronizar(usuario: usuario) { [weak self] error in
             guard let self else { return }
             if let error {
-                // Sin conexión se muestra la caché; solo se avisa si la sesión expiró
                 if case APIError.sesionExpirada = error { self.mostrarErrorAPI(error) }
                 return
             }

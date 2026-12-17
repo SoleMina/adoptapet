@@ -64,7 +64,6 @@ class SolicitudRevisarViewController: UIViewController {
         volver(a: SolicitudDocumentosViewController.self)
     }
 
-    // Botón "Enviar solicitud".
     @IBAction func btnContinuar(_ sender: UIButton) {
         guard let usuario = Sesion.usuarioActual else { return }
         mostrarEnviando(true)
@@ -92,7 +91,6 @@ class SolicitudRevisarViewController: UIViewController {
             self.mostrarEnviando(false)
             switch resultado {
             case .success(let solicitudAPI):
-                // Core Data guarda una copia para verla en Mis solicitudes aunque no haya conexión
                 let solicitud = self.borrador.guardar(usuario: usuario)
                 solicitud.actualizar(desde: solicitudAPI)
                 Sesion.guardarContexto()
@@ -103,7 +101,6 @@ class SolicitudRevisarViewController: UIViewController {
         }
     }
 
-    // Bloquea la pantalla mientras se envía para evitar envíos dobles.
     private func mostrarEnviando(_ enviando: Bool) {
         btnContinuar.isEnabled = !enviando
         btnContinuar.setTitle(enviando ? "Enviando…" : "Enviar solicitud", for: .normal)
